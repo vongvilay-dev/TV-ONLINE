@@ -105,6 +105,11 @@
       background: var(--bg-hover);
     }
 
+    button:disabled, select:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
     .btn-primary {
       background: var(--accent);
       border-color: var(--accent);
@@ -160,9 +165,22 @@
       border-radius: 12px;
       padding: 16px;
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
+    }
+
+    .player-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .quality-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
     }
 
     .channel-title {
@@ -360,7 +378,14 @@
           <div class="channel-meta" id="currentCategory">ໝວດໝູ່: -</div>
           <div class="status-msg" id="streamStatus">ພ້ອມໃຊ້ງານ</div>
         </div>
-        <button id="reloadStreamBtn">ໂຫຼດສາຍໃໝ່</button>
+
+        <div class="player-controls">
+          <label class="quality-label" for="qualitySelect">ຄຸນນະພາບ:</label>
+          <select id="qualitySelect" disabled>
+            <option value="-1">Auto</option>
+          </select>
+          <button id="reloadStreamBtn">ໂຫຼດສາຍໃໝ່</button>
+        </div>
       </div>
     </section>
 
@@ -407,8 +432,8 @@
   </div>
 
   <script>
-    const STORAGE_CHANNELS_KEY = 'tv_channels_v4';
-    const STORAGE_FAVS_KEY = 'tv_favorites_v4';
+    const STORAGE_CHANNELS_KEY = 'tv_channels_v5';
+    const STORAGE_FAVS_KEY = 'tv_favorites_v5';
 
     const rawM3uData = `#EXTM3U
 #PLAYLIST:Popular Thailand IPTV - CODECS.COM
@@ -677,6 +702,7 @@ https://amg17931-zee-amg17931c4-samsung-th-5592.playouts.now.amagi.tv/playlist/a
     const currentTitleEl = document.getElementById('currentTitle');
     const currentCategoryEl = document.getElementById('currentCategory');
     const streamStatusEl = document.getElementById('streamStatus');
+    const qualitySelectEl = document.getElementById('qualitySelect');
     const channelListEl = document.getElementById('channelList');
     const channelCountEl = document.getElementById('channelCount');
     const searchInputEl = document.getElementById('searchInput');
@@ -704,6 +730,57 @@ https://amg17931-zee-amg17931c4-samsung-th-5592.playouts.now.amagi.tv/playlist/a
       streamStatusEl.textContent = msg;
       streamStatusEl.style.color = isError ? '#f87171' : '#38bdf8';
     }
+
+    function resetQualitySelector(disabled = true, label = 'Auto') {
+      qualitySelectEl.innerHTML = `<option value="-1">${label}</option>`;
+      qualitySelectEl.value = '-1';
+      qualitySelectEl.disabled = disabled;
+    }
+
+    function populateQualitySelector(levels) {
+      if (!Array.isArray(levels) || levels.length <= 1) {
+        resetQualitySelector(true, 'Auto (Single)');
+        return;
+      }
+
+      const sortedIndices = levels
+        .map((lvl, idx) => ({ idx, height: lvl.height || 0, bitrate: lvl.bitrate || 0 }))
+        .sort((a, b) => (b.height - a.height) || (b.bitrate - a.bitrate));
+
+      qualitySelectEl.innerHTML = `<option value="-1">Auto (ອັດຕະໂນມັດ)</option>`;
+      sortedIndices.forEach(item => {
+        const resLabel = item.height
+          ? `${item.height}p`
+          : `${Math.round(item.bitrate / 1000)} kbps`;
+        const opt = document.createElement('option');
+        opt.value = String(item.idx);
+        opt.textContent = resLabel;
+        qualitySelectEl.appendChild(opt);
+      });
+
+      qualitySelectEl.value = '-1';
+      qualitySelectEl.disabled = false;
+    }
+
+    qualitySelectEl.onchange = () => {
+      if (!hlsInstance) return;
+      const levelIndex = Number(qualitySelectEl.value);
+      hlsInstance.currentLevel = levelIndex;
+      if (levelIndex === -1) {
+        setStatus('ປ່ຽນຄຸນນະພາບເປັນ Auto (ອັດຕະໂນມັດ)');
+      } else {
+        const chosen = hlsInstance.levels[levelIndex];
+        const label = chosen && chosen.height ? `${chosen.height}p` : `Level ${levelIndex}`;
+        setStatus(`ປັບຄຸນນະພາບເປັນ ${label}`);
+      }
+    };
+
+    videoEl.onloadedmetadata = () => {
+      if (videoEl.videoWidth && videoEl.videoHeight && currentChannel) {
+        const baseText = streamStatusEl.textContent.split(' • ')[0] || 'ກຳລັງອອກອາກາດສົດ';
+        setStatus(`${baseText} • ${videoEl.videoWidth}×${videoEl.videoHeight}`);
+      }
+    };
 
     function escapeHtml(str) {
       return String(str)
@@ -735,6 +812,7 @@ https://amg17931-zee-amg17931c4-samsung-th-5592.playouts.now.amagi.tv/playlist/a
       currentChannel = channel;
       currentTitleEl.textContent = channel.name;
       currentCategoryEl.textContent = `ໝວດໝູ່: ${channel.category || 'General'}`;
+      resetQualitySelector(true, 'Auto');
       setStatus('ກຳລັງເຊື່ອມຕໍ່ສາຍສົດ...');
 
       if (hlsInstance) {
@@ -754,7 +832,8 @@ https://amg17931-zee-amg17931c4-samsung-th-5592.playouts.now.amagi.tv/playlist/a
         hlsInstance.loadSource(url);
         hlsInstance.attachMedia(videoEl);
 
-        hlsInstance.on(Hls.Events.MANIFEST_PARSED, () => {
+        hlsInstance.on(Hls.Events.MANIFEST_PARSED, (_, data) => {
+          populateQualitySelector(data.levels || hlsInstance.levels || []);
           setStatus('ກຳລັງອອກອາກາດສົດ');
           videoEl.play().catch(() => {
             setStatus('ກົດປຸ່ມ Play ເທິງວິດີໂອເພື່ອເລີ່ມຮັບຊົມ');
@@ -763,6 +842,7 @@ https://amg17931-zee-amg17931c4-samsung-th-5592.playouts.now.amagi.tv/playlist/a
 
         hlsInstance.on(Hls.Events.ERROR, (_, data) => {
           if (data.fatal) {
+            resetQualitySelector(true, 'Auto');
             setStatus('ບໍ່ສາມາດໂຫຼດສາຍສົດໄດ້ (ກວດສອບລິ້ງ, CORS ຫຼື ສະຖານະສາຍສົດ)', true);
           }
         });
