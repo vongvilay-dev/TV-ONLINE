@@ -2,7 +2,7 @@
 <html lang="lo">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>ເບິ່ງໂທລະພາບອອນລາຍ — Live TV Player</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,22 +29,28 @@
       font-family: 'Noto Sans Lao', sans-serif;
     }
 
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
     body {
       background-color: var(--bg-main);
       color: var(--text-main);
       min-height: 100vh;
+      min-height: 100dvh;
       display: flex;
       flex-direction: column;
+      overflow-x: hidden;
     }
 
     header {
-      background: rgba(19, 26, 38, 0.94);
+      background: rgba(19, 26, 38, 0.96);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
-      padding: 14px 24px;
+      padding: 12px clamp(12px, 3vw, 24px);
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
       align-items: center;
       justify-content: space-between;
       position: sticky;
@@ -56,8 +62,9 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      font-size: 1.2rem;
+      font-size: clamp(1rem, 1.8vw, 1.2rem);
       font-weight: 700;
+      flex-shrink: 0;
     }
 
     .live-dot {
@@ -67,6 +74,7 @@
       border-radius: 50%;
       box-shadow: 0 0 10px var(--danger);
       animation: pulse 1.5s infinite;
+      flex-shrink: 0;
     }
 
     @keyframes pulse {
@@ -79,35 +87,46 @@
       flex-wrap: wrap;
       gap: 8px;
       align-items: center;
+      flex: 1 1 auto;
+      justify-content: flex-end;
+      min-width: 0;
     }
 
-    input, select, button {
+    input, select, button, .file-btn {
       background: var(--bg-card);
       color: var(--text-main);
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 8px 12px;
-      font-size: 0.9rem;
+      font-size: clamp(0.82rem, 1.1vw, 0.9rem);
       outline: none;
+      line-height: 1.3;
+      max-width: 100%;
+    }
+
+    #searchInput {
+      min-width: 160px;
+      flex: 0 1 220px;
     }
 
     input:focus, select:focus {
       border-color: var(--accent);
     }
 
-    button {
+    button, .file-btn {
       cursor: pointer;
       transition: 0.2s ease;
       font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+      user-select: none;
     }
 
-    button:hover {
+    button:hover, .file-btn:hover {
       background: var(--bg-hover);
-    }
-
-    button:disabled, select:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
     }
 
     .btn-primary {
@@ -122,34 +141,32 @@
 
     .container {
       display: grid;
-      grid-template-columns: 1fr 380px;
-      gap: 20px;
-      padding: 20px 24px;
-      max-width: 1440px;
+      grid-template-columns: minmax(0, 1fr) clamp(310px, 28vw, 410px);
+      gap: clamp(14px, 2vw, 22px);
+      padding: clamp(12px, 2.2vw, 24px);
+      max-width: 1680px;
       width: 100%;
       margin: 0 auto;
       flex: 1;
-    }
-
-    @media (max-width: 980px) {
-      .container {
-        grid-template-columns: 1fr;
-      }
+      align-items: start;
     }
 
     .player-section {
       display: flex;
       flex-direction: column;
       gap: 14px;
+      min-width: 0;
     }
 
     .video-box {
       position: relative;
       background: #000;
-      border-radius: 14px;
+      border-radius: clamp(10px, 1.5vw, 14px);
       overflow: hidden;
       border: 1px solid var(--border);
       aspect-ratio: 16 / 9;
+      width: 100%;
+      max-height: 76dvh;
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
     }
 
@@ -157,74 +174,78 @@
       width: 100%;
       height: 100%;
       display: block;
+      object-fit: contain;
+      background: #000;
     }
 
     .now-playing-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 16px;
+      padding: clamp(12px, 1.8vw, 16px);
       display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
+      min-width: 0;
     }
 
-    .player-controls {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .quality-label {
-      font-size: 0.85rem;
-      color: var(--text-muted);
+    .now-playing-info {
+      min-width: 0;
+      flex: 1;
     }
 
     .channel-title {
-      font-size: 1.25rem;
+      font-size: clamp(1rem, 1.6vw, 1.25rem);
       font-weight: 700;
+      word-break: break-word;
     }
 
     .channel-meta {
       color: var(--text-muted);
-      font-size: 0.88rem;
+      font-size: clamp(0.8rem, 1vw, 0.88rem);
       margin-top: 4px;
     }
 
     .status-msg {
-      font-size: 0.85rem;
+      font-size: clamp(0.78rem, 0.95vw, 0.85rem);
       color: #38bdf8;
       margin-top: 4px;
+      word-break: break-word;
     }
 
     .sidebar {
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 14px;
+      padding: clamp(12px, 1.5vw, 16px);
       display: flex;
       flex-direction: column;
       gap: 12px;
-      max-height: calc(100vh - 110px);
+      max-height: calc(100dvh - 105px);
+      min-height: 360px;
+      position: sticky;
+      top: 80px;
+      min-width: 0;
     }
 
     .filters {
       display: flex;
       gap: 8px;
       align-items: center;
+      min-width: 0;
     }
 
     .filters select {
       flex: 1;
+      min-width: 0;
     }
 
     .count-badge {
       font-size: 0.8rem;
       color: var(--text-muted);
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .channel-list {
@@ -233,6 +254,17 @@
       flex-direction: column;
       gap: 8px;
       padding-right: 4px;
+      flex: 1;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .channel-list::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .channel-list::-webkit-scrollbar-thumb {
+      background: #2c3a52;
+      border-radius: 999px;
     }
 
     .channel-item {
@@ -246,6 +278,7 @@
       gap: 10px;
       cursor: pointer;
       transition: 0.18s ease;
+      min-width: 0;
     }
 
     .channel-item:hover {
@@ -275,6 +308,7 @@
 
     .channel-name {
       font-weight: 600;
+      font-size: 0.92rem;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -283,18 +317,23 @@
     .channel-cat {
       font-size: 0.78rem;
       color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .fav-btn {
       background: transparent;
       border: none;
-      font-size: 1.15rem;
+      font-size: 1.2rem;
       color: var(--text-muted);
       padding: 4px 6px;
+      flex-shrink: 0;
     }
 
     .fav-btn:hover {
       background: transparent;
+      transform: scale(1.1);
     }
 
     .fav-btn.active {
@@ -320,29 +359,94 @@
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 20px;
+      padding: clamp(16px, 2.5vw, 22px);
       width: 100%;
-      max-width: 450px;
+      max-width: 460px;
+      max-height: 90dvh;
+      overflow-y: auto;
       display: flex;
       flex-direction: column;
       gap: 12px;
     }
 
     .modal h3 {
-      font-size: 1.1rem;
+      font-size: 1.08rem;
+    }
+
+    .modal input {
+      width: 100%;
     }
 
     .modal-note {
       font-size: 0.8rem;
       color: var(--text-muted);
-      line-height: 1.45;
+      line-height: 1.5;
     }
 
     .modal-actions {
       display: flex;
       justify-content: flex-end;
+      flex-wrap: wrap;
       gap: 8px;
       margin-top: 6px;
+    }
+
+    /* Tablet & Mobile */
+    @media (max-width: 980px) {
+      .container {
+        grid-template-columns: 1fr;
+        padding: 12px 14px 20px;
+      }
+
+      .sidebar {
+        position: static;
+        max-height: 55dvh;
+        min-height: 280px;
+      }
+
+      .video-box {
+        max-height: 56dvh;
+      }
+    }
+
+    /* Small Mobile */
+    @media (max-width: 600px) {
+      header {
+        padding: 10px 12px;
+        gap: 8px;
+      }
+
+      .header-actions {
+        width: 100%;
+        justify-content: flex-start;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 4px;
+        scrollbar-width: none;
+      }
+
+      .header-actions::-webkit-scrollbar {
+        display: none;
+      }
+
+      #searchInput {
+        min-width: 150px;
+        flex: 0 0 165px;
+      }
+
+      .now-playing-card {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      #reloadStreamBtn {
+        width: 100%;
+      }
+
+      .channel-logo {
+        width: 38px;
+        height: 26px;
+      }
     }
   </style>
 </head>
@@ -356,7 +460,7 @@
 
     <div class="header-actions">
       <input type="text" id="searchInput" placeholder="ຄົ້ນຫາຊ່ອງ..." />
-      <label class="btn-primary" style="padding: 8px 12px; border-radius: 8px; cursor: pointer; font-size: 0.9rem;">
+      <label class="btn-primary file-btn">
         ເປີດໄຟລ໌ .M3U
         <input type="file" id="m3uFileInput" accept=".m3u,.m3u8,text/plain" hidden />
       </label>
@@ -373,19 +477,12 @@
       </div>
 
       <div class="now-playing-card">
-        <div>
+        <div class="now-playing-info">
           <div class="channel-title" id="currentTitle">ເລືອກຊ່ອງເພື່ອຮັບຊົມ</div>
           <div class="channel-meta" id="currentCategory">ໝວດໝູ່: -</div>
           <div class="status-msg" id="streamStatus">ພ້ອມໃຊ້ງານ</div>
         </div>
-
-        <div class="player-controls">
-          <label class="quality-label" for="qualitySelect">ຄຸນນະພາບ:</label>
-          <select id="qualitySelect" disabled>
-            <option value="-1">Auto</option>
-          </select>
-          <button id="reloadStreamBtn">ໂຫຼດສາຍໃໝ່</button>
-        </div>
+        <button id="reloadStreamBtn">ໂຫຼດສາຍໃໝ່</button>
       </div>
     </section>
 
@@ -432,8 +529,8 @@
   </div>
 
   <script>
-    const STORAGE_CHANNELS_KEY = 'tv_channels_v5';
-    const STORAGE_FAVS_KEY = 'tv_favorites_v5';
+    const STORAGE_CHANNELS_KEY = 'tv_channels_v4';
+    const STORAGE_FAVS_KEY = 'tv_favorites_v4';
 
     const rawM3uData = `#EXTM3U
 #PLAYLIST:Popular Thailand IPTV - CODECS.COM
@@ -657,6 +754,11 @@ https://vdo.plathong.net/flash7057/flash7057/playlist.m3u8
 #EXTINF:-1 tvg-id="ZeeNung.th@SD" tvg-logo="https://i.imgur.com/OqlxU7t.png" group-title="Undefined",Zee Nung (1080p) [Geo-blocked]
 https://amg17931-zee-amg17931c4-samsung-th-5592.playouts.now.amagi.tv/playlist/amg17931-asiatvusaltdfast-zeenung-samsungth/playlist.m3u8`;
 
+    function makeChannelId(url, fallbackIndex) {
+      const clean = String(url).replace(/[^a-zA-Z0-9]/g, '').slice(-18);
+      return clean ? `ch-${clean}` : `ch-idx-${fallbackIndex}`;
+    }
+
     function parseM3U(content) {
       const lines = content.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
       const parsed = [];
@@ -677,7 +779,7 @@ https://amg17931-zee-amg17931c4-samsung-th-5592.playouts.now.amagi.tv/playlist/a
         } else if (!line.startsWith('#')) {
           if (/^https?:\/\//i.test(line)) {
             parsed.push({
-              id: 'ch-' + index + '-' + line.slice(-10).replace(/[^a-zA-Z0-9]/g, ''),
+              id: makeChannelId(line, index),
               name: pendingMeta ? pendingMeta.name : `Live Stream ${parsed.length + 1}`,
               category: pendingMeta ? pendingMeta.category : 'General',
               logo: pendingMeta ? pendingMeta.logo : '',
@@ -702,7 +804,6 @@ https://amg17931-zee-amg17931c4-samsung-th-5592.playouts.now.amagi.tv/playlist/a
     const currentTitleEl = document.getElementById('currentTitle');
     const currentCategoryEl = document.getElementById('currentCategory');
     const streamStatusEl = document.getElementById('streamStatus');
-    const qualitySelectEl = document.getElementById('qualitySelect');
     const channelListEl = document.getElementById('channelList');
     const channelCountEl = document.getElementById('channelCount');
     const searchInputEl = document.getElementById('searchInput');
@@ -730,57 +831,6 @@ https://amg17931-zee-amg17931c4-samsung-th-5592.playouts.now.amagi.tv/playlist/a
       streamStatusEl.textContent = msg;
       streamStatusEl.style.color = isError ? '#f87171' : '#38bdf8';
     }
-
-    function resetQualitySelector(disabled = true, label = 'Auto') {
-      qualitySelectEl.innerHTML = `<option value="-1">${label}</option>`;
-      qualitySelectEl.value = '-1';
-      qualitySelectEl.disabled = disabled;
-    }
-
-    function populateQualitySelector(levels) {
-      if (!Array.isArray(levels) || levels.length <= 1) {
-        resetQualitySelector(true, 'Auto (Single)');
-        return;
-      }
-
-      const sortedIndices = levels
-        .map((lvl, idx) => ({ idx, height: lvl.height || 0, bitrate: lvl.bitrate || 0 }))
-        .sort((a, b) => (b.height - a.height) || (b.bitrate - a.bitrate));
-
-      qualitySelectEl.innerHTML = `<option value="-1">Auto (ອັດຕະໂນມັດ)</option>`;
-      sortedIndices.forEach(item => {
-        const resLabel = item.height
-          ? `${item.height}p`
-          : `${Math.round(item.bitrate / 1000)} kbps`;
-        const opt = document.createElement('option');
-        opt.value = String(item.idx);
-        opt.textContent = resLabel;
-        qualitySelectEl.appendChild(opt);
-      });
-
-      qualitySelectEl.value = '-1';
-      qualitySelectEl.disabled = false;
-    }
-
-    qualitySelectEl.onchange = () => {
-      if (!hlsInstance) return;
-      const levelIndex = Number(qualitySelectEl.value);
-      hlsInstance.currentLevel = levelIndex;
-      if (levelIndex === -1) {
-        setStatus('ປ່ຽນຄຸນນະພາບເປັນ Auto (ອັດຕະໂນມັດ)');
-      } else {
-        const chosen = hlsInstance.levels[levelIndex];
-        const label = chosen && chosen.height ? `${chosen.height}p` : `Level ${levelIndex}`;
-        setStatus(`ປັບຄຸນນະພາບເປັນ ${label}`);
-      }
-    };
-
-    videoEl.onloadedmetadata = () => {
-      if (videoEl.videoWidth && videoEl.videoHeight && currentChannel) {
-        const baseText = streamStatusEl.textContent.split(' • ')[0] || 'ກຳລັງອອກອາກາດສົດ';
-        setStatus(`${baseText} • ${videoEl.videoWidth}×${videoEl.videoHeight}`);
-      }
-    };
 
     function escapeHtml(str) {
       return String(str)
@@ -812,7 +862,6 @@ https://amg17931-zee-amg17931c4-samsung-th-5592.playouts.now.amagi.tv/playlist/a
       currentChannel = channel;
       currentTitleEl.textContent = channel.name;
       currentCategoryEl.textContent = `ໝວດໝູ່: ${channel.category || 'General'}`;
-      resetQualitySelector(true, 'Auto');
       setStatus('ກຳລັງເຊື່ອມຕໍ່ສາຍສົດ...');
 
       if (hlsInstance) {
@@ -832,8 +881,7 @@ https://amg17931-zee-amg17931c4-samsung-th-5592.playouts.now.amagi.tv/playlist/a
         hlsInstance.loadSource(url);
         hlsInstance.attachMedia(videoEl);
 
-        hlsInstance.on(Hls.Events.MANIFEST_PARSED, (_, data) => {
-          populateQualitySelector(data.levels || hlsInstance.levels || []);
+        hlsInstance.on(Hls.Events.MANIFEST_PARSED, () => {
           setStatus('ກຳລັງອອກອາກາດສົດ');
           videoEl.play().catch(() => {
             setStatus('ກົດປຸ່ມ Play ເທິງວິດີໂອເພື່ອເລີ່ມຮັບຊົມ');
@@ -842,7 +890,6 @@ https://amg17931-zee-amg17931c4-samsung-th-5592.playouts.now.amagi.tv/playlist/a
 
         hlsInstance.on(Hls.Events.ERROR, (_, data) => {
           if (data.fatal) {
-            resetQualitySelector(true, 'Auto');
             setStatus('ບໍ່ສາມາດໂຫຼດສາຍສົດໄດ້ (ກວດສອບລິ້ງ, CORS ຫຼື ສະຖານະສາຍສົດ)', true);
           }
         });
@@ -992,7 +1039,7 @@ https://amg17931-zee-amg17931c4-samsung-th-5592.playouts.now.amagi.tv/playlist/a
       }
 
       const newCh = {
-        id: 'custom-' + Date.now(),
+        id: makeChannelId(url, Date.now()),
         name,
         url,
         category,
