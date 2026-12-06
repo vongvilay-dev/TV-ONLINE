@@ -92,6 +92,10 @@
       min-width: 0;
     }
 
+    .is-hidden {
+      display: none !important;
+    }
+
     input, select, button, .file-btn {
       background: var(--bg-card);
       color: var(--text-main);
@@ -460,11 +464,11 @@
 
     <div class="header-actions">
       <input type="text" id="searchInput" placeholder="ຄົ້ນຫາຊ່ອງ..." />
-      <label class="btn-primary file-btn">
+      <label class="btn-primary file-btn is-hidden" id="openM3uFileBtn">
         ເປີດໄຟລ໌ .M3U
         <input type="file" id="m3uFileInput" accept=".m3u,.m3u8,text/plain" hidden />
       </label>
-      <button id="openM3uUrlModal">ໂຫຼດ .M3U ຈາກ URL</button>
+      <button id="openM3uUrlModal" class="is-hidden">ໂຫຼດ .M3U ຈາກ URL</button>
       <button class="btn-primary" id="openAddModal">+ ເພີ່ມຊ່ອງ</button>
       <button id="resetDefaultBtn" title="ໂຫຼດລາຍການຊ່ອງເລີ່ມຕົ້ນຄືນ">ຣີເຊັດລາຍການ</button>
     </div>
@@ -1072,3 +1076,4 @@ https://amg17931-zee-amg17931c4-samsung-th-5592.playouts.now.amagi.tv/playlist/a
   </script>
 </body>
 </html>
+```[cite: 1]
