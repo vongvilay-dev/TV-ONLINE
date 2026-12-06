@@ -722,4 +722,54 @@ https://lb1-live-mv.v2h-cdn.com/hls/ffba/yogvfi/yogvfi.m3u8`;
         m3uUrlModal.classList.remove('open');
       } catch (err) {
         setStatus('ດຶງໄຟລ໌ .m3u ຈາກ URL ບໍ່ສຳເລັດ (ອາດຕິດ CORS)', true);
-        alert('ບໍ່ສາມາດດຶງໄຟລ໌ .m3u ຈາກ URL ໄດ້ໂດຍກົງ (ອາດຕິດ CORS). ແນະນຳໃຫ້ດາວໂຫຼດໄຟລ໌ .m3u ແລ້ວກ
+        alert('ບໍ່ສາມາດດຶງໄຟລ໌ .m3u ຈາກ URL ໄດ້ໂດຍກົງ (ອາດຕິດ CORS). ແນະນຳໃຫ້ດາວໂຫຼດໄຟລ໌ .m3u ແລ້ວກົດ "ເປີດໄຟລ໌ .M3U".');
+      }
+    };
+
+    openAddModalBtn.onclick = () => addModal.classList.add('open');
+    closeAddModalBtn.onclick = () => addModal.classList.remove('open');
+
+    saveChannelBtn.onclick = () => {
+      const name = document.getElementById('newChannelName').value.trim();
+      const url = document.getElementById('newChannelUrl').value.trim();
+      const category = document.getElementById('newChannelCategory').value.trim() || 'General';
+
+      if (!name || !url) {
+        alert('ກະລຸນາປ້ອນຊື່ຊ່ອງ ແລະ ລິ້ງສາຍສົດ');
+        return;
+      }
+
+      const newCh = {
+        id: 'custom-' + Date.now(),
+        name,
+        url,
+        category,
+        logo: ''
+      };
+
+      channels.unshift(newCh);
+      saveData();
+      rebuildCategoryOptions();
+      renderChannels();
+      playChannel(newCh);
+
+      document.getElementById('newChannelName').value = '';
+      document.getElementById('newChannelUrl').value = '';
+      addModal.classList.remove('open');
+    };
+
+    reloadStreamBtn.onclick = () => {
+      if (currentChannel) playChannel(currentChannel);
+    };
+
+    searchInputEl.oninput = renderChannels;
+    categoryFilterEl.onchange = renderChannels;
+
+    rebuildCategoryOptions();
+    renderChannels();
+    if (channels.length > 0) {
+      playChannel(channels[0]);
+    }
+  </script>
+</body>
+</html>
