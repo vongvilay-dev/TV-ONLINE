@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="lo">
 <head>
+  <link rel="icon" href="data:,">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>ເບິ່ງໂທລະພາບອອນລາຍ — Live TV Player</title>
-  <link rel="icon" href="data:,">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -1629,6 +1629,7 @@ https://amg17931-zee-amg17931c4-samsung-th-5592.playouts.now.amagi.tv/playlist/a
           videoEl.play().catch(() => {
             setStatus('ກົດປຸ່ມ Play ເທິງວິດີໂອເພື່ອເລີ່ມຮັບຊົມ');
           });
+        });
 
         hlsInstance.on(Hls.Events.ERROR, (_, data) => {
           if (data.fatal) {
@@ -1881,7 +1882,6 @@ https://amg17931-zee-amg17931c4-samsung-th-5592.playouts.now.amagi.tv/playlist/a
     }
 
     toggleWorkerPanel(SHOW_WORKER_BOX);
-
 
     function applyLanguage(lang) {
       currentLang = I18N[lang] ? lang : 'lo';
