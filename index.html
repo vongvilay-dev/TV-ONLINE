@@ -618,17 +618,25 @@
       <span>ໂທລະພາບອອນລາຍ</span>
       <span class="admin-badge is-hidden" id="adminBadge">ADMIN</span>
     </div>
+<div class="header-actions">
+      <select id="langSelect" aria-label="Language selector" title="ລາວ / ไทย / English / Tiếng Việt">
+        <option value="lo">🇱🇦 ລາວ</option>
+        <option value="th">🇹🇭 ไทย</option>
+        <option value="en">🇬🇧 English</option>
+        <option value="vi">🇻🇳 Tiếng Việt</option>
+      </select>
 
-    <div class="header-actions">
-      <input type="text" id="searchInput" placeholder="ຄົ້ນຫາຊ່ອງ..." />
+      <input type="text" id="searchInput" data-i18n-placeholder="searchPlaceholder" placeholder="ຄົ້ນຫາຊ່ອງ..." />
+
       <label class="btn-primary file-btn is-hidden" id="openM3uFileBtn">
-        ເປີດໄຟລ໌ .M3U
+        <span data-i18n="openM3uFile">ເປີດໄຟລ໌ .M3U</span>
         <input type="file" id="m3uFileInput" accept=".m3u,.m3u8,text/plain" hidden />
       </label>
-      <button id="openM3uUrlModal" class="is-hidden">ໂຫຼດ .M3U ຈາກ URL</button>
-      <button class="btn-primary is-hidden" id="openAddModal">+ ເພີ່ມຊ່ອງ</button>
-      <button class="btn-admin is-hidden" id="adminToggleBtn">ແອັດມິນ</button>
-      <button id="resetDefaultBtn" title="ໂຫຼດລາຍການຊ່ອງເລີ່ມຕົ້ນຄືນ">ຣີເຊັດລາຍການ</button>
+
+      <button id="openM3uUrlModal" class="is-hidden" data-i18n="openM3uUrl">ໂຫຼດ .M3U ຈາກ URL</button>
+      <button class="btn-primary is-hidden" id="openAddModal" data-i18n="addChannelBtn">+ ເພີ່ມຊ່ອງ</button>
+      <button class="btn-admin is-hidden" id="adminToggleBtn" data-i18n="adminBtn">ແອັດມິນ</button>
+      <button id="resetDefaultBtn" data-i18n="resetBtn" data-i18n-title="resetTitle" title="ໂຫຼດລາຍການຊ່ອງເລີ່ມຕົ້ນຄືນ">ຣີເຊັດລາຍການ</button>
     </div>
   </header>
 
@@ -1581,6 +1589,263 @@ function toggleWorkerPanel(show) {
 
 // ເອີ້ນໃຊ້ຕອນເລີ່ມຕົ້ນໜ້າເວັບ
 toggleWorkerPanel(SHOW_WORKER_BOX);
+
+
+
+    const STORAGE_LANG_KEY = 'tv_language_v1';
+
+const I18N = {
+  lo: {
+    pageTitle: 'ເບິ່ງໂທລະພາບອອນລາຍ — Live TV Player',
+    brandTitle: 'ໂທລະພາບອອນລາຍ',
+    searchPlaceholder: 'ຄົ້ນຫາຊ່ອງ...',
+    openM3uFile: 'ເປີດໄຟລ໌ .M3U',
+    openM3uUrl: 'ໂຫຼດ .M3U ຈາກ URL',
+    addChannelBtn: '+ ເພີ່ມຊ່ອງ',
+    adminBtn: 'ແອັດມິນ',
+    logoutAdminBtn: 'ອອກຈາກແອັດມິນ',
+    resetBtn: 'ຣີເຊັດລາຍການ',
+    selectChannel: 'ເລືອກຊ່ອງເພື່ອຮັບຊົມ',
+    categoryPrefix: 'ໝວດໝູ່: ',
+    statusReady: 'ພ້ອມໃຊ້ງານ',
+    statusConnecting: 'ກຳລັງເຊື່ອມຕໍ່ສາຍສົດ...',
+    statusLive: 'ກຳລັງອອກອາກາດສົດ',
+    statusPlaying: 'ກຳລັງຫຼິ້ນສາຍສົດ',
+    statusClickPlay: 'ກົດປຸ່ມ Play ເທິງວິດີໂອເພື່ອເລີ່ມຮັບຊົມ',
+    statusStreamError: 'ບໍ່ສາມາດໂຫຼດສາຍສົດໄດ້ (ກວດສອບລິ້ງ, CORS ຫຼື ສະຖານະສາຍສົດ)',
+    statusResetDone: 'ໂຫຼດລາຍການເລີ່ມຕົ້ນຄືນແລ້ວ',
+    qualityLabel: 'ຄຸນນະພາບ:',
+    qualityAuto: 'ອັດຕະໂນມັດ',
+    reloadBtn: 'ໂຫຼດສາຍໃໝ່',
+    allCategories: 'ທຸກໝວດໝູ່',
+    favoritesCategory: '⭐ ຊ່ອງທີ່ມັກ',
+    channelUnit: 'ຊ່ອງ',
+    noChannelFound: 'ບໍ່ພົບຊ່ອງທີ່ຄົ້ນຫາ',
+    favTitle: 'ຊ່ອງທີ່ມັກ',
+    workerTitleLabel: '☁️ ລາຍການຈາກ Cloudflare Worker API (app=tv)',
+    workerRefreshBtn: 'ໂຫຼດ Worker ໃໝ່',
+    workerSaveBtn: 'ບັນທຶກລົງ Worker',
+    workerDeleteBtn: 'ລົບ',
+    workerLoadingBadge: 'ກຳລັງໂຫຼດ...',
+    workerErrorBadge: 'ຜິດພາດ',
+    workerEmpty: 'ຍັງບໍ່ມີລາຍການຈາກ Worker API (app=tv)',
+    adminModalTitle: 'ເຂົ້າສູ່ໂໝດແອັດມິນ',
+    adminCodePlaceholder: 'ປ້ອນລະຫັດແອັດມິນ',
+    adminWrongCode: 'ລະຫັດແອັດມິນບໍ່ຖືກຕ້ອງ',
+    adminLoggedInMsg: 'ເຂົ້າສູ່ໂໝດແອັດມິນສຳເລັດ',
+    adminLoggedOutMsg: 'ອອກຈາກໂໝດແອັດມິນແລ້ວ',
+    cancelBtn: 'ຍົກເລີກ',
+    confirmBtn: 'ຢືນຢັນ',
+    addModalTitle: 'ເພີ່ມຊ່ອງໂທລະພາບໃໝ່',
+    newChNamePlaceholder: 'ຊື່ຊ່ອງ (ເຊັ່ນ: Lao News TV)',
+    newChUrlPlaceholder: 'ລິ້ງສາຍສົດ (.m3u8 ຫຼື .mp4)',
+    newChCatPlaceholder: 'ໝວດໝູ່ (ເຊັ່ນ: General, News)',
+    saveBtn: 'ບັນທຶກ'
+  },
+  th: {
+    pageTitle: 'ดูทีวีออนไลน์ — Live TV Player',
+    brandTitle: 'ทีวีออนไลน์',
+    searchPlaceholder: 'ค้นหาช่อง...',
+    openM3uFile: 'เปิดไฟล์ .M3U',
+    openM3uUrl: 'โหลด .M3U จาก URL',
+    addChannelBtn: '+ เพิ่มช่อง',
+    adminBtn: 'แอดมิน',
+    logoutAdminBtn: 'ออกจากแอดมิน',
+    resetBtn: 'รีเซ็ตรายการ',
+    selectChannel: 'เลือกช่องเพื่อรับชม',
+    categoryPrefix: 'หมวดหมู่: ',
+    statusReady: 'พร้อมใช้งาน',
+    statusConnecting: 'กำลังเชื่อมต่อสัญญาณสด...',
+    statusLive: 'กำลังออกอากาศสด',
+    statusPlaying: 'กำลังเล่นสัญญาณสด',
+    statusClickPlay: 'กดปุ่ม Play บนวิดีโอเพื่อเริ่มรับชม',
+    statusStreamError: 'ไม่สามารถโหลดสัญญาณสดได้ (ตรวจสอบลิงก์, CORS หรือสถานะถ่ายทอดสด)',
+    statusResetDone: 'โหลดรายการเริ่มต้นคืนแล้ว',
+    qualityLabel: 'คุณภาพ:',
+    qualityAuto: 'อัตโนมัติ',
+    reloadBtn: 'โหลดใหม่',
+    allCategories: 'ทุกหมวดหมู่',
+    favoritesCategory: '⭐ ช่องโปรด',
+    channelUnit: 'ช่อง',
+    noChannelFound: 'ไม่พบช่องที่ค้นหา',
+    favTitle: 'ช่องโปรด',
+    workerTitleLabel: '☁️ รายการจาก Cloudflare Worker API (app=tv)',
+    workerRefreshBtn: 'โหลด Worker ใหม่',
+    workerSaveBtn: 'บันทึกลง Worker',
+    workerDeleteBtn: 'ลบ',
+    workerLoadingBadge: 'กำลังโหลด...',
+    workerErrorBadge: 'ผิดพลาด',
+    workerEmpty: 'ยังไม่มีรายการจาก Worker API (app=tv)',
+    adminModalTitle: 'เข้าสู่โหมดแอดมิน',
+    adminCodePlaceholder: 'กรอกรหัสแอดมิน',
+    adminWrongCode: 'รหัสแอดมินไม่ถูกต้อง',
+    adminLoggedInMsg: 'เข้าสู่โหมดแอดมินสำเร็จ',
+    adminLoggedOutMsg: 'ออกจากโหมดแอดมินแล้ว',
+    cancelBtn: 'ยกเลิก',
+    confirmBtn: 'ยืนยัน',
+    addModalTitle: 'เพิ่มช่องโทรทัศน์ใหม่',
+    newChNamePlaceholder: 'ชื่อช่อง (เช่น: Thai News TV)',
+    newChUrlPlaceholder: 'ลิงก์สตรีมสด (.m3u8 หรือ .mp4)',
+    newChCatPlaceholder: 'หมวดหมู่ (เช่น: General, News)',
+    saveBtn: 'บันทึก'
+  },
+  en: {
+    pageTitle: 'Online TV — Live TV Player',
+    brandTitle: 'Live TV',
+    searchPlaceholder: 'Search channels...',
+    openM3uFile: 'Open .M3U File',
+    openM3uUrl: 'Load .M3U from URL',
+    addChannelBtn: '+ Add Channel',
+    adminBtn: 'Admin',
+    logoutAdminBtn: 'Logout Admin',
+    resetBtn: 'Reset List',
+    selectChannel: 'Select a channel to watch',
+    categoryPrefix: 'Category: ',
+    statusReady: 'Ready',
+    statusConnecting: 'Connecting to live stream...',
+    statusLive: 'Live broadcast',
+    statusPlaying: 'Playing live stream',
+    statusClickPlay: 'Press Play on the video player to start watching',
+    statusStreamError: 'Unable to load stream (check URL, CORS, or live status)',
+    statusResetDone: 'Default channel list restored',
+    qualityLabel: 'Quality:',
+    qualityAuto: 'Auto',
+    reloadBtn: 'Reload Stream',
+    allCategories: 'All Categories',
+    favoritesCategory: '⭐ Favorites',
+    channelUnit: 'channels',
+    noChannelFound: 'No matching channels found',
+    favTitle: 'Favorite',
+    workerTitleLabel: '☁️ Items from Cloudflare Worker API (app=tv)',
+    workerRefreshBtn: 'Refresh Worker',
+    workerSaveBtn: 'Save to Worker',
+    workerDeleteBtn: 'Delete',
+    workerLoadingBadge: 'Loading...',
+    workerErrorBadge: 'Error',
+    workerEmpty: 'No items from Worker API yet (app=tv)',
+    adminModalTitle: 'Enter Admin Mode',
+    adminCodePlaceholder: 'Enter admin passcode',
+    adminWrongCode: 'Invalid admin passcode',
+    adminLoggedInMsg: 'Entered Admin mode',
+    adminLoggedOutMsg: 'Exited Admin mode',
+    cancelBtn: 'Cancel',
+    confirmBtn: 'Confirm',
+    addModalTitle: 'Add New TV Channel',
+    newChNamePlaceholder: 'Channel name (e.g., Global News TV)',
+    newChUrlPlaceholder: 'Stream URL (.m3u8 or .mp4)',
+    newChCatPlaceholder: 'Category (e.g., General, News)',
+    saveBtn: 'Save'
+  },
+  vi: {
+    pageTitle: 'Xem TV Trực Tuyến — Live TV Player',
+    brandTitle: 'TV Trực Tuyến',
+    searchPlaceholder: 'Tìm kênh...',
+    openM3uFile: 'Mở file .M3U',
+    openM3uUrl: 'Tải .M3U từ URL',
+    addChannelBtn: '+ Thêm kênh',
+    adminBtn: 'Admin',
+    logoutAdminBtn: 'Thoát Admin',
+    resetBtn: 'Đặt lại danh sách',
+    selectChannel: 'Chọn một kênh để xem',
+    categoryPrefix: 'Danh mục: ',
+    statusReady: 'Sẵn sàng',
+    statusConnecting: 'Đang kết nối luồng trực tiếp...',
+    statusLive: 'Đang phát trực tiếp',
+    statusPlaying: 'Đang phát luồng trực tiếp',
+    statusClickPlay: 'Nhấn Play trên trình phát để bắt đầu xem',
+    statusStreamError: 'Không thể tải luồng (kiểm tra link, CORS hoặc trạng thái phát)',
+    statusResetDone: 'Đã khôi phục danh sách kênh mặc định',
+    qualityLabel: 'Chất lượng:',
+    qualityAuto: 'Tự động',
+    reloadBtn: 'Tải lại luồng',
+    allCategories: 'Tất cả danh mục',
+    favoritesCategory: '⭐ Kênh yêu thích',
+    channelUnit: 'kênh',
+    noChannelFound: 'Không tìm thấy kênh phù hợp',
+    favTitle: 'Yêu thích',
+    workerTitleLabel: '☁️ Danh sách từ Cloudflare Worker API (app=tv)',
+    workerRefreshBtn: 'Tải lại Worker',
+    workerSaveBtn: 'Lưu lên Worker',
+    workerDeleteBtn: 'Xóa',
+    workerLoadingBadge: 'Đang tải...',
+    workerErrorBadge: 'Lỗi',
+    workerEmpty: 'Chưa có mục nào từ Worker API (app=tv)',
+    adminModalTitle: 'Đăng nhập chế độ Admin',
+    adminCodePlaceholder: 'Nhập mã Admin',
+    adminWrongCode: 'Mã Admin không chính xác',
+    adminLoggedInMsg: 'Đã vào chế độ Admin',
+    adminLoggedOutMsg: 'Đã thoát chế độ Admin',
+    cancelBtn: 'Hủy',
+    confirmBtn: 'Xác nhận',
+    addModalTitle: 'Thêm kênh truyền hình mới',
+    newChNamePlaceholder: 'Tên kênh (VD: VTV News)',
+    newChUrlPlaceholder: 'Link luồng trực tiếp (.m3u8 hoặc .mp4)',
+    newChCatPlaceholder: 'Danh mục (VD: General, News)',
+    saveBtn: 'Lưu'
+  }
+};
+
+let currentLang = localStorage.getItem(STORAGE_LANG_KEY) || 'lo';
+if (!I18N[currentLang]) currentLang = 'lo';
+
+function t(key) {
+  return (I18N[currentLang] && I18N[currentLang][key]) || I18N.lo[key] || key;
+}
+
+function applyLanguage(lang) {
+  currentLang = I18N[lang] ? lang : 'lo';
+  localStorage.setItem(STORAGE_LANG_KEY, currentLang);
+  document.documentElement.lang = currentLang;
+  document.title = t('pageTitle');
+
+  const langSelectEl = document.getElementById('langSelect');
+  if (langSelectEl) langSelectEl.value = currentLang;
+
+  document.querySelector('.brand span:nth-child(2)').textContent = t('brandTitle');
+  searchInputEl.placeholder = t('searchPlaceholder');
+  openM3uFileBtn.childNodes[0].textContent = t('openM3uFile') + ' ';
+  openM3uUrlModalBtn.textContent = t('openM3uUrl');
+  openAddModalBtn.textContent = t('addChannelBtn');
+  resetDefaultBtn.textContent = t('resetBtn');
+
+  if (!currentChannel) {
+    currentTitleEl.textContent = t('selectChannel');
+    currentCategoryEl.textContent = `${t('categoryPrefix')}-`;
+  } else {
+    currentCategoryEl.textContent = `${t('categoryPrefix')}${currentChannel.category || 'General'}`;
+  }
+
+  document.querySelector('.quality-control span').textContent = t('qualityLabel');
+  if (qualitySelectEl.options[0]) {
+    qualitySelectEl.options[0].textContent = t('qualityAuto');
+  }
+  reloadStreamBtn.textContent = t('reloadBtn');
+
+  document.querySelector('.worker-title span:first-child').textContent = t('workerTitleLabel');
+  refreshWorkerBtn.textContent = t('workerRefreshBtn');
+  addWorkerItemBtn.textContent = t('workerSaveBtn');
+
+  document.querySelector('#adminModal h3').textContent = t('adminModalTitle');
+  adminCodeInput.placeholder = t('adminCodePlaceholder');
+  closeAdminModalBtn.textContent = t('cancelBtn');
+  confirmAdminBtn.textContent = t('confirmBtn');
+
+  document.querySelector('#addModal h3').textContent = t('addModalTitle');
+  document.getElementById('newChannelName').placeholder = t('newChNamePlaceholder');
+  document.getElementById('newChannelUrl').placeholder = t('newChUrlPlaceholder');
+  document.getElementById('newChannelCategory').placeholder = t('newChCatPlaceholder');
+  closeAddModalBtn.textContent = t('cancelBtn');
+  saveChannelBtn.textContent = t('saveBtn');
+
+  updateAdminUI();
+  rebuildCategoryOptions();
+  renderChannels();
+  renderWorkerItems();
+}
+
+document.getElementById('langSelect').addEventListener('change', (e) => {
+  applyLanguage(e.target.value);
+});
   </script>
 </body>
 </html>
