@@ -1,155 +1,162 @@
 <!DOCTYPE html>
 <html lang="lo">
 <head>
-  <link id="dynamicFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%233b82f6'/%3E%3Crect x='13' y='17' width='38' height='26' rx='6' fill='none' stroke='%23ffffff' stroke-width='4'/%3E%3Cpolygon points='28,24 28,36 38,30' fill='%23ffffff'/%3E%3Cpath d='M24 49h16' stroke='%23ffffff' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='49' cy='15' r='5' fill='%23ef4444'/%3E%3C/svg%3E">
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>TV Pulse — Live TV Player</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link id="dynamicFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%233b82f6'/%3E%3Crect x='13' y='17' width='38' height='26' rx='6' fill='none' stroke='%23ffffff' stroke-width='4'/%3E%3Cpolygon points='28,24 28,36 38,30' fill='%23ffffff'/%3E%3Cpath d='M24 49h16' stroke='%23ffffff' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='49' cy='15' r='5' fill='%23ef4444'/%3E%3C/svg%3E" />
+  <title>ເບິ່ງໂທລະພາບອອນລາຍ — Live TV Player</title>
   <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
   <style>
     :root,
-    [data-theme="midnight"] {
-      --bg-main: #0b0f17;
-      --bg-card: #131a26;
-      --bg-hover: #1c2638;
-      --bg-header: rgba(19, 26, 38, 0.96);
+    :root[data-theme="midnight"] {
+      --bg-main: #0b1120;
+      --bg-card: #111827;
+      --bg-hover: #1f2937;
+      --text-main: #f9fafb;
+      --text-muted: #9ca3af;
       --accent: #3b82f6;
       --accent-hover: #2563eb;
-      --accent-soft: rgba(59, 130, 246, 0.16);
-      --accent-glow: rgba(59, 130, 246, 0.35);
+      --border: #263244;
       --danger: #ef4444;
-      --star: #facc15;
-      --text-main: #f1f5f9;
-      --text-muted: #94a3b8;
-      --border: #243044;
+      --fav: #f59e0b;
+      --header-bg: rgba(17, 24, 39, 0.92);
+      --video-bg: #000000;
+      --player-grad-start: #111827;
+      --player-grad-end: #0f172a;
+      --admin-bg: #0f766e;
+      --admin-hover: #0d9488;
+      --admin-badge-bg: rgba(16, 185, 129, 0.16);
+      --admin-badge-border: rgba(16, 185, 129, 0.45);
+      --admin-badge-text: #34d399;
     }
 
-    [data-theme="emerald"] {
-      --bg-main: #071310;
-      --bg-card: #0e201b;
-      --bg-hover: #163029;
-      --bg-header: rgba(14, 32, 27, 0.96);
-      --accent: #10b981;
-      --accent-hover: #059669;
-      --accent-soft: rgba(16, 185, 129, 0.16);
-      --accent-glow: rgba(16, 185, 129, 0.35);
-      --danger: #f43f5e;
-      --star: #fbbf24;
+    :root[data-theme="emerald"] {
+      --bg-main: #061712;
+      --bg-card: #0c241d;
+      --bg-hover: #13362c;
       --text-main: #ecfdf5;
       --text-muted: #94b8ab;
-      --border: #1d3d34;
+      --accent: #10b981;
+      --accent-hover: #059669;
+      --border: #1d473b;
+      --danger: #ef4444;
+      --fav: #fbbf24;
+      --header-bg: rgba(12, 36, 29, 0.92);
+      --video-bg: #020a07;
+      --player-grad-start: #0c241d;
+      --player-grad-end: #071a14;
+      --admin-bg: #047857;
+      --admin-hover: #059669;
+      --admin-badge-bg: rgba(52, 211, 153, 0.16);
+      --admin-badge-border: rgba(52, 211, 153, 0.45);
+      --admin-badge-text: #6ee7b7;
     }
 
-    [data-theme="crimson"] {
-      --bg-main: #14080b;
-      --bg-card: #220e13;
-      --bg-hover: #33141c;
-      --bg-header: rgba(34, 14, 19, 0.96);
+    :root[data-theme="crimson"] {
+      --bg-main: #18090e;
+      --bg-card: #240f17;
+      --bg-hover: #361723;
+      --text-main: #fff1f2;
+      --text-muted: #c29aa5;
       --accent: #f43f5e;
       --accent-hover: #e11d48;
-      --accent-soft: rgba(244, 63, 94, 0.16);
-      --accent-glow: rgba(244, 63, 94, 0.35);
+      --border: #4a1e2e;
       --danger: #ef4444;
-      --star: #facc15;
-      --text-main: #fff1f2;
-      --text-muted: #be9aa2;
-      --border: #421b25;
+      --fav: #fbbf24;
+      --header-bg: rgba(36, 15, 23, 0.92);
+      --video-bg: #090205;
+      --player-grad-start: #240f17;
+      --player-grad-end: #190910;
+      --admin-bg: #9f1239;
+      --admin-hover: #be123c;
+      --admin-badge-bg: rgba(251, 113, 133, 0.16);
+      --admin-badge-border: rgba(251, 113, 133, 0.45);
+      --admin-badge-text: #fda4af;
     }
 
-    [data-theme="violet"] {
-      --bg-main: #0e0918;
-      --bg-card: #181029;
-      --bg-hover: #24183d;
-      --bg-header: rgba(24, 16, 41, 0.96);
+    :root[data-theme="violet"] {
+      --bg-main: #110b24;
+      --bg-card: #1b1236;
+      --bg-hover: #291b52;
+      --text-main: #f5f3ff;
+      --text-muted: #aba2cc;
       --accent: #8b5cf6;
       --accent-hover: #7c3aed;
-      --accent-soft: rgba(139, 92, 246, 0.16);
-      --accent-glow: rgba(139, 92, 246, 0.35);
+      --border: #37256b;
       --danger: #ef4444;
-      --star: #fde047;
-      --text-main: #f5f3ff;
-      --text-muted: #a69bc4;
-      --border: #312252;
+      --fav: #fbbf24;
+      --header-bg: rgba(27, 18, 54, 0.92);
+      --video-bg: #060310;
+      --player-grad-start: #1b1236;
+      --player-grad-end: #120b26;
+      --admin-bg: #5b21b6;
+      --admin-hover: #6d28d9;
+      --admin-badge-bg: rgba(167, 139, 250, 0.16);
+      --admin-badge-border: rgba(167, 139, 250, 0.45);
+      --admin-badge-text: #c4b5fd;
     }
 
-    [data-theme="amber"] {
-      --bg-main: #140e07;
-      --bg-card: #22180c;
-      --bg-hover: #332412;
-      --bg-header: rgba(34, 24, 12, 0.96);
+    :root[data-theme="amber"] {
+      --bg-main: #181006;
+      --bg-card: #26190a;
+      --bg-hover: #382510;
+      --text-main: #fffbeb;
+      --text-muted: #c7ad8b;
       --accent: #f59e0b;
       --accent-hover: #d97706;
-      --accent-soft: rgba(245, 158, 11, 0.16);
-      --accent-glow: rgba(245, 158, 11, 0.35);
+      --border: #4d3316;
       --danger: #ef4444;
-      --star: #fef08a;
-      --text-main: #fffbeb;
-      --text-muted: #c2ad91;
-      --border: #423018;
+      --fav: #fde047;
+      --header-bg: rgba(38, 25, 10, 0.92);
+      --video-bg: #080501;
+      --player-grad-start: #26190a;
+      --player-grad-end: #191005;
+      --admin-bg: #b45309;
+      --admin-hover: #d97706;
+      --admin-badge-bg: rgba(251, 191, 36, 0.16);
+      --admin-badge-border: rgba(251, 191, 36, 0.45);
+      --admin-badge-text: #fcd34d;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: 'Noto Sans Lao', 'Noto Sans Thai', system-ui, -apple-system, sans-serif;
-    }
-
-    html {
-      -webkit-text-size-adjust: 100%;
-      width: 100%;
-      overflow-x: hidden;
+      font-family: "Noto Sans Lao", "Phetsarath OT", system-ui, -apple-system, sans-serif;
     }
 
     body {
       background-color: var(--bg-main);
       color: var(--text-main);
-      min-height: 100vh;
       min-height: 100dvh;
-      width: 100%;
       display: flex;
       flex-direction: column;
       overflow-x: hidden;
-      padding-left: env(safe-area-inset-left);
-      padding-right: env(safe-area-inset-right);
-      padding-bottom: env(safe-area-inset-bottom);
       transition: background-color 0.25s ease, color 0.25s ease;
     }
 
     header {
-      background: var(--bg-header);
-      backdrop-filter: blur(10px);
+      background: var(--header-bg);
+      backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
-      padding: calc(10px + env(safe-area-inset-top)) clamp(12px, 2.5vw, 24px) 10px;
+      padding: 12px 20px;
       display: flex;
       flex-wrap: wrap;
-      gap: 8px 12px;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
       position: sticky;
       top: 0;
       z-index: 20;
-      width: 100%;
     }
 
     .brand {
       display: flex;
       align-items: center;
       gap: 10px;
-      font-size: clamp(0.95rem, 1.5vw, 1.15rem);
+      font-size: 1.2rem;
       font-weight: 700;
-      flex: 0 1 auto;
-      min-width: 0;
-    }
-
-    #brandTitleText {
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      line-height: 1.25;
+      letter-spacing: 0.3px;
     }
 
     .app-logo {
@@ -158,128 +165,69 @@
       height: 36px;
       border-radius: 10px;
       background: linear-gradient(135deg, var(--accent), var(--accent-hover));
-      box-shadow: 0 4px 14px var(--accent-glow);
-      display: grid;
-      place-items: center;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
       flex-shrink: 0;
     }
 
     .app-logo svg {
       width: 20px;
       height: 20px;
-      display: block;
     }
 
     .live-badge-dot {
       position: absolute;
-      top: -3px;
-      right: -3px;
+      top: -2px;
+      right: -2px;
       width: 9px;
       height: 9px;
+      border-radius: 50%;
       background: var(--danger);
       border: 2px solid var(--bg-card);
-      border-radius: 50%;
-      animation: pulse 1.5s infinite;
+      box-shadow: 0 0 8px rgba(239, 68, 68, 0.85);
     }
 
     .admin-badge {
-      font-size: 0.7rem;
-      font-weight: 600;
-      color: #4ade80;
-      background: rgba(74, 222, 128, 0.14);
-      border: 1px solid rgba(74, 222, 128, 0.35);
-      padding: 2px 7px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
       border-radius: 999px;
-      flex-shrink: 0;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.5; transform: scale(1.18); }
+      background: var(--admin-badge-bg);
+      color: var(--admin-badge-text);
+      border: 1px solid var(--admin-badge-border);
     }
 
     .header-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
       align-items: center;
-      flex: 1 1 auto;
-      justify-content: flex-end;
-      min-width: 0;
+      gap: 8px;
     }
 
     .is-hidden {
       display: none !important;
     }
 
-    input, select, textarea, button, .file-btn {
+    button, input, select, textarea {
       background: var(--bg-card);
       color: var(--text-main);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 7px 10px;
-      font-size: clamp(0.8rem, 1vw, 0.88rem);
+      padding: 8px 12px;
+      font-size: 0.9rem;
       outline: none;
-      line-height: 1.3;
-      max-width: 100%;
+      transition: 0.2s;
     }
 
-    select option {
-      background: var(--bg-card);
-      color: var(--text-main);
-    }
-
-    #themeSelect,
-    #langSelect {
-      max-width: 98px;
-      padding: 4px 6px;
-      font-size: 0.74rem;
-    }
-
-    #searchInput {
-      min-width: 80px;
-      max-width: 138px;
-      flex: 0 1 119px;
-      padding: 4px 7px;
-      font-size: 0.74rem;
-    }
-
-    #resetDefaultBtn {
-      max-width: 75px;
-      padding: 4px 6px;
-      font-size: 0.72rem;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .info-nav-btn {
-      padding: 5px 10px;
-      font-size: 0.78rem;
-    }
-
-    input:focus, select:focus, textarea:focus {
-      border-color: var(--accent);
-    }
-
-    button, .file-btn {
-      cursor: pointer;
-      transition: 0.2s ease;
-      font-weight: 500;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      white-space: nowrap;
-      user-select: none;
-    }
-
-    button:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-    }
-
-    button:hover:not(:disabled), .file-btn:hover {
+    button:hover, select:hover {
       background: var(--bg-hover);
+    }
+
+    button {
+      cursor: pointer;
+      font-weight: 500;
     }
 
     .btn-primary {
@@ -288,77 +236,99 @@
       color: #fff;
     }
 
-    .btn-primary:hover:not(:disabled) {
+    .btn-primary:hover {
       background: var(--accent-hover);
     }
 
     .btn-admin {
-      background: rgba(250, 204, 21, 0.12);
-      border-color: rgba(250, 204, 21, 0.35);
-      color: #fde047;
+      background: var(--admin-bg);
+      border-color: var(--admin-bg);
+      color: #fff;
     }
 
-    .btn-admin:hover:not(:disabled) {
-      background: rgba(250, 204, 21, 0.22);
+    .btn-admin:hover {
+      background: var(--admin-hover);
+    }
+
+    .file-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
     }
 
     .container {
+      flex: 1;
       display: grid;
-      grid-template-columns: minmax(0, 1fr) clamp(300px, 27vw, 410px);
-      gap: clamp(12px, 2vw, 22px);
-      padding: clamp(12px, 2vw, 22px);
-      max-width: 1920px;
+      grid-template-columns: minmax(0, 1fr) 360px;
+      gap: 16px;
+      padding: 16px 20px;
+      max-width: 1600px;
       width: 100%;
       margin: 0 auto;
-      flex: 1;
-      align-items: start;
     }
 
     .player-section {
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      min-width: 0;
-      width: 100%;
+      gap: 12px;
     }
 
     .video-box {
       position: relative;
-      background: #000;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: 70dvh;
+      background: var(--video-bg);
       border-radius: 12px;
       overflow: hidden;
       border: 1px solid var(--border);
-      aspect-ratio: 16 / 9;
-      width: 100%;
-      max-height: min(62dvh, 780px);
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
     }
 
     video {
       width: 100%;
       height: 100%;
       display: block;
-      object-fit: contain;
-      background: #000;
+      background: var(--video-bg);
     }
 
     .now-playing-card {
-      background: var(--bg-card);
+      background: linear-gradient(135deg, var(--player-grad-start), var(--player-grad-end));
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 6px 8px;
+      border-radius: 12px;
+      padding: 14px 16px;
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px;
       flex-wrap: wrap;
-      min-width: 0;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
     }
 
     .now-playing-info {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
       min-width: 0;
-      max-width: 50%;
-      flex: 0 1 50%;
+    }
+
+    .channel-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .channel-meta {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .status-msg {
+      font-size: 0.82rem;
+      color: var(--accent);
+      min-height: 18px;
     }
 
     .player-controls {
@@ -366,84 +336,43 @@
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
-      flex-shrink: 0;
     }
 
     .quality-control {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 6px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
       background: var(--bg-main);
       border: 1px solid var(--border);
-      border-radius: 7px;
-      padding: 3px 6px;
-      font-size: 0.72rem;
-      color: var(--text-muted);
-      max-width: 50%;
-      flex: 0 1 48%;
+      border-radius: 8px;
+      padding: 4px 8px;
     }
 
     .quality-control select {
-      border: none;
-      background: transparent;
-      padding: 2px 1px;
-      font-size: 0.72rem;
-      color: var(--text-main);
-      cursor: pointer;
-      min-width: 0;
-      max-width: 100%;
-    }
-
-    .channel-title {
-      font-size: clamp(0.78rem, 1vw, 0.92rem);
-      font-weight: 700;
-      line-height: 1.2;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .channel-meta {
-      color: var(--text-muted);
-      font-size: 0.7rem;
-      margin-top: 1px;
-      line-height: 1.25;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .status-msg {
-      font-size: 0.68rem;
-      color: var(--accent);
-      margin-top: 1px;
-      line-height: 1.25;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      padding: 4px 8px;
+      font-size: 0.82rem;
+      background: var(--bg-card);
     }
 
     .sidebar {
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 12px;
+      padding: 14px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      max-height: calc(100dvh - 90px);
-      min-height: 280px;
+      gap: 12px;
+      max-height: calc(100dvh - 155px);
       position: sticky;
-      top: 72px;
-      min-width: 0;
-      width: 100%;
+      top: 76px;
     }
 
     .filters {
       display: flex;
       gap: 8px;
       align-items: center;
-      min-width: 0;
     }
 
     .filters select {
@@ -452,157 +381,151 @@
     }
 
     .count-badge {
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       color: var(--text-muted);
       white-space: nowrap;
-      flex-shrink: 0;
     }
 
     .channel-list {
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 7px;
-      padding-right: 3px;
-      flex: 1;
-      min-height: 0;
-      -webkit-overflow-scrolling: touch;
-    }
-
-    .channel-list::-webkit-scrollbar {
-      width: 5px;
-    }
-
-    .channel-list::-webkit-scrollbar-thumb {
-      background: var(--border);
-      border-radius: 999px;
+      gap: 8px;
+      padding-right: 2px;
     }
 
     .channel-item {
-      background: var(--bg-main);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 8px 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--bg-main);
+      border: 1px solid transparent;
       cursor: pointer;
-      transition: 0.18s ease;
-      min-width: 0;
+      transition: 0.18s;
     }
 
     .channel-item:hover {
       background: var(--bg-hover);
-      border-color: var(--accent);
+      border-color: var(--border);
     }
 
     .channel-item.active {
-      background: var(--accent-soft);
       border-color: var(--accent);
+      background: rgba(59, 130, 246, 0.14);
     }
 
     .channel-logo {
-      width: 40px;
-      height: 26px;
+      width: 34px;
+      height: 34px;
+      border-radius: 7px;
       object-fit: contain;
-      background: var(--bg-card);
-      border-radius: 5px;
+      background: #ffffff;
       padding: 2px;
       flex-shrink: 0;
     }
 
     .channel-info {
-      min-width: 0;
       flex: 1;
+      min-width: 0;
     }
 
     .channel-name {
+      font-size: 0.95rem;
       font-weight: 600;
-      font-size: 0.88rem;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
     .channel-cat {
-      font-size: 0.74rem;
+      font-size: 0.75rem;
       color: var(--text-muted);
+      margin-top: 2px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
     .channel-actions {
-      display: inline-flex;
+      display: flex;
       align-items: center;
-      gap: 2px;
+      gap: 4px;
       flex-shrink: 0;
     }
 
-    .icon-action-btn {
+    .icon-action-btn, .fav-btn {
       background: transparent;
       border: none;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      padding: 4px 5px;
+      font-size: 0.95rem;
+      padding: 4px 6px;
       border-radius: 6px;
+      line-height: 1;
+      color: var(--text-muted);
     }
 
-    .icon-action-btn:hover {
-      background: var(--bg-hover);
+    .icon-action-btn:hover, .fav-btn:hover {
+      background: rgba(255, 255, 255, 0.08);
       color: var(--text-main);
     }
 
     .icon-action-btn.delete-btn:hover {
       color: #f87171;
+      background: rgba(239, 68, 68, 0.14);
     }
 
     .fav-btn {
-      background: transparent;
-      border: none;
       font-size: 1.1rem;
-      color: var(--text-muted);
-      padding: 4px 5px;
-      flex-shrink: 0;
-    }
-
-    .fav-btn:hover {
-      background: transparent;
-      transform: scale(1.1);
     }
 
     .fav-btn.active {
-      color: var(--star);
+      color: var(--fav);
     }
 
     .bottom-utility-bar {
-      background: var(--bg-main);
-      border-top: 1px solid var(--border);
-      padding: 10px clamp(12px, 2.5vw, 24px);
+      max-width: 1600px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 20px 10px;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 8px 12px;
+      flex-wrap: wrap;
+      gap: 8px;
     }
 
     .bottom-utility-group {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
+      flex-wrap: wrap;
       gap: 8px;
     }
 
-    footer.site-footer {
+    .info-nav-btn {
+      background: var(--bg-card);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+    }
+
+    .info-nav-btn:hover {
+      color: var(--text-main);
+      background: var(--bg-hover);
+    }
+
+    .site-footer {
       background: var(--bg-card);
       border-top: 1px solid var(--border);
-      padding: 12px clamp(12px, 2.5vw, 24px);
+      padding: 12px 20px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 8px 16px;
+      gap: 10px;
       font-size: 0.8rem;
       color: var(--text-muted);
     }
@@ -610,34 +533,34 @@
     .footer-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
       align-items: center;
+      gap: 14px;
     }
 
     .footer-link-btn {
       background: transparent;
       border: none;
-      color: var(--text-muted);
       padding: 2px 4px;
       font-size: 0.8rem;
+      color: var(--text-muted);
       text-decoration: underline;
       text-underline-offset: 3px;
     }
 
     .footer-link-btn:hover {
       background: transparent;
-      color: var(--accent);
+      color: var(--text-main);
     }
 
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.72);
+      background: rgba(0, 0, 0, 0.65);
       display: none;
       align-items: center;
       justify-content: center;
       z-index: 50;
-      padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+      padding: 16px;
     }
 
     .modal-backdrop.open {
@@ -647,19 +570,19 @@
     .modal {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: clamp(14px, 2.5vw, 22px);
+      border-radius: 12px;
       width: 100%;
-      max-width: 460px;
-      max-height: 90dvh;
-      overflow-y: auto;
+      max-width: 440px;
+      padding: 18px;
       display: flex;
       flex-direction: column;
       gap: 12px;
+      max-height: 88dvh;
+      overflow-y: auto;
     }
 
     .modal.modal-wide {
-      max-width: 600px;
+      max-width: 560px;
     }
 
     .modal h3 {
@@ -891,14 +814,14 @@
       <input type="text" id="searchInput" data-i18n-placeholder="searchPlaceholder" placeholder="ຄົ້ນຫາຊ່ອງ..." />
 
       <label class="btn-primary file-btn is-hidden" id="openM3uFileBtn">
-        <span data-i18n="openM3uFile">ເປີດໄຟລ໌ .M3U</span>
+        <span data-i18n="openM3uFile">ເປີດໄຟລ໌ Playlist</span>
         <input type="file" id="m3uFileInput" accept=".m3u,.m3u8,text/plain" hidden />
       </label>
 
-      <button id="openM3uUrlModal" class="is-hidden" data-i18n="openM3uUrl">ໂຫຼດ .M3U ຈາກ URL</button>
+      <button id="openM3uUrlModal" class="is-hidden" data-i18n="openM3uUrl">ໂຫຼດ Playlist ຈາກ URL</button>
       <button type="button" id="seedFirebaseBtn" class="is-hidden">⬆️ ອັບໂຫຼດຊ່ອງເລີ່ມຕົ້ນ</button>
       <button class="btn-primary is-hidden" id="openAddModal" data-i18n="addChannelBtn">+ ເພີ່ມຊ່ອງ</button>
-      <button class="btn-admin is-hidden" id="adminToggleBtn" data-i18n="adminBtn">ແອັດມິນ</button>
+      <button class="btn-admin" id="adminToggleBtn" data-i18n="adminBtn">ແອັດມິນ</button>
       <button id="resetDefaultBtn" data-i18n="resetBtn" data-i18n-title="resetTitle" title="ໂຫຼດລາຍການຊ່ອງເລີ່ມຕົ້ນຄືນ">ຣີເຊັດລາຍການ</button>
     </div>
   </header>
@@ -1027,8 +950,8 @@
         <input type="text" id="newChannelName" placeholder="ຊື່ຊ່ອງ (ເຊັ່ນ: Lao News TV)" />
       </label>
       <label>
-        <span>ລິ້ງສາຍສົດ (.m3u8 ຫຼື .mp4)</span>
-        <input type="url" id="newChannelUrl" placeholder="ລິ້ງສາຍສົດ (.m3u8 ຫຼື .mp4)" />
+        <span id="newChannelUrlLabel">ລິ້ງສາຍສົດ</span>
+        <input type="url" id="newChannelUrl" placeholder="ລິ້ງສາຍສົດ (Live Stream URL)" />
       </label>
       <label>
         <span>ໝວດໝູ່</span>
@@ -1048,10 +971,10 @@
 
   <div class="modal-backdrop" id="m3uUrlModal">
     <div class="modal">
-      <h3>ນຳເຂົ້າ Playlist (.m3u / .m3u8) ຈາກ URL</h3>
-      <input type="url" id="m3uUrlInput" placeholder="https://example.com/playlist.m3u" />
-      <p class="modal-note">
-        ໝາຍເຫດ: ເຊີເວີປາຍທາງຕ້ອງອະນຸຍາດ CORS (Access-Control-Allow-Origin) ຈຶ່ງຈະດຶງໄຟລ໌ຜ່ານ Browser ໄດ້ໂດຍກົງ. ຖ້າຕິດ CORS ໃຫ້ດາວໂຫຼດໄຟລ໌ .m3u ແລ້ວກົດ <strong>ເປີດໄຟລ໌ .M3U</strong> ແທນ.
+      <h3 id="m3uUrlModalTitle">ນຳເຂົ້າ Playlist ຈາກ URL</h3>
+      <input type="url" id="m3uUrlInput" placeholder="https://example.com/playlist" />
+      <p class="modal-note" id="m3uUrlModalNote">
+        ໝາຍເຫດ: ເຊີເວີປາຍທາງຕ້ອງອະນຸຍາດ CORS (Access-Control-Allow-Origin) ຈຶ່ງຈະດຶງໄຟລ໌ຜ່ານ Browser ໄດ້ໂດຍກົງ. ຖ້າຕິດ CORS ໃຫ້ດາວໂຫຼດໄຟລ໌ Playlist ແລ້ວກົດ <strong>ເປີດໄຟລ໌ Playlist</strong> ແທນ.
       </p>
       <div class="modal-actions">
         <button id="closeM3uUrlModal">ຍົກເລີກ</button>
@@ -1125,8 +1048,8 @@
         privacyBtn: 'ຄວາມເປັນສ່ວນຕົວ',
         reloadApiBtn: '🔄 ໂຫຼດຈາກ DATA',
         reloadApiTitle: 'ໂຫຼດຂໍ້ມູນຊ່ອງຈາກ DATA ໃໝ່',
-        openM3uFile: 'ເປີດໄຟລ໌ .M3U',
-        openM3uUrl: 'ໂຫຼດ .M3U ຈາກ URL',
+        openM3uFile: 'ເປີດໄຟລ໌ Playlist',
+        openM3uUrl: 'ໂຫຼດ Playlist ຈາກ URL',
         addChannelBtn: '+ ເພີ່ມຊ່ອງ',
         editChannelTitle: 'ແກ້ໄຂຊ່ອງໂທລະພາບ',
         adminBtn: 'ແອັດມິນ',
@@ -1158,7 +1081,7 @@
         favTitle: 'ຊ່ອງທີ່ມັກ',
         editBtnTitle: 'ແກ້ໄຂຊ່ອງ',
         deleteBtnTitle: 'ລົບຊ່ອງ',
-        confirmDeleteChannel: 'ທ່ານຕ້ອງການລົບຊ່ອງນີ້ອອກຈາກ DATA ແທ້ບໍ່?',
+        confirmDeleteChannel: 'ທ່ານຕ້ອງການລຶບຊ່ອງນີ້ອອກຈາກ DATA ແທ້ບໍ່?',
         adminModalTitle: 'ເຂົ້າສູ່ໂໝດແອັດມິນ',
         adminCodePlaceholder: 'ປ້ອນລະຫັດແອັດມິນ',
         adminWrongCode: 'ລະຫັດແອັດມິນບໍ່ຖືກຕ້ອງ',
@@ -1168,13 +1091,14 @@
         closeBtn: 'ປິດ',
         confirmBtn: 'ຢືນຢັນ',
         addModalTitle: 'ເພີ່ມຊ່ອງໂທລະພາບໃໝ່',
+        newChUrlLabel: 'ລິ້ງສາຍສົດ',
         newChNamePlaceholder: 'ຊື່ຊ່ອງ (ເຊັ່ນ: Lao News TV)',
-        newChUrlPlaceholder: 'ລິ້ງສາຍສົດ (.m3u8 ຫຼື .mp4)',
+        newChUrlPlaceholder: 'ລິ້ງສາຍສົດ (Live Stream URL)',
         newChCatPlaceholder: 'ໝວດໝູ່ (ເຊັ່ນ: General, News)',
         saveBtn: 'ບັນທຶກ',
         aboutTitle: 'ກ່ຽວກັບເຮົາ (About Us)',
         aboutBody: `
-          <p><strong>TV Pulse — Live TV Player</strong> ແມ່ນເວັບແອັບສຳລັບຮັບຊົມຊ່ອງໂທລະພາບສົດຜ່ານລະບົບ HLS (.m3u8) ແລະ ວິດີໂອສະຕຣີມມິງ ພ້ອມລະບົບຈັດການລາຍການຊ່ອງແບບ Real-time ຜ່ານ DATA Cloud Firestore.</p>
+          <p><strong>TV Pulse — Live TV Player</strong> ແມ່ນເວັບແອັບສຳລັບຮັບຊົມຊ່ອງໂທລະພາບສົດຜ່ານລະບົບ Live Stream ແລະ ວິດີໂອສະຕຣີມມິງ ພ້ອມລະບົບຈັດການລາຍການຊ່ອງແບບ Real-time ຜ່ານ DATA Cloud Firestore.</p>
           <ul>
             <li>ຮອງຮັບ 4 ພາສາ: ພາສາລາວ, ພາສາໄທ, ພາສາອັງກິດ ແລະ ພາສາຫວຽດນາມ.</li>
             <li>ປັບໂທນສີໜ້າຈໍໄດ້ 5 ໂທນ, ຄົ້ນຫາຊ່ອງ, ແຍກໝວດໝູ່ ແລະ ບັນທຶກຊ່ອງທີ່ມັກ.</li>
@@ -1214,8 +1138,8 @@
         privacyBtn: 'ความเป็นส่วนตัว',
         reloadApiBtn: '🔄 โหลดจาก DATA',
         reloadApiTitle: 'โหลดข้อมูลช่องจาก DATA ใหม่',
-        openM3uFile: 'เปิดไฟล์ .M3U',
-        openM3uUrl: 'โหลด .M3U จาก URL',
+        openM3uFile: 'เปิดไฟล์ Playlist',
+        openM3uUrl: 'โหลด Playlist จาก URL',
         addChannelBtn: '+ เพิ่มช่อง',
         editChannelTitle: 'แก้ไขช่องโทรทัศน์',
         adminBtn: 'แอดมิน',
@@ -1257,13 +1181,14 @@
         closeBtn: 'ปิด',
         confirmBtn: 'ยืนยัน',
         addModalTitle: 'เพิ่มช่องโทรทัศน์ใหม่',
+        newChUrlLabel: 'ลิงก์สตรีมสด',
         newChNamePlaceholder: 'ชื่อช่อง (เช่น: Thai News TV)',
-        newChUrlPlaceholder: 'ลิงก์สตรีมสด (.m3u8 หรือ .mp4)',
+        newChUrlPlaceholder: 'ลิงก์สตรีมสด (Live Stream URL)',
         newChCatPlaceholder: 'หมวดหมู่ (เช่น: General, News)',
         saveBtn: 'บันทึก',
         aboutTitle: 'เกี่ยวกับเรา (About Us)',
         aboutBody: `
-          <p><strong>TV Pulse — Live TV Player</strong> คือเว็บแอปสำหรับรับชมช่องโทรทัศน์สดผ่านสตรีม HLS (.m3u8) และวิดีโอออนไลน์ พร้อมระบบจัดการช่องแบบ Real-time ผ่าน DATA Cloud Firestore</p>
+          <p><strong>TV Pulse — Live TV Player</strong> คือเว็บแอปสำหรับรับชมช่องโทรทัศน์สดผ่านสตรีม Live Stream และวิดีโอออนไลน์ พร้อมระบบจัดการช่องแบบ Real-time ผ่าน DATA Cloud Firestore</p>
           <ul>
             <li>รองรับ 4 ภาษา: ลาว, ไทย, อังกฤษ และเวียดนาม</li>
             <li>ปรับธีมสีได้ 5 แบบ ค้นหาช่อง กรองหมวดหมู่ และบันทึกช่องโปรด</li>
@@ -1303,8 +1228,8 @@
         privacyBtn: 'Privacy',
         reloadApiBtn: '🔄 Reload DATA',
         reloadApiTitle: 'Reload channels from DATA',
-        openM3uFile: 'Open .M3U File',
-        openM3uUrl: 'Load .M3U from URL',
+        openM3uFile: 'Open Playlist File',
+        openM3uUrl: 'Load Playlist from URL',
         addChannelBtn: '+ Add Channel',
         editChannelTitle: 'Edit TV Channel',
         adminBtn: 'Admin',
@@ -1346,13 +1271,14 @@
         closeBtn: 'Close',
         confirmBtn: 'Confirm',
         addModalTitle: 'Add New TV Channel',
+        newChUrlLabel: 'Live Stream URL',
         newChNamePlaceholder: 'Channel name (e.g., Global News TV)',
-        newChUrlPlaceholder: 'Stream URL (.m3u8 or .mp4)',
+        newChUrlPlaceholder: 'Live stream URL',
         newChCatPlaceholder: 'Category (e.g., General, News)',
         saveBtn: 'Save',
         aboutTitle: 'About Us',
         aboutBody: `
-          <p><strong>TV Pulse — Live TV Player</strong> is a web application for watching live television streams over HLS (.m3u8) and streaming media with real-time channel management powered by DATA Cloud Firestore.</p>
+          <p><strong>TV Pulse — Live TV Player</strong> is a web application for watching live television streams and streaming media with real-time channel management powered by DATA Cloud Firestore.</p>
           <ul>
             <li>Supports 4 languages: Lao, Thai, English, and Vietnamese.</li>
             <li>Includes 5 color themes, instant search, category filtering, and favorites.</li>
@@ -1392,8 +1318,8 @@
         privacyBtn: 'Quyền riêng tư',
         reloadApiBtn: '🔄 Tải lại DATA',
         reloadApiTitle: 'Tải lại dữ liệu kênh từ DATA',
-        openM3uFile: 'Mở file .M3U',
-        openM3uUrl: 'Tải .M3U từ URL',
+        openM3uFile: 'Mở file Playlist',
+        openM3uUrl: 'Tải Playlist từ URL',
         addChannelBtn: '+ Thêm kênh',
         editChannelTitle: 'Chỉnh sửa kênh truyền hình',
         adminBtn: 'Admin',
@@ -1435,13 +1361,14 @@
         closeBtn: 'Đóng',
         confirmBtn: 'Xác nhận',
         addModalTitle: 'Thêm kênh truyền hình mới',
+        newChUrlLabel: 'Link luồng trực tiếp',
         newChNamePlaceholder: 'Tên kênh (VD: VTV News)',
-        newChUrlPlaceholder: 'Link luồng trực tiếp (.m3u8 hoặc .mp4)',
+        newChUrlPlaceholder: 'Link luồng trực tiếp (Live Stream URL)',
         newChCatPlaceholder: 'Danh mục (VD: General, News)',
         saveBtn: 'Lưu',
         aboutTitle: 'Giới thiệu (About Us)',
         aboutBody: `
-          <p><strong>TV Pulse — Live TV Player</strong> là ứng dụng web xem truyền hình trực tuyến qua luồng HLS (.m3u8) và đa phương tiện với khả năng quản lý kênh theo thời gian thực qua DATA Cloud Firestore.</p>
+          <p><strong>TV Pulse — Live TV Player</strong> là ứng dụng web xem truyền hình trực tuyến qua luồng phát trực tiếp và đa phương tiện với khả năng quản lý kênh theo thời gian thực qua DATA Cloud Firestore.</p>
           <ul>
             <li>Hỗ trợ 4 ngôn ngữ: Tiếng Lào, Tiếng Thái, Tiếng Anh và Tiếng Việt.</li>
             <li>5 giao diện màu, tìm kiếm nhanh, lọc danh mục và lưu kênh yêu thích.</li>
@@ -1509,6 +1436,10 @@
       const proxyBase = String(HLS_PROXY_URL || '').trim();
       if (!proxyBase) return clean;
       return `${proxyBase}${encodeURIComponent(clean)}`;
+    }
+
+    function maskStreamExtension(url = '') {
+      return String(url).replace(/\.m3u8(\?.*)?$/i, '');
     }
 
     const rawM3uData = `#EXTM3U
@@ -1766,6 +1697,7 @@ https://cdn-edge.iiptvcdn.com/live_event/smil:d36f-93c1-9c58-fdcc-427f.smil/play
               category: pendingMeta ? pendingMeta.category : 'General',
               logo: pendingMeta ? pendingMeta.logo : '',
               url: line,
+              updatedAt: Date.now(),
               order: index
             });
           }
@@ -1778,10 +1710,12 @@ https://cdn-edge.iiptvcdn.com/live_event/smil:d36f-93c1-9c58-fdcc-427f.smil/play
 
     const defaultChannels = parseM3U(rawM3uData);
 
-    try { sessionStorage.removeItem('tv_admin_logged_in'); } catch (_) {}
     let channels = JSON.parse(localStorage.getItem(STORAGE_CHANNELS_KEY)) || [...defaultChannels];
     let favorites = JSON.parse(localStorage.getItem(STORAGE_FAVS_KEY)) || [];
     let isAdmin = false;
+    try {
+      isAdmin = sessionStorage.getItem(ADMIN_SESSION_KEY) === '1';
+    } catch (_) {}
     let editingChannelId = null;
     let currentChannel = null;
     let hlsInstance = null;
@@ -1835,6 +1769,7 @@ https://cdn-edge.iiptvcdn.com/live_event/smil:d36f-93c1-9c58-fdcc-427f.smil/play
 
     const addModal = document.getElementById('addModal');
     const channelModalTitleEl = document.getElementById('channelModalTitle');
+    const newChannelUrlLabelEl = document.getElementById('newChannelUrlLabel');
     const newChannelNameEl = document.getElementById('newChannelName');
     const newChannelUrlEl = document.getElementById('newChannelUrl');
     const newChannelCategoryEl = document.getElementById('newChannelCategory');
@@ -1935,23 +1870,25 @@ https://cdn-edge.iiptvcdn.com/live_event/smil:d36f-93c1-9c58-fdcc-427f.smil/play
     }
 
     function updateAdminUI() {
-      isAdmin = false;
-      openAddModalBtn.classList.add('is-hidden');
-      openM3uFileBtn.classList.add('is-hidden');
-      openM3uUrlModalBtn.classList.add('is-hidden');
-      seedFirebaseBtn.classList.add('is-hidden');
-      adminBadge.classList.add('is-hidden');
-      adminToggleBtn.classList.add('is-hidden');
-      adminToggleBtn.textContent = t('adminBtn');
+      openAddModalBtn.classList.toggle('is-hidden', !isAdmin);
+      seedFirebaseBtn.classList.toggle('is-hidden', !isAdmin);
+      openM3uFileBtn.classList.toggle('is-hidden', !isAdmin);
+      openM3uUrlModalBtn.classList.toggle('is-hidden', !isAdmin);
+      adminBadge.classList.toggle('is-hidden', !isAdmin);
+      adminToggleBtn.classList.remove('is-hidden');
+      adminToggleBtn.textContent = isAdmin ? t('logoutAdminBtn') : t('adminBtn');
       renderChannels();
     }
 
-    function setAdminLoggedIn(_state) {
-      isAdmin = false;
-      editingChannelId = null;
-      try { sessionStorage.removeItem(ADMIN_SESSION_KEY); } catch (_) {}
-      adminModal.classList.remove('open');
-      addModal.classList.remove('open');
+    function setAdminLoggedIn(state) {
+      isAdmin = Boolean(state);
+      if (isAdmin) {
+        try { sessionStorage.setItem(ADMIN_SESSION_KEY, '1'); } catch (_) {}
+      } else {
+        editingChannelId = null;
+        try { sessionStorage.removeItem(ADMIN_SESSION_KEY); } catch (_) {}
+        addModal.classList.remove('open');
+      }
       updateAdminUI();
     }
 
@@ -1988,11 +1925,12 @@ https://cdn-edge.iiptvcdn.com/live_event/smil:d36f-93c1-9c58-fdcc-427f.smil/play
       if (!isSafeHttpUrl(url)) return null;
 
       return {
-        id: docSnap.id,
+        id: String(data.id || docSnap.id).trim() || docSnap.id,
         name: String(data.name || '').trim() || `Live Stream ${idx + 1}`,
         category: String(data.category || '').trim() || 'General',
         logo: isSafeHttpUrl(data.logo) ? String(data.logo).trim() : '',
         url,
+        updatedAt: Number(data.updatedAt) || 0,
         order: typeof data.order === 'number' ? data.order : idx
       };
     }
@@ -2023,9 +1961,14 @@ https://cdn-edge.iiptvcdn.com/live_event/smil:d36f-93c1-9c58-fdcc-427f.smil/play
           videoEl.removeAttribute('src');
           videoEl.load();
         } else {
+          const urlChanged = currentChannel.url !== updatedCurrent.url;
           currentChannel = updatedCurrent;
           currentTitleEl.textContent = updatedCurrent.name;
           currentCategoryEl.textContent = `${t('categoryPrefix')}${updatedCurrent.category || 'General'}`;
+          if (urlChanged) {
+            playChannel(updatedCurrent);
+            return;
+          }
         }
       } else if (autoPlayFirst && channels.length > 0) {
         playChannel(channels[0]);
@@ -2093,24 +2036,28 @@ https://cdn-edge.iiptvcdn.com/live_event/smil:d36f-93c1-9c58-fdcc-427f.smil/play
     }
 
     async function upsertChannelToFirestore(channelObj, isUpdate = false) {
+      const updatedAt = Number(channelObj.updatedAt) || Date.now();
       const docRef = doc(db, CHANNELS_COLLECTION, channelObj.id);
+      const payload = {
+        id: channelObj.id,
+        name: channelObj.name,
+        url: channelObj.url,
+        logo: channelObj.logo || '',
+        category: channelObj.category || 'General',
+        updatedAt,
+        order: typeof channelObj.order === 'number' ? channelObj.order : 0
+      };
+
       if (isUpdate) {
         await updateDoc(docRef, {
-          name: channelObj.name,
-          url: channelObj.url,
-          category: channelObj.category,
-          logo: channelObj.logo || '',
-          updatedAt: serverTimestamp()
+          ...payload,
+          serverUpdatedAt: serverTimestamp()
         });
       } else {
         await setDoc(docRef, {
-          name: channelObj.name,
-          url: channelObj.url,
-          category: channelObj.category,
-          logo: channelObj.logo || '',
-          order: typeof channelObj.order === 'number' ? channelObj.order : 0,
+          ...payload,
           createdAt: serverTimestamp(),
-          updatedAt: serverTimestamp()
+          serverUpdatedAt: serverTimestamp()
         });
       }
     }
@@ -2132,18 +2079,22 @@ https://cdn-edge.iiptvcdn.com/live_event/smil:d36f-93c1-9c58-fdcc-427f.smil/play
       }
 
       const chunkSize = 400;
+      const nowBase = Date.now();
       for (let i = 0; i < list.length; i += chunkSize) {
         const chunk = list.slice(i, i + chunkSize);
         const batch = writeBatch(db);
         chunk.forEach((ch, idx) => {
-          const ref = doc(db, CHANNELS_COLLECTION, ch.id || makeChannelId(ch.url, i + idx));
+          const chId = ch.id || makeChannelId(ch.url, i + idx);
+          const ref = doc(db, CHANNELS_COLLECTION, chId);
           batch.set(ref, {
+            id: chId,
             name: ch.name,
             url: ch.url,
-            category: ch.category || 'General',
             logo: ch.logo || '',
+            category: ch.category || 'General',
+            updatedAt: Number(ch.updatedAt) || (nowBase + i + idx),
             order: typeof ch.order === 'number' ? ch.order : i + idx,
-            updatedAt: serverTimestamp()
+            serverUpdatedAt: serverTimestamp()
           }, { merge: true });
         });
         await batch.commit();
@@ -2273,11 +2224,12 @@ https://cdn-edge.iiptvcdn.com/live_event/smil:d36f-93c1-9c58-fdcc-427f.smil/play
       editingChannelId = channel.id;
       channelModalTitleEl.textContent = t('editChannelTitle');
       newChannelNameEl.value = channel.name || '';
-      newChannelUrlEl.value = channel.url || '';
+      newChannelUrlEl.value = maskStreamExtension(channel.url || '');
       newChannelCategoryEl.value = channel.category || 'General';
       newChannelLogoEl.value = channel.logo || '';
       channelModalErrorEl.textContent = '';
       addModal.classList.add('open');
+      setTimeout(() => newChannelNameEl.focus(), 50);
     }
 
     async function handleDeleteChannel(e, channel) {
@@ -2365,9 +2317,11 @@ https://cdn-edge.iiptvcdn.com/live_event/smil:d36f-93c1-9c58-fdcc-427f.smil/play
         return;
       }
 
+      const nowTs = Date.now();
       const prepared = newList.map((ch, idx) => ({
         ...ch,
         id: ch.id || makeChannelId(ch.url, idx),
+        updatedAt: Number(ch.updatedAt) || (nowTs + idx),
         order: replaceExisting ? idx : -1 * (newList.length - idx)
       }));
 
@@ -2386,7 +2340,15 @@ https://cdn-edge.iiptvcdn.com/live_event/smil:d36f-93c1-9c58-fdcc-427f.smil/play
     }
 
     adminToggleBtn.onclick = () => {
-      setAdminLoggedIn(false);
+      if (isAdmin) {
+        setAdminLoggedIn(false);
+        setStatus(t('adminLoggedOutMsg'));
+        return;
+      }
+      adminErrorMsg.textContent = '';
+      adminCodeInput.value = '';
+      adminModal.classList.add('open');
+      setTimeout(() => adminCodeInput.focus(), 50);
     };
 
     closeAdminModalBtn.onclick = () => {
@@ -2466,6 +2428,7 @@ https://cdn-edge.iiptvcdn.com/live_event/smil:d36f-93c1-9c58-fdcc-427f.smil/play
       newChannelLogoEl.value = '';
       channelModalErrorEl.textContent = '';
       addModal.classList.add('open');
+      setTimeout(() => newChannelNameEl.focus(), 50);
     };
 
     closeAddModalBtn.onclick = () => {
@@ -2475,12 +2438,17 @@ https://cdn-edge.iiptvcdn.com/live_event/smil:d36f-93c1-9c58-fdcc-427f.smil/play
 
     saveChannelBtn.onclick = async () => {
       if (!isAdmin) return;
-      const name = newChannelNameEl.value.trim();
-      const url = newChannelUrlEl.value.trim();
-      const category = newChannelCategoryEl.value.trim() || 'General';
-      const logo = newChannelLogoEl.value.trim();
+      const chName = newChannelNameEl.value.trim();
+      const existing = editingChannelId ? channels.find(c => c.id === editingChannelId) : null;
+      let chUrl = newChannelUrlEl.value.trim();
+      if (existing && chUrl === maskStreamExtension(existing.url)) {
+        chUrl = existing.url;
+      }
+      const chCategory = newChannelCategoryEl.value.trim() || 'General';
+      const chLogo = newChannelLogoEl.value.trim();
+      const nowTs = Date.now();
 
-      if (!name || !url || !isSafeHttpUrl(url)) {
+      if (!chName || !chUrl || !isSafeHttpUrl(chUrl)) {
         channelModalErrorEl.textContent = t('statusStreamError');
         return;
       }
@@ -2490,13 +2458,14 @@ https://cdn-edge.iiptvcdn.com/live_event/smil:d36f-93c1-9c58-fdcc-427f.smil/play
 
       try {
         if (editingChannelId) {
-          const existing = channels.find(c => c.id === editingChannelId);
+          const urlChanged = existing && existing.url !== chUrl;
           const updatedCh = {
             id: editingChannelId,
-            name,
-            url,
-            category,
-            logo: isSafeHttpUrl(logo) ? logo : '',
+            name: chName,
+            url: chUrl,
+            category: chCategory,
+            logo: isSafeHttpUrl(chLogo) ? chLogo : '',
+            updatedAt: nowTs,
             order: existing && typeof existing.order === 'number' ? existing.order : 0
           };
           await upsertChannelToFirestore(updatedCh, true);
@@ -2504,19 +2473,25 @@ https://cdn-edge.iiptvcdn.com/live_event/smil:d36f-93c1-9c58-fdcc-427f.smil/play
             currentChannel = updatedCh;
             currentTitleEl.textContent = updatedCh.name;
             currentCategoryEl.textContent = `${t('categoryPrefix')}${updatedCh.category}`;
+            if (urlChanged) {
+              playChannel(updatedCh);
+            }
           }
           setStatus(t('statusChannelUpdated'));
         } else {
           const minOrder = channels.reduce((min, c) => Math.min(min, typeof c.order === 'number' ? c.order : 0), 0);
+          const newChId = `${makeChannelId(chUrl, nowTs)}-${Math.random().toString(36).slice(2, 6)}`;
           const newCh = {
-            id: `${makeChannelId(url, Date.now())}-${Math.random().toString(36).slice(2, 6)}`,
-            name,
-            url,
-            category,
-            logo: isSafeHttpUrl(logo) ? logo : '',
+            id: newChId,
+            name: chName,
+            url: chUrl,
+            category: chCategory,
+            logo: isSafeHttpUrl(chLogo) ? chLogo : '',
+            updatedAt: nowTs,
             order: minOrder - 1
           };
           await upsertChannelToFirestore(newCh, false);
+          playChannel(newCh);
           setStatus(t('statusChannelSaved'));
         }
 
@@ -2599,6 +2574,7 @@ https://cdn-edge.iiptvcdn.com/live_event/smil:d36f-93c1-9c58-fdcc-427f.smil/play
       confirmAdminBtn.textContent = t('confirmBtn');
 
       channelModalTitleEl.textContent = editingChannelId ? t('editChannelTitle') : t('addModalTitle');
+      if (newChannelUrlLabelEl) newChannelUrlLabelEl.textContent = t('newChUrlLabel');
       newChannelNameEl.placeholder = t('newChNamePlaceholder');
       newChannelUrlEl.placeholder = t('newChUrlPlaceholder');
       newChannelCategoryEl.placeholder = t('newChCatPlaceholder');
