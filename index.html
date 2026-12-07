@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>ເບິ່ງໂທລະພາບອອນລາຍ — Live TV Player</title>
+  <link rel="icon" href="data:,">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -977,6 +978,15 @@
 
     const WORKER_API_URL = 'https://multi-app-api.saisathomevongvilay.workers.dev/api/items';
     const WORKER_APP_NAME = 'tv';
+    const HLS_PROXY_URL = ''; // ใส่ URL ของ Worker Proxy เช่น 'https://hls-proxy.your-subdomain.workers.dev/proxy?url=' (เว้นว่างไว้ถ้าไม่ใช้)
+
+    function resolveStreamUrl(rawUrl) {
+      const clean = String(rawUrl || '').trim();
+      if (!/^https?:\/\//i.test(clean)) return clean;
+      const proxyBase = String(HLS_PROXY_URL || '').trim();
+      if (!proxyBase) return clean;
+      return `${proxyBase}${encodeURIComponent(clean)}`;
+    }
 
     const rawM3uData = `#EXTM3U
 #PLAYLIST:Popular Thailand IPTV - CODECS.COM
@@ -1601,15 +1611,16 @@ https://amg17931-zee-amg17931c4-samsung-th-5592.playouts.now.amagi.tv/playlist/a
       }
 
       const url = channel.url.trim();
+      const playableUrl = resolveStreamUrl(url);
       const isHls = url.toLowerCase().includes('.m3u8');
 
-      if (window.location.protocol === 'https:' && url.startsWith('http://')) {
+      if (!HLS_PROXY_URL && window.location.protocol === 'https:' && url.startsWith('http://')) {
         setStatus('ຄຳເຕືອນ: ລິ້ງເປັນ http:// ໃນໜ້າ https:// ບາງ Browser ອາດບລັອກ', true);
       }
 
       if (isHls && window.Hls && window.Hls.isSupported()) {
         hlsInstance = new Hls({ enableWorker: true });
-        hlsInstance.loadSource(url);
+        hlsInstance.loadSource(playableUrl);
         hlsInstance.attachMedia(videoEl);
 
         hlsInstance.on(Hls.Events.MANIFEST_PARSED, (_, data) => {
@@ -1618,7 +1629,6 @@ https://amg17931-zee-amg17931c4-samsung-th-5592.playouts.now.amagi.tv/playlist/a
           videoEl.play().catch(() => {
             setStatus('ກົດປຸ່ມ Play ເທິງວິດີໂອເພື່ອເລີ່ມຮັບຊົມ');
           });
-        });
 
         hlsInstance.on(Hls.Events.ERROR, (_, data) => {
           if (data.fatal) {
@@ -1626,7 +1636,7 @@ https://amg17931-zee-amg17931c4-samsung-th-5592.playouts.now.amagi.tv/playlist/a
           }
         });
       } else {
-        videoEl.src = url;
+        videoEl.src = playableUrl;
         videoEl.play()
           .then(() => setStatus('ກຳລັງຫຼິ້ນສາຍສົດ'))
           .catch(() => setStatus('ກົດ Play ເພື່ອເລີ່ມຫຼິ້ນ ຫຼື ກວດສອບລິ້ງ', true));
