@@ -872,11 +872,9 @@
 
       <input type="text" id="searchInput" data-i18n-placeholder="searchPlaceholder" placeholder="ຄົ້ນຫາຊ່ອງ..." />
 
-      <button type="button" class="info-nav-btn" id="openAboutBtn">ກ່ຽວກັບເຮົາ</button>
-      <button type="button" class="info-nav-btn" id="openContactBtn">ຕິດຕໍ່</button>
-      <button type="button" class="info-nav-btn" id="openPrivacyBtn">ຄວາມເປັນສ່ວນຕົວ</button>
+    
 
-      <button type="button" id="reloadApiBtn" data-i18n="reloadApiBtn" data-i18n-title="reloadApiTitle" title="ໂຫຼດຂໍ້ມູນຊ່ອງຈາກ Firebase ໃໝ່">🔄 ໂຫຼດຈາກ Firebase</button>
+      <button type="button" id="reloadApiBtn" data-i18n="reloadApiBtn" data-i18n-title="reloadApiTitle" title="ໂຫຼດຂໍ້ມູນຊ່ອງຈາກ Firebase ໃໝ່">🔄 </button>
 
       <label class="btn-primary file-btn is-hidden" id="openM3uFileBtn">
         <span data-i18n="openM3uFile">ເປີດໄຟລ໌ .M3U</span>
@@ -1266,7 +1264,7 @@
           <p>เราให้ความสำคัญกับความเป็นส่วนตัวของผู้ใช้งาน โดยมีรายละเอียดการจัดการข้อมูลดังนี้:</p>
           <ul>
             <li><strong>Local Storage & Session Storage:</strong> จัดเก็บการตั้งค่าภาษา ธีมสี ช่องโปรด และสถานะการใช้งานในเบราว์เซอร์ของผู้ใช้</li>
-            <li><strong>Firebase Services:</strong> ใช้ Cloud Firestore สำหรับซิงค์รายการช่องและข้อความติดต่อ (เมื่อมีการส่ง) ร่วมกับ Firebase Analytics เพื่อวิเคราะห์การใช้งานโดยรวม</li>
+            <li><strong>Services:</strong> ใช้ Cloud สำหรับซิงค์รายการช่องและข้อความติดต่อ (เมื่อมีการส่ง) ร่วมกับ Analytics เพื่อวิเคราะห์การใช้งานโดยรวม</li>
             <li><strong>สตรีมภายนอก:</strong> สัญญาณสดถูกโหลดจากแหล่งต้นทางของแต่ละช่อง ซึ่งอาจขึ้นอยู่กับ CORS หรือข้อจำกัดภูมิภาค (Geo-blocking) ของผู้ให้บริการ</li>
           </ul>
         `
@@ -1278,7 +1276,7 @@
         aboutBtn: 'About Us',
         contactBtn: 'Contact',
         privacyBtn: 'Privacy',
-        reloadApiBtn: '🔄 Reload Firebase',
+        reloadApiBtn: '🔄 ',
         reloadApiTitle: 'Reload channels from Firebase',
         openM3uFile: 'Open .M3U File',
         openM3uUrl: 'Load .M3U from URL',
@@ -1329,11 +1327,11 @@
         saveBtn: 'Save',
         aboutTitle: 'About Us',
         aboutBody: `
-          <p><strong>TV Pulse — Live TV Player</strong> is a web application for watching live television streams over HLS (.m3u8) and streaming media with real-time channel management powered by Firebase Cloud Firestore.</p>
+          <p><strong>TV Pulse — Live TV Player</strong> is a web application for watching live television streams over HLS (.m3u8) and streaming media with real-time channel management powered by Cloud .</p>
           <ul>
             <li>Supports 4 languages: Lao, Thai, English, and Vietnamese.</li>
             <li>Includes 5 color themes, instant search, category filtering, and favorites.</li>
-            <li>Supports real-time channel updates (add, edit, delete) via Firebase.</li>
+            <li>Supports real-time channel updates (add, edit, delete) .</li>
           </ul>
         `,
         contactTitle: 'Contact Us',
@@ -1355,7 +1353,7 @@
           <p>We respect your privacy and handle application data as described below:</p>
           <ul>
             <li><strong>Local & Session Storage:</strong> Stores your selected language, color theme, favorite channels, and session preferences locally in your browser.</li>
-            <li><strong>Firebase Services:</strong> Uses Cloud Firestore to sync channel data and contact messages (when submitted), plus Firebase Analytics for aggregate usage insights.</li>
+            <li><strong> Services:</strong> Uses Cloud to sync channel data and contact messages (when submitted), plus Analytics for aggregate usage insights.</li>
             <li><strong>Third-Party Streams:</strong> Live streams are loaded directly from external channel sources and may be subject to CORS policies or regional geo-blocking.</li>
           </ul>
         `
@@ -1367,8 +1365,8 @@
         aboutBtn: 'Giới thiệu',
         contactBtn: 'Liên hệ',
         privacyBtn: 'Quyền riêng tư',
-        reloadApiBtn: '🔄 Tải lại Firebase',
-        reloadApiTitle: 'Tải lại dữ liệu kênh từ Firebase',
+        reloadApiBtn: '🔄 ',
+        reloadApiTitle: 'Tải lại dữ liệu kênh ',
         openM3uFile: 'Mở file .M3U',
         openM3uUrl: 'Tải .M3U từ URL',
         addChannelBtn: '+ Thêm kênh',
@@ -1379,13 +1377,13 @@
         selectChannel: 'Chọn một kênh để xem',
         categoryPrefix: 'Danh mục: ',
         statusReady: 'Sẵn sàng',
-        statusLoadingFirebase: 'Đang tải kênh từ Firebase...',
-        statusFirebaseSynced: 'Đã đồng bộ kênh từ Firebase',
-        statusFirebaseError: 'Lỗi kết nối Firebase',
-        statusChannelSaved: 'Đã lưu kênh lên Firebase',
-        statusChannelUpdated: 'Đã cập nhật kênh trên Firebase',
-        statusChannelDeleted: 'Đã xóa kênh khỏi Firebase',
-        statusSeeded: 'Đã tải kênh mặc định lên Firebase',
+        statusLoadingFirebase: 'Đang tải kênh ...',
+        statusFirebaseSynced: 'Đã đồng bộ kênh ',
+        statusFirebaseError: 'Lỗi kết nối ',
+        statusChannelSaved: 'Đã lưu kênh lên ',
+        statusChannelUpdated: 'Đã cập nhật kênh trên ',
+        statusChannelDeleted: 'Đã xóa kênh khỏi ',
+        statusSeeded: 'Đã tải kênh mặc định lên ',
         statusConnecting: 'Đang kết nối luồng trực tiếp...',
         statusLive: 'Đang phát trực tiếp',
         statusPlaying: 'Đang phát luồng trực tiếp',
@@ -1402,7 +1400,7 @@
         favTitle: 'Yêu thích',
         editBtnTitle: 'Sửa kênh',
         deleteBtnTitle: 'Xóa kênh',
-        confirmDeleteChannel: 'Xóa kênh này khỏi Firebase?',
+        confirmDeleteChannel: 'Xóa kênh này khỏi?',
         adminModalTitle: 'Đăng nhập chế độ Admin',
         adminCodePlaceholder: 'Nhập mã Admin',
         adminWrongCode: 'Mã Admin không chính xác',
@@ -1418,11 +1416,11 @@
         saveBtn: 'Lưu',
         aboutTitle: 'Giới thiệu (About Us)',
         aboutBody: `
-          <p><strong>TV Pulse — Live TV Player</strong> là ứng dụng web xem truyền hình trực tuyến qua luồng HLS (.m3u8) và đa phương tiện với khả năng quản lý kênh theo thời gian thực qua Firebase Cloud Firestore.</p>
+          <p><strong>TV Pulse — Live TV Player</strong> là ứng dụng web xem truyền hình trực tuyến qua luồng HLS (.m3u8) và đa phương tiện với khả năng quản lý kênh theo thời gian thực qua  Cloud.</p>
           <ul>
             <li>Hỗ trợ 4 ngôn ngữ: Tiếng Lào, Tiếng Thái, Tiếng Anh và Tiếng Việt.</li>
             <li>5 giao diện màu, tìm kiếm nhanh, lọc danh mục và lưu kênh yêu thích.</li>
-            <li>Cập nhật danh sách kênh (thêm / sửa / xóa) trực tiếp trên Firebase.</li>
+            <li>Cập nhật danh sách kênh (thêm / sửa / xóa) trực tiếp .</li>
           </ul>
         `,
         contactTitle: 'Liên hệ (Contact Us)',
@@ -1433,7 +1431,7 @@
         contactNameLabel: 'Tên của bạn',
         contactNamePlaceholder: 'Nhập tên của bạn',
         contactEmailLabel: 'Email / Kênh liên hệ lại',
-        contactEmailPlaceholder: 'example@email.com hoặc mạng xã hội',
+        contactEmailPlaceholder: 'saisathomevongvilay@email.com hoặc mạng xã hội',
         contactMsgLabel: 'Nội dung / Báo lỗi kênh',
         contactMsgPlaceholder: 'Nhập nội dung tin nhắn hoặc tên kênh...',
         contactSendBtn: 'Gửi tin nhắn',
@@ -1444,7 +1442,7 @@
           <p>Chúng tôi tôn trọng quyền riêng tư của người dùng với cách xử lý dữ liệu như sau:</p>
           <ul>
             <li><strong>Local Storage & Session Storage:</strong> Lưu ngôn ngữ, giao diện màu, kênh yêu thích và trạng thái phiên ngay trên trình duyệt của bạn.</li>
-            <li><strong>Dịch vụ Firebase:</strong> Sử dụng Cloud Firestore để đồng bộ danh sách kênh và tin nhắn liên hệ (nếu gửi), cùng Firebase Analytics để thống kê sử dụng chung.</li>
+            <li><strong>Dịch vụ :</strong> Sử dụng Cloud  để đồng bộ danh sách kênh và tin nhắn liên hệ (nếu gửi), cùng  Analytics để thống kê sử dụng chung.</li>
             <li><strong>Luồng bên thứ ba:</strong> Luồng phát được tải trực tiếp từ nguồn kênh bên ngoài và có thể phụ thuộc vào CORS hoặc chặn theo khu vực (Geo-blocking).</li>
           </ul>
         `
@@ -2269,7 +2267,7 @@ https://cdn-edge.iiptvcdn.com/live_event/smil:d36f-93c1-9c58-fdcc-427f.smil/play
         setStatus(t('statusChannelDeleted'));
       } catch (err) {
         console.error('Delete channel error:', err);
-        setStatus(`${t('statusFirebaseError')}: ${err.message}`, true);
+        setStatus(`${t('statusError')}: ${err.message}`, true);
       }
     }
 
@@ -2349,16 +2347,16 @@ https://cdn-edge.iiptvcdn.com/live_event/smil:d36f-93c1-9c58-fdcc-427f.smil/play
       }));
 
       try {
-        setStatus(t('statusLoadingFirebase'));
+        setStatus(t('statusLoading'));
         await batchSaveChannelsToFirestore(prepared, replaceExisting);
         setStatus(t('statusFirebaseSynced'));
       } catch (err) {
-        console.error('Import to Firestore error:', err);
+        console.error('Import to  error:', err);
         channels = replaceExisting ? prepared : [...prepared, ...channels];
         saveLocalCache();
         rebuildCategoryOptions();
         renderChannels();
-        setStatus(`${t('statusFirebaseError')}: ${err.message}`, true);
+        setStatus(`${t('statusError')}: ${err.message}`, true);
       }
     }
 
@@ -2501,7 +2499,7 @@ https://cdn-edge.iiptvcdn.com/live_event/smil:d36f-93c1-9c58-fdcc-427f.smil/play
         addModal.classList.remove('open');
       } catch (err) {
         console.error('Save channel error:', err);
-        channelModalErrorEl.textContent = `${t('statusFirebaseError')}: ${err.message}`;
+        channelModalErrorEl.textContent = `${t('statusError')}: ${err.message}`;
       } finally {
         saveChannelBtn.disabled = false;
       }
