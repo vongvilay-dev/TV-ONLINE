@@ -418,97 +418,6 @@
       text-overflow: ellipsis;
     }
 
-    .worker-panel {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      min-width: 0;
-    }
-
-    .worker-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .worker-title {
-      font-size: 0.9rem;
-      font-weight: 600;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .worker-badge {
-      font-size: 0.72rem;
-      color: var(--text-main);
-      background: var(--accent-soft);
-      border: 1px solid var(--accent);
-      padding: 2px 8px;
-      border-radius: 999px;
-    }
-
-    .worker-admin-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      padding-top: 6px;
-      border-top: 1px solid var(--border);
-    }
-
-    .worker-admin-bar input {
-      flex: 1 1 150px;
-      font-size: 0.82rem;
-    }
-
-    .worker-items {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
-      gap: 8px;
-    }
-
-    .worker-item-card {
-      background: var(--bg-main);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 10px;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-      font-size: 0.8rem;
-      min-width: 0;
-    }
-
-    .worker-item-title {
-      font-weight: 600;
-      color: var(--text-main);
-      word-break: break-word;
-    }
-
-    .worker-item-detail {
-      color: var(--text-muted);
-      font-size: 0.75rem;
-      margin-top: 2px;
-      word-break: break-all;
-    }
-
-    .btn-mini-danger {
-      padding: 4px 8px;
-      font-size: 0.72rem;
-      background: rgba(239, 68, 68, 0.14);
-      border-color: rgba(239, 68, 68, 0.35);
-      color: #fca5a5;
-      flex-shrink: 0;
-    }
-
     .sidebar {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -572,7 +481,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       cursor: pointer;
       transition: 0.18s ease;
       min-width: 0;
@@ -619,12 +528,37 @@
       text-overflow: ellipsis;
     }
 
+    .channel-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .icon-action-btn {
+      background: transparent;
+      border: none;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      padding: 4px 5px;
+      border-radius: 6px;
+    }
+
+    .icon-action-btn:hover {
+      background: var(--bg-hover);
+      color: var(--text-main);
+    }
+
+    .icon-action-btn.delete-btn:hover {
+      color: #f87171;
+    }
+
     .fav-btn {
       background: transparent;
       border: none;
       font-size: 1.1rem;
       color: var(--text-muted);
-      padding: 4px 6px;
+      padding: 4px 5px;
       flex-shrink: 0;
     }
 
@@ -668,6 +602,14 @@
 
     .modal h3 {
       font-size: 1.05rem;
+    }
+
+    .modal label {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
     }
 
     .modal input {
@@ -838,7 +780,7 @@
 
       <input type="text" id="searchInput" data-i18n-placeholder="searchPlaceholder" placeholder="ຄົ້ນຫາຊ່ອງ..." />
 
-      <button type="button" id="reloadApiBtn" class="is-hidden" data-i18n="reloadApiBtn" data-i18n-title="reloadApiTitle" title="ໂຫຼດຂໍ້ມູນຊ່ອງຈາກ API ໃໝ່">🔄 ໂຫຼດຈາກ API</button>
+      <button type="button" id="reloadApiBtn" data-i18n="reloadApiBtn" data-i18n-title="reloadApiTitle" title="ໂຫຼດຂໍ້ມູນຊ່ອງຈາກ Firebase ໃໝ່">🔄 ໂຫຼດຈາກ Firebase</button>
 
       <label class="btn-primary file-btn is-hidden" id="openM3uFileBtn">
         <span data-i18n="openM3uFile">ເປີດໄຟລ໌ .M3U</span>
@@ -846,8 +788,9 @@
       </label>
 
       <button id="openM3uUrlModal" class="is-hidden" data-i18n="openM3uUrl">ໂຫຼດ .M3U ຈາກ URL</button>
+      <button type="button" id="seedFirebaseBtn" class="is-hidden">⬆️ ອັບໂຫຼດຊ່ອງເລີ່ມຕົ້ນ</button>
       <button class="btn-primary is-hidden" id="openAddModal" data-i18n="addChannelBtn">+ ເພີ່ມຊ່ອງ</button>
-      <button class="btn-admin is-hidden" id="adminToggleBtn" data-i18n="adminBtn">ແອັດມິນ</button>
+      <button class="btn-admin" id="adminToggleBtn" data-i18n="adminBtn">ແອັດມິນ</button>
       <button id="resetDefaultBtn" data-i18n="resetBtn" data-i18n-title="resetTitle" title="ໂຫຼດລາຍການຊ່ອງເລີ່ມຕົ້ນຄືນ">ຣີເຊັດລາຍການ</button>
     </div>
   </header>
@@ -872,27 +815,6 @@
             </select>
           </label>
           <button id="reloadStreamBtn">ໂຫຼດສາຍໃໝ່</button>
-        </div>
-      </div>
-
-      <div class="worker-panel" id="workerPanel">
-        <div class="worker-header">
-          <div class="worker-title">
-            <span>☁️ ລາຍການຈາກ Cloudflare Worker API (app=tv)</span>
-            <span class="worker-badge" id="workerCountBadge">0 ລາຍການ</span>
-          </div>
-          <button type="button" id="refreshWorkerBtn">ໂຫຼດ Worker ໃໝ່</button>
-        </div>
-
-        <div class="worker-admin-bar is-hidden" id="workerAdminBar">
-          <input type="password" id="workerTokenInput" placeholder="ADMIN_TOKEN" />
-          <input type="text" id="workerTitleInput" placeholder="ຊື່ຊ່ອງ / ຫົວຂໍ້" />
-          <input type="text" id="workerDetailInput" placeholder="ລິ້ງ .m3u8 / ລາຍລະອຽດ" />
-          <button type="button" class="btn-primary" id="addWorkerItemBtn">ບັນທຶກລົງ Worker</button>
-        </div>
-
-        <div class="worker-items" id="workerItemsBox">
-          <div class="modal-note">ກຳລັງໂຫຼດຂໍ້ມູນຈາກ Worker API...</div>
         </div>
       </div>
     </section>
@@ -924,10 +846,24 @@
 
   <div class="modal-backdrop" id="addModal">
     <div class="modal">
-      <h3>ເພີ່ມຊ່ອງໂທລະພາບໃໝ່</h3>
-      <input type="text" id="newChannelName" placeholder="ຊື່ຊ່ອງ (ເຊັ່ນ: Lao News TV)" />
-      <input type="url" id="newChannelUrl" placeholder="ລິ້ງສາຍສົດ (.m3u8 ຫຼື .mp4)" />
-      <input type="text" id="newChannelCategory" placeholder="ໝວດໝູ່ (ເຊັ່ນ: General, News)" value="General" />
+      <h3 id="channelModalTitle">ເພີ່ມຊ່ອງໂທລະພາບໃໝ່</h3>
+      <label>
+        <span>ຊື່ຊ່ອງ</span>
+        <input type="text" id="newChannelName" placeholder="ຊື່ຊ່ອງ (ເຊັ່ນ: Lao News TV)" />
+      </label>
+      <label>
+        <span>ລິ້ງສາຍສົດ (.m3u8 ຫຼື .mp4)</span>
+        <input type="url" id="newChannelUrl" placeholder="ລິ້ງສາຍສົດ (.m3u8 ຫຼື .mp4)" />
+      </label>
+      <label>
+        <span>ໝວດໝູ່</span>
+        <input type="text" id="newChannelCategory" placeholder="ໝວດໝູ່ (ເຊັ່ນ: General, News)" value="General" />
+      </label>
+      <label>
+        <span>ລິ້ງໂລໂກ້ (ທາງເລືອກ)</span>
+        <input type="url" id="newChannelLogo" placeholder="https://example.com/logo.png" />
+      </label>
+      <div class="modal-error" id="channelModalError"></div>
       <div class="modal-actions">
         <button id="closeAddModal">ຍົກເລີກ</button>
         <button class="btn-primary" id="saveChannelBtn">ບັນທຶກ</button>
@@ -949,7 +885,41 @@
     </div>
   </div>
 
-  <script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+    import { getAnalytics, logEvent } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-analytics.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      getDocs,
+      setDoc,
+      updateDoc,
+      deleteDoc,
+      onSnapshot,
+      writeBatch,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDLzQgBqTcQcTFeSZBNgb1aqRJ_-0zuEFw",
+      authDomain: "tv-online-95322.firebaseapp.com",
+      projectId: "tv-online-95322",
+      storageBucket: "tv-online-95322.firebasestorage.app",
+      messagingSenderId: "269990274615",
+      appId: "1:269990274615:web:e53a17c151a256338ac1b2",
+      measurementId: "G-JQ2KZDMKVJ"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    let analytics = null;
+    try {
+      analytics = getAnalytics(app);
+    } catch (_) {}
+
+    const CHANNELS_COLLECTION = 'tv_channels';
+
     const STORAGE_LANG_KEY = 'tv_language_v1';
     const STORAGE_THEME_KEY = 'tv_theme_v1';
     const VALID_THEMES = ['midnight', 'emerald', 'crimson', 'violet', 'amber'];
@@ -964,7 +934,7 @@
     function updateFaviconColor(hexColor) {
       const faviconEl = document.getElementById('dynamicFavicon');
       if (!faviconEl) return;
-      const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='${hexColor}'/><rect x='13' y='17' width='38' height='26' rx='6' fill='none' stroke='#ffffff' stroke-width='4'/><polygon points='28,24 28,36 38,30' fill='#ffffff'/><path d='M24 49h16' stroke='#ffffff' stroke-width='4' stroke-linecap='round'/><circle cx='49' cy='15' r='5' fill='%23ef4444'/></svg>`;
+      const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='${hexColor}'/><rect x='13' y='17' width='38' height='26' rx='6' fill='none' stroke='%23ffffff' stroke-width='4'/><polygon points='28,24 28,36 38,30' fill='%23ffffff'/><path d='M24 49h16' stroke='%23ffffff' stroke-width='4' stroke-linecap='round'/><circle cx='49' cy='15' r='5' fill='%23ef4444'/></svg>`;
       faviconEl.href = `data:image/svg+xml,${encodeURIComponent(svg)}`;
     }
 
@@ -973,20 +943,25 @@
         pageTitle: 'ເບິ່ງໂທລະພາບອອນລາຍ — Live TV Player',
         brandTitle: 'ໂທລະພາບອອນລາຍ',
         searchPlaceholder: 'ຄົ້ນຫາຊ່ອງ...',
-        reloadApiBtn: '🔄 ໂຫຼດຈາກ API',
-        reloadApiTitle: 'ໂຫຼດຂໍ້ມູນຊ່ອງຈາກ API ໃໝ່',
+        reloadApiBtn: '🔄 ໂຫຼດຈາກ Firebase',
+        reloadApiTitle: 'ໂຫຼດຂໍ້ມູນຊ່ອງຈາກ Firebase ໃໝ່',
         openM3uFile: 'ເປີດໄຟລ໌ .M3U',
         openM3uUrl: 'ໂຫຼດ .M3U ຈາກ URL',
         addChannelBtn: '+ ເພີ່ມຊ່ອງ',
+        editChannelTitle: 'ແກ້ໄຂຊ່ອງໂທລະພາບ',
         adminBtn: 'ແອັດມິນ',
         logoutAdminBtn: 'ອອກຈາກແອັດມິນ',
         resetBtn: 'ຣີເຊັດລາຍການ',
         selectChannel: 'ເລືອກຊ່ອງເພື່ອຮັບຊົມ',
         categoryPrefix: 'ໝວດໝູ່: ',
         statusReady: 'ພ້ອມໃຊ້ງານ',
-        statusLoadingApi: 'ກຳລັງໂຫຼດຂໍ້ມູນຈາກ API...',
-        statusApiLoaded: 'ໂຫຼດຂໍ້ມູນຈາກ API ສຳເລັດແລ້ວ',
-        statusApiError: 'ໂຫຼດຂໍ້ມູນຈາກ API ບໍ່ສຳເລັດ',
+        statusLoadingFirebase: 'ກຳລັງດຶງຂໍ້ມູນຊ່ອງຈາກ Firebase...',
+        statusFirebaseSynced: 'ຊິ້ງຂໍ້ມູນຊ່ອງຈາກ Firebase ສຳເລັດແລ້ວ',
+        statusFirebaseError: 'ເກີດຂໍ້ຜິດພາດໃນການເຊື່ອມຕໍ່ Firebase',
+        statusChannelSaved: 'ບັນທຶກຊ່ອງລົງ Firebase ສຳເລັດແລ້ວ',
+        statusChannelUpdated: 'ແກ້ໄຂຊ່ອງໃນ Firebase ສຳເລັດແລ້ວ',
+        statusChannelDeleted: 'ລົບຊ່ອງອອກຈາກ Firebase ສຳເລັດແລ້ວ',
+        statusSeeded: 'ອັບໂຫຼດຊ່ອງເລີ່ມຕົ້ນຂຶ້ນ Firebase ສຳເລັດແລ້ວ',
         statusConnecting: 'ກຳລັງເຊື່ອມຕໍ່ສາຍສົດ...',
         statusLive: 'ກຳລັງອອກອາກາດສົດ',
         statusPlaying: 'ກຳລັງຫຼິ້ນສາຍສົດ',
@@ -1001,13 +976,9 @@
         channelUnit: 'ຊ່ອງ',
         noChannelFound: 'ບໍ່ພົບຊ່ອງທີ່ຄົ້ນຫາ',
         favTitle: 'ຊ່ອງທີ່ມັກ',
-        workerTitleLabel: '☁️ ລາຍການຈາກ Cloudflare Worker API (app=tv)',
-        workerRefreshBtn: 'ໂຫຼດ Worker ໃໝ່',
-        workerSaveBtn: 'ບັນທຶກລົງ Worker',
-        workerDeleteBtn: 'ລົບ',
-        workerLoadingBadge: 'ກຳລັງໂຫຼດ...',
-        workerErrorBadge: 'ຜິດພາດ',
-        workerEmpty: 'ຍັງບໍ່ມີລາຍການຈາກ Worker API (app=tv)',
+        editBtnTitle: 'ແກ້ໄຂຊ່ອງ',
+        deleteBtnTitle: 'ລົບຊ່ອງ',
+        confirmDeleteChannel: 'ທ່ານຕ້ອງການລົບຊ່ອງນີ້ອອກຈາກ Firebase ແທ້ບໍ່?',
         adminModalTitle: 'ເຂົ້າສູ່ໂໝດແອັດມິນ',
         adminCodePlaceholder: 'ປ້ອນລະຫັດແອັດມິນ',
         adminWrongCode: 'ລະຫັດແອັດມິນບໍ່ຖືກຕ້ອງ',
@@ -1025,20 +996,25 @@
         pageTitle: 'ดูทีวีออนไลน์ — Live TV Player',
         brandTitle: 'ทีวีออนไลน์',
         searchPlaceholder: 'ค้นหาช่อง...',
-        reloadApiBtn: '🔄 โหลดจาก API',
-        reloadApiTitle: 'โหลดข้อมูลช่องจาก API ใหม่',
+        reloadApiBtn: '🔄 โหลดจาก Firebase',
+        reloadApiTitle: 'โหลดข้อมูลช่องจาก Firebase ใหม่',
         openM3uFile: 'เปิดไฟล์ .M3U',
         openM3uUrl: 'โหลด .M3U จาก URL',
         addChannelBtn: '+ เพิ่มช่อง',
+        editChannelTitle: 'แก้ไขช่องโทรทัศน์',
         adminBtn: 'แอดมิน',
         logoutAdminBtn: 'ออกจากแอดมิน',
         resetBtn: 'รีเซ็ตรายการ',
         selectChannel: 'เลือกช่องเพื่อรับชม',
         categoryPrefix: 'หมวดหมู่: ',
         statusReady: 'พร้อมใช้งาน',
-        statusLoadingApi: 'กำลังโหลดข้อมูลจาก API...',
-        statusApiLoaded: 'โหลดข้อมูลจาก API สำเร็จแล้ว',
-        statusApiError: 'โหลดข้อมูลจาก API ไม่สำเร็จ',
+        statusLoadingFirebase: 'กำลังดึงข้อมูลช่องจาก Firebase...',
+        statusFirebaseSynced: 'ซิงค์ข้อมูลช่องจาก Firebase สำเร็จแล้ว',
+        statusFirebaseError: 'เกิดข้อผิดพลาดในการเชื่อมต่อ Firebase',
+        statusChannelSaved: 'บันทึกช่องลง Firebase สำเร็จแล้ว',
+        statusChannelUpdated: 'แก้ไขช่องใน Firebase สำเร็จแล้ว',
+        statusChannelDeleted: 'ลบช่องออกจาก Firebase สำเร็จแล้ว',
+        statusSeeded: 'อัปโหลดช่องเริ่มต้นขึ้น Firebase สำเร็จแล้ว',
         statusConnecting: 'กำลังเชื่อมต่อสัญญาณสด...',
         statusLive: 'กำลังออกอากาศสด',
         statusPlaying: 'กำลังเล่นสัญญาณสด',
@@ -1053,13 +1029,9 @@
         channelUnit: 'ช่อง',
         noChannelFound: 'ไม่พบช่องที่ค้นหา',
         favTitle: 'ช่องโปรด',
-        workerTitleLabel: '☁️ รายการจาก Cloudflare Worker API (app=tv)',
-        workerRefreshBtn: 'โหลด Worker ใหม่',
-        workerSaveBtn: 'บันทึกลง Worker',
-        workerDeleteBtn: 'ลบ',
-        workerLoadingBadge: 'กำลังโหลด...',
-        workerErrorBadge: 'ผิดพลาด',
-        workerEmpty: 'ยังไม่มีรายการจาก Worker API (app=tv)',
+        editBtnTitle: 'แก้ไขช่อง',
+        deleteBtnTitle: 'ลบช่อง',
+        confirmDeleteChannel: 'ต้องการลบช่องนี้ออกจาก Firebase หรือไม่?',
         adminModalTitle: 'เข้าสู่โหมดแอดมิน',
         adminCodePlaceholder: 'กรอกรหัสแอดมิน',
         adminWrongCode: 'รหัสแอดมินไม่ถูกต้อง',
@@ -1077,20 +1049,25 @@
         pageTitle: 'Online TV — Live TV Player',
         brandTitle: 'Live TV',
         searchPlaceholder: 'Search channels...',
-        reloadApiBtn: '🔄 Reload API',
-        reloadApiTitle: 'Reload channels from API',
+        reloadApiBtn: '🔄 Reload Firebase',
+        reloadApiTitle: 'Reload channels from Firebase',
         openM3uFile: 'Open .M3U File',
         openM3uUrl: 'Load .M3U from URL',
         addChannelBtn: '+ Add Channel',
+        editChannelTitle: 'Edit TV Channel',
         adminBtn: 'Admin',
         logoutAdminBtn: 'Logout Admin',
         resetBtn: 'Reset List',
         selectChannel: 'Select a channel to watch',
         categoryPrefix: 'Category: ',
         statusReady: 'Ready',
-        statusLoadingApi: 'Loading data from API...',
-        statusApiLoaded: 'Loaded data from API successfully',
-        statusApiError: 'Failed to load data from API',
+        statusLoadingFirebase: 'Fetching channels from Firebase...',
+        statusFirebaseSynced: 'Synced channels from Firebase',
+        statusFirebaseError: 'Firebase sync error',
+        statusChannelSaved: 'Saved channel to Firebase',
+        statusChannelUpdated: 'Updated channel in Firebase',
+        statusChannelDeleted: 'Deleted channel from Firebase',
+        statusSeeded: 'Uploaded default channels to Firebase',
         statusConnecting: 'Connecting to live stream...',
         statusLive: 'Live broadcast',
         statusPlaying: 'Playing live stream',
@@ -1105,13 +1082,9 @@
         channelUnit: 'channels',
         noChannelFound: 'No matching channels found',
         favTitle: 'Favorite',
-        workerTitleLabel: '☁️ Items from Cloudflare Worker API (app=tv)',
-        workerRefreshBtn: 'Refresh Worker',
-        workerSaveBtn: 'Save to Worker',
-        workerDeleteBtn: 'Delete',
-        workerLoadingBadge: 'Loading...',
-        workerErrorBadge: 'Error',
-        workerEmpty: 'No items from Worker API yet (app=tv)',
+        editBtnTitle: 'Edit channel',
+        deleteBtnTitle: 'Delete channel',
+        confirmDeleteChannel: 'Delete this channel from Firebase?',
         adminModalTitle: 'Enter Admin Mode',
         adminCodePlaceholder: 'Enter admin passcode',
         adminWrongCode: 'Invalid admin passcode',
@@ -1129,20 +1102,25 @@
         pageTitle: 'Xem TV Trực Tuyến — Live TV Player',
         brandTitle: 'TV Trực Tuyến',
         searchPlaceholder: 'Tìm kênh...',
-        reloadApiBtn: '🔄 Tải lại API',
-        reloadApiTitle: 'Tải lại dữ liệu kênh từ API',
+        reloadApiBtn: '🔄 Tải lại Firebase',
+        reloadApiTitle: 'Tải lại dữ liệu kênh từ Firebase',
         openM3uFile: 'Mở file .M3U',
         openM3uUrl: 'Tải .M3U từ URL',
         addChannelBtn: '+ Thêm kênh',
+        editChannelTitle: 'Chỉnh sửa kênh truyền hình',
         adminBtn: 'Admin',
         logoutAdminBtn: 'Thoát Admin',
         resetBtn: 'Đặt lại danh sách',
         selectChannel: 'Chọn một kênh để xem',
         categoryPrefix: 'Danh mục: ',
         statusReady: 'Sẵn sàng',
-        statusLoadingApi: 'Đang tải dữ liệu từ API...',
-        statusApiLoaded: 'Đã tải dữ liệu từ API thành công',
-        statusApiError: 'Không thể tải dữ liệu từ API',
+        statusLoadingFirebase: 'Đang tải kênh từ Firebase...',
+        statusFirebaseSynced: 'Đã đồng bộ kênh từ Firebase',
+        statusFirebaseError: 'Lỗi kết nối Firebase',
+        statusChannelSaved: 'Đã lưu kênh lên Firebase',
+        statusChannelUpdated: 'Đã cập nhật kênh trên Firebase',
+        statusChannelDeleted: 'Đã xóa kênh khỏi Firebase',
+        statusSeeded: 'Đã tải kênh mặc định lên Firebase',
         statusConnecting: 'Đang kết nối luồng trực tiếp...',
         statusLive: 'Đang phát trực tiếp',
         statusPlaying: 'Đang phát luồng trực tiếp',
@@ -1157,13 +1135,9 @@
         channelUnit: 'kênh',
         noChannelFound: 'Không tìm thấy kênh phù hợp',
         favTitle: 'Yêu thích',
-        workerTitleLabel: '☁️ Danh sách từ Cloudflare Worker API (app=tv)',
-        workerRefreshBtn: 'Tải lại Worker',
-        workerSaveBtn: 'Lưu lên Worker',
-        workerDeleteBtn: 'Xóa',
-        workerLoadingBadge: 'Đang tải...',
-        workerErrorBadge: 'Lỗi',
-        workerEmpty: 'Chưa có mục nào từ Worker API (app=tv)',
+        editBtnTitle: 'Sửa kênh',
+        deleteBtnTitle: 'Xóa kênh',
+        confirmDeleteChannel: 'Xóa kênh này khỏi Firebase?',
         adminModalTitle: 'Đăng nhập chế độ Admin',
         adminCodePlaceholder: 'Nhập mã Admin',
         adminWrongCode: 'Mã Admin không chính xác',
@@ -1205,11 +1179,7 @@
     const STORAGE_CHANNELS_KEY = 'tv_channels_v4';
     const STORAGE_FAVS_KEY = 'tv_favorites_v4';
     const ADMIN_SESSION_KEY = 'tv_admin_logged_in';
-    const WORKER_TOKEN_KEY = 'tv_worker_admin_token';
     const ADMIN_PASSCODE = ['999', '222', '46'].join('');
-
-    const WORKER_API_URL = 'https://multi-app-api.saisathomevongvilay.workers.dev/api/items';
-    const WORKER_APP_NAME = 'tv';
     const HLS_PROXY_URL = '';
 
     function resolveStreamUrl(rawUrl) {
@@ -1474,7 +1444,8 @@ https://cdn-edge.iiptvcdn.com/live_event/smil:d36f-93c1-9c58-fdcc-427f.smil/play
               name: pendingMeta ? pendingMeta.name : `Live Stream ${parsed.length + 1}`,
               category: pendingMeta ? pendingMeta.category : 'General',
               logo: pendingMeta ? pendingMeta.logo : '',
-              url: line
+              url: line,
+              order: index
             });
           }
           pendingMeta = null;
@@ -1486,12 +1457,14 @@ https://cdn-edge.iiptvcdn.com/live_event/smil:d36f-93c1-9c58-fdcc-427f.smil/play
 
     const defaultChannels = parseM3U(rawM3uData);
 
-    let channels = JSON.parse(localStorage.getItem(STORAGE_CHANNELS_KEY)) || defaultChannels;
+    let channels = JSON.parse(localStorage.getItem(STORAGE_CHANNELS_KEY)) || [...defaultChannels];
     let favorites = JSON.parse(localStorage.getItem(STORAGE_FAVS_KEY)) || [];
     let isAdmin = sessionStorage.getItem(ADMIN_SESSION_KEY) === '1';
-    let workerItems = [];
+    let editingChannelId = null;
     let currentChannel = null;
     let hlsInstance = null;
+    let unsubscribeChannels = null;
+    let hasReceivedFirestoreSnapshot = false;
 
     const videoEl = document.getElementById('videoPlayer');
     const currentTitleEl = document.getElementById('currentTitle');
@@ -1505,17 +1478,9 @@ https://cdn-edge.iiptvcdn.com/live_event/smil:d36f-93c1-9c58-fdcc-427f.smil/play
     const reloadStreamBtn = document.getElementById('reloadStreamBtn');
     const reloadApiBtn = document.getElementById('reloadApiBtn');
     const resetDefaultBtn = document.getElementById('resetDefaultBtn');
+    const seedFirebaseBtn = document.getElementById('seedFirebaseBtn');
     const m3uFileInput = document.getElementById('m3uFileInput');
     const openM3uFileBtn = document.getElementById('openM3uFileBtn');
-
-    const workerCountBadge = document.getElementById('workerCountBadge');
-    const workerItemsBox = document.getElementById('workerItemsBox');
-    const workerAdminBar = document.getElementById('workerAdminBar');
-    const workerTokenInput = document.getElementById('workerTokenInput');
-    const workerTitleInput = document.getElementById('workerTitleInput');
-    const workerDetailInput = document.getElementById('workerDetailInput');
-    const refreshWorkerBtn = document.getElementById('refreshWorkerBtn');
-    const addWorkerItemBtn = document.getElementById('addWorkerItemBtn');
 
     const adminBadge = document.getElementById('adminBadge');
     const adminToggleBtn = document.getElementById('adminToggleBtn');
@@ -1526,6 +1491,12 @@ https://cdn-edge.iiptvcdn.com/live_event/smil:d36f-93c1-9c58-fdcc-427f.smil/play
     const confirmAdminBtn = document.getElementById('confirmAdminBtn');
 
     const addModal = document.getElementById('addModal');
+    const channelModalTitleEl = document.getElementById('channelModalTitle');
+    const newChannelNameEl = document.getElementById('newChannelName');
+    const newChannelUrlEl = document.getElementById('newChannelUrl');
+    const newChannelCategoryEl = document.getElementById('newChannelCategory');
+    const newChannelLogoEl = document.getElementById('newChannelLogo');
+    const channelModalErrorEl = document.getElementById('channelModalError');
     const openAddModalBtn = document.getElementById('openAddModal');
     const closeAddModalBtn = document.getElementById('closeAddModal');
     const saveChannelBtn = document.getElementById('saveChannelBtn');
@@ -1534,17 +1505,6 @@ https://cdn-edge.iiptvcdn.com/live_event/smil:d36f-93c1-9c58-fdcc-427f.smil/play
     const openM3uUrlModalBtn = document.getElementById('openM3uUrlModal');
     const closeM3uUrlModalBtn = document.getElementById('closeM3uUrlModal');
     const fetchM3uUrlBtn = document.getElementById('fetchM3uUrlBtn');
-
-    try {
-      const savedToken = sessionStorage.getItem(WORKER_TOKEN_KEY);
-      if (savedToken) workerTokenInput.value = savedToken;
-    } catch (_) {}
-
-    workerTokenInput.addEventListener('input', () => {
-      try {
-        sessionStorage.setItem(WORKER_TOKEN_KEY, workerTokenInput.value.trim());
-      } catch (_) {}
-    });
 
     function resetQualityOptions(levels = []) {
       const options = [`<option value="-1">${escapeHtml(t('qualityAuto'))}</option>`];
@@ -1566,20 +1526,13 @@ https://cdn-edge.iiptvcdn.com/live_event/smil:d36f-93c1-9c58-fdcc-427f.smil/play
     }
 
     function updateAdminUI() {
-      openAddModalBtn.classList.add('is-hidden');
-      openM3uFileBtn.classList.add('is-hidden');
-      openM3uUrlModalBtn.classList.add('is-hidden');
-      adminToggleBtn.classList.add('is-hidden');
+      openAddModalBtn.classList.toggle('is-hidden', !isAdmin);
+      openM3uFileBtn.classList.toggle('is-hidden', !isAdmin);
+      openM3uUrlModalBtn.classList.toggle('is-hidden', !isAdmin);
+      seedFirebaseBtn.classList.toggle('is-hidden', !isAdmin);
       adminBadge.classList.toggle('is-hidden', !isAdmin);
-      workerAdminBar.classList.toggle('is-hidden', !isAdmin);
-      if (isAdmin) {
-        openAddModalBtn.classList.remove('is-hidden');
-        adminToggleBtn.classList.remove('is-hidden');
-        adminToggleBtn.textContent = t('logoutAdminBtn');
-      } else {
-        adminToggleBtn.textContent = t('adminBtn');
-      }
-      renderWorkerItems();
+      adminToggleBtn.textContent = isAdmin ? t('logoutAdminBtn') : t('adminBtn');
+      renderChannels();
     }
 
     function setAdminLoggedIn(state) {
@@ -1588,12 +1541,13 @@ https://cdn-edge.iiptvcdn.com/live_event/smil:d36f-93c1-9c58-fdcc-427f.smil/play
         sessionStorage.setItem(ADMIN_SESSION_KEY, '1');
       } else {
         sessionStorage.removeItem(ADMIN_SESSION_KEY);
+        editingChannelId = null;
         addModal.classList.remove('open');
       }
       updateAdminUI();
     }
 
-    function saveData() {
+    function saveLocalCache() {
       localStorage.setItem(STORAGE_CHANNELS_KEY, JSON.stringify(channels));
       localStorage.setItem(STORAGE_FAVS_KEY, JSON.stringify(favorites));
     }
@@ -1620,196 +1574,194 @@ https://cdn-edge.iiptvcdn.com/live_event/smil:d36f-93c1-9c58-fdcc-427f.smil/play
       }
     }
 
-    function normalizeWorkerChannel(item, idx) {
-      const candidateUrl = isSafeHttpUrl(item.detail)
-        ? item.detail.trim()
-        : (isSafeHttpUrl(item.url) ? item.url.trim() : '');
-      if (!candidateUrl) return null;
+    function normalizeFirestoreChannel(docSnap, idx) {
+      const data = docSnap.data() || {};
+      const url = String(data.url || '').trim();
+      if (!isSafeHttpUrl(url)) return null;
 
       return {
-        id: `wk-${item.id || idx}`,
-        name: item.title || `Worker Channel ${idx + 1}`,
-        category: item.category || 'Worker TV',
-        logo: isSafeHttpUrl(item.logo) ? item.logo.trim() : '',
-        url: candidateUrl,
-        fromWorker: true,
-        workerId: item.id != null ? String(item.id) : ''
+        id: docSnap.id,
+        name: String(data.name || '').trim() || `Live Stream ${idx + 1}`,
+        category: String(data.category || '').trim() || 'General',
+        logo: isSafeHttpUrl(data.logo) ? String(data.logo).trim() : '',
+        url,
+        order: typeof data.order === 'number' ? data.order : idx
       };
     }
 
-    function applyWorkerPrimaryChannels(items, { autoPlayFirst = false, preserveCurrent = true } = {}) {
-      const prevId = preserveCurrent && currentChannel ? currentChannel.id : null;
-      const prevUrl = preserveCurrent && currentChannel ? currentChannel.url : null;
+    function applyFirestoreChannels(fetchedList, { autoPlayFirst = false } = {}) {
+      const sorted = [...fetchedList].sort((a, b) => (a.order ?? 999999) - (b.order ?? 999999));
 
-      const apiChannels = Array.isArray(items)
-        ? items.map((item, idx) => normalizeWorkerChannel(item, idx)).filter(Boolean)
-        : [];
-
-      if (apiChannels.length > 0) {
-        channels = apiChannels;
-      } else {
-        channels = [...defaultChannels];
+      if (sorted.length > 0) {
+        channels = sorted;
+      } else if (hasReceivedFirestoreSnapshot) {
+        channels = [];
       }
 
       favorites = favorites.filter(id => channels.some(ch => ch.id === id));
-      saveData();
+      saveLocalCache();
       rebuildCategoryOptions();
 
-      let nextTarget = null;
-      if (prevId) {
-        nextTarget = channels.find(ch => ch.id === prevId) || null;
-      }
-      if (!nextTarget && prevUrl) {
-        nextTarget = channels.find(ch => ch.url === prevUrl) || null;
-      }
-      if (!nextTarget && (autoPlayFirst || !currentChannel) && channels.length > 0) {
-        nextTarget = channels[0];
-      }
-
-      if (nextTarget) {
-        const shouldPlay = autoPlayFirst || !currentChannel || currentChannel.url !== nextTarget.url;
-        currentChannel = nextTarget;
-        if (shouldPlay) {
-          playChannel(nextTarget);
-          return;
+      if (currentChannel) {
+        const updatedCurrent = channels.find(ch => ch.id === currentChannel.id);
+        if (!updatedCurrent) {
+          currentChannel = null;
+          currentTitleEl.textContent = t('selectChannel');
+          currentCategoryEl.textContent = `${t('categoryPrefix')}-`;
+          if (hlsInstance) {
+            hlsInstance.destroy();
+            hlsInstance = null;
+          }
+          videoEl.removeAttribute('src');
+          videoEl.load();
+        } else {
+          currentChannel = updatedCurrent;
+          currentTitleEl.textContent = updatedCurrent.name;
+          currentCategoryEl.textContent = `${t('categoryPrefix')}${updatedCurrent.category || 'General'}`;
         }
-      } else if (channels.length === 0) {
-        currentChannel = null;
-        currentTitleEl.textContent = t('selectChannel');
-        currentCategoryEl.textContent = `${t('categoryPrefix')}-`;
+      } else if (autoPlayFirst && channels.length > 0) {
+        playChannel(channels[0]);
+        return;
       }
 
       renderChannels();
     }
 
-    function renderWorkerItems() {
-      workerCountBadge.textContent = `${workerItems.length} ${t('channelUnit')}`;
-      if (!workerItems.length) {
-        workerItemsBox.innerHTML = `<div class="modal-note">${escapeHtml(t('workerEmpty'))}</div>`;
-        return;
+    function subscribeToFirestoreChannels({ autoPlayFirstOnFirstLoad = true } = {}) {
+      if (unsubscribeChannels) {
+        unsubscribeChannels();
+        unsubscribeChannels = null;
       }
 
-      workerItemsBox.innerHTML = workerItems.map(item => {
-        const safeUrl = isSafeHttpUrl(item.detail) ? item.detail.trim() : '';
-        return `
-          <div class="worker-item-card">
-            <div>
-              <div class="worker-item-title">${escapeHtml(item.title || 'Item')}</div>
-              <div class="worker-item-detail">${
-                safeUrl
-                  ? `<a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">${escapeHtml(safeUrl)}</a>`
-                  : escapeHtml(item.detail || '')
-              }</div>
-            </div>
-            ${
-              isAdmin
-                ? `<button type="button" class="btn-mini-danger" onclick="deleteWorkerItem('${encodeURIComponent(item.id)}')">${escapeHtml(t('workerDeleteBtn'))}</button>`
-                : ''
-            }
-          </div>
-        `;
-      }).join('');
+      setStatus(t('statusLoadingFirebase'));
+      let isFirstSnapshot = true;
+
+      unsubscribeChannels = onSnapshot(
+        collection(db, CHANNELS_COLLECTION),
+        (snapshot) => {
+          hasReceivedFirestoreSnapshot = true;
+          const list = [];
+          snapshot.forEach((docSnap, idx) => {
+            const ch = normalizeFirestoreChannel(docSnap, idx);
+            if (ch) list.push(ch);
+          });
+
+          const shouldAutoPlay = isFirstSnapshot && autoPlayFirstOnFirstLoad && !currentChannel;
+          isFirstSnapshot = false;
+
+          applyFirestoreChannels(list, { autoPlayFirst: shouldAutoPlay });
+          setStatus(t('statusFirebaseSynced'));
+        },
+        (error) => {
+          console.error('Firestore onSnapshot error:', error);
+          setStatus(`${t('statusFirebaseError')}: ${error.message}`, true);
+          if (!currentChannel && channels.length > 0 && autoPlayFirstOnFirstLoad) {
+            playChannel(channels[0]);
+          } else {
+            renderChannels();
+          }
+        }
+      );
     }
 
-    async function loadWorkerItems({ autoPlayFirst = false } = {}) {
-      workerCountBadge.textContent = t('workerLoadingBadge');
+    async function fetchChannelsOnce({ autoPlayFirst = false } = {}) {
+      setStatus(t('statusLoadingFirebase'));
       try {
-        const res = await fetch(`${WORKER_API_URL}?app=${encodeURIComponent(WORKER_APP_NAME)}`, {
-          cache: 'no-store'
+        const snap = await getDocs(collection(db, CHANNELS_COLLECTION));
+        hasReceivedFirestoreSnapshot = true;
+        const list = [];
+        snap.forEach((docSnap, idx) => {
+          const ch = normalizeFirestoreChannel(docSnap, idx);
+          if (ch) list.push(ch);
         });
-        const data = await res.json();
-        if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
-        workerItems = Array.isArray(data.items) ? data.items : [];
-        renderWorkerItems();
-        applyWorkerPrimaryChannels(workerItems, { autoPlayFirst, preserveCurrent: !autoPlayFirst });
+        applyFirestoreChannels(list, { autoPlayFirst });
+        setStatus(t('statusFirebaseSynced'));
         return true;
-      } catch (err) {
-        console.error('Worker GET error:', err);
-        workerCountBadge.textContent = t('workerErrorBadge');
-        workerItemsBox.innerHTML = `<div class="modal-error">Worker API: ${escapeHtml(err.message)}</div>`;
-        if (!channels.length) {
-          channels = [...defaultChannels];
-        }
-        rebuildCategoryOptions();
-        renderChannels();
-        if (autoPlayFirst && channels.length > 0 && !currentChannel) {
-          playChannel(channels[0]);
-        }
+      } catch (error) {
+        console.error('Firestore getDocs error:', error);
+        setStatus(`${t('statusFirebaseError')}: ${error.message}`, true);
         return false;
+      }
+    }
+
+    async function upsertChannelToFirestore(channelObj, isUpdate = false) {
+      const docRef = doc(db, CHANNELS_COLLECTION, channelObj.id);
+      if (isUpdate) {
+        await updateDoc(docRef, {
+          name: channelObj.name,
+          url: channelObj.url,
+          category: channelObj.category,
+          logo: channelObj.logo || '',
+          updatedAt: serverTimestamp()
+        });
+      } else {
+        await setDoc(docRef, {
+          name: channelObj.name,
+          url: channelObj.url,
+          category: channelObj.category,
+          logo: channelObj.logo || '',
+          order: typeof channelObj.order === 'number' ? channelObj.order : 0,
+          createdAt: serverTimestamp(),
+          updatedAt: serverTimestamp()
+        });
+      }
+    }
+
+    async function deleteChannelFromFirestore(channelId) {
+      await deleteDoc(doc(db, CHANNELS_COLLECTION, channelId));
+    }
+
+    async function batchSaveChannelsToFirestore(list, replaceAll = false) {
+      if (replaceAll) {
+        const existingSnap = await getDocs(collection(db, CHANNELS_COLLECTION));
+        const deleteBatch = writeBatch(db);
+        let delCount = 0;
+        existingSnap.forEach((d) => {
+          deleteBatch.delete(d.ref);
+          delCount++;
+        });
+        if (delCount > 0) await deleteBatch.commit();
+      }
+
+      const chunkSize = 400;
+      for (let i = 0; i < list.length; i += chunkSize) {
+        const chunk = list.slice(i, i + chunkSize);
+        const batch = writeBatch(db);
+        chunk.forEach((ch, idx) => {
+          const ref = doc(db, CHANNELS_COLLECTION, ch.id || makeChannelId(ch.url, i + idx));
+          batch.set(ref, {
+            name: ch.name,
+            url: ch.url,
+            category: ch.category || 'General',
+            logo: ch.logo || '',
+            order: typeof ch.order === 'number' ? ch.order : i + idx,
+            updatedAt: serverTimestamp()
+          }, { merge: true });
+        });
+        await batch.commit();
       }
     }
 
     reloadApiBtn.addEventListener('click', async () => {
       reloadApiBtn.disabled = true;
-      setStatus(t('statusLoadingApi'));
-      const ok = await loadWorkerItems();
-      if (ok) {
-        setStatus(t('statusApiLoaded'));
-      } else {
-        setStatus(t('statusApiError'), true);
-      }
+      await fetchChannelsOnce({ autoPlayFirst: !currentChannel });
       reloadApiBtn.disabled = false;
     });
 
-    window.deleteWorkerItem = async (encodedId) => {
+    seedFirebaseBtn.addEventListener('click', async () => {
       if (!isAdmin) return;
-      const token = workerTokenInput.value.trim();
-      if (!token) {
-        alert('ADMIN_TOKEN');
-        return;
-      }
-      const id = decodeURIComponent(encodedId);
-      if (!confirm('Delete?')) return;
-
+      seedFirebaseBtn.disabled = true;
+      setStatus(t('statusLoadingFirebase'));
       try {
-        const res = await fetch(`${WORKER_API_URL}/${encodeURIComponent(id)}?app=${encodeURIComponent(WORKER_APP_NAME)}`, {
-          method: 'DELETE',
-          headers: {
-            'Authorization': `Bearer ${token}`,
-            'X-Admin-Token': token
-          }
-        });
-        const data = await res.json();
-        if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
-        await loadWorkerItems();
+        await batchSaveChannelsToFirestore(defaultChannels, false);
+        setStatus(t('statusSeeded'));
       } catch (err) {
-        console.error('Worker DELETE error:', err);
-        alert(err.message);
+        console.error('Seed error:', err);
+        setStatus(`${t('statusFirebaseError')}: ${err.message}`, true);
+      } finally {
+        seedFirebaseBtn.disabled = false;
       }
-    };
-
-    addWorkerItemBtn.onclick = async () => {
-      if (!isAdmin) return;
-      const token = workerTokenInput.value.trim();
-      const title = workerTitleInput.value.trim();
-      const detail = workerDetailInput.value.trim();
-      if (!token || !title) {
-        alert('ADMIN_TOKEN & Title');
-        return;
-      }
-
-      try {
-        const res = await fetch(`${WORKER_API_URL}?app=${encodeURIComponent(WORKER_APP_NAME)}`, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': `Bearer ${token}`,
-            'X-Admin-Token': token
-          },
-          body: JSON.stringify({ app: WORKER_APP_NAME, title, detail })
-        });
-        const data = await res.json();
-        if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
-        workerTitleInput.value = '';
-        workerDetailInput.value = '';
-        await loadWorkerItems();
-      } catch (err) {
-        console.error('Worker POST error:', err);
-        alert(err.message);
-      }
-    };
-
-    refreshWorkerBtn.onclick = loadWorkerItems;
+    });
 
     function rebuildCategoryOptions() {
       const currentSelected = categoryFilterEl.value;
@@ -1835,6 +1787,16 @@ https://cdn-edge.iiptvcdn.com/live_event/smil:d36f-93c1-9c58-fdcc-427f.smil/play
       currentCategoryEl.textContent = `${t('categoryPrefix')}${channel.category || 'General'}`;
       setStatus(t('statusConnecting'));
       resetQualityOptions([]);
+
+      if (analytics) {
+        try {
+          logEvent(analytics, 'select_channel', {
+            channel_id: channel.id,
+            channel_name: channel.name,
+            category: channel.category || 'General'
+          });
+        } catch (_) {}
+      }
 
       if (hlsInstance) {
         hlsInstance.destroy();
@@ -1893,8 +1855,37 @@ https://cdn-edge.iiptvcdn.com/live_event/smil:d36f-93c1-9c58-fdcc-427f.smil/play
       } else {
         favorites.push(channelId);
       }
-      saveData();
+      saveLocalCache();
       renderChannels();
+    }
+
+    function openEditChannelModal(e, channel) {
+      e.stopPropagation();
+      if (!isAdmin || !channel) return;
+      editingChannelId = channel.id;
+      channelModalTitleEl.textContent = t('editChannelTitle');
+      newChannelNameEl.value = channel.name || '';
+      newChannelUrlEl.value = channel.url || '';
+      newChannelCategoryEl.value = channel.category || 'General';
+      newChannelLogoEl.value = channel.logo || '';
+      channelModalErrorEl.textContent = '';
+      addModal.classList.add('open');
+    }
+
+    async function handleDeleteChannel(e, channel) {
+      e.stopPropagation();
+      if (!isAdmin || !channel) return;
+      if (!confirm(t('confirmDeleteChannel'))) return;
+
+      try {
+        await deleteChannelFromFirestore(channel.id);
+        favorites = favorites.filter(id => id !== channel.id);
+        saveLocalCache();
+        setStatus(t('statusChannelDeleted'));
+      } catch (err) {
+        console.error('Delete channel error:', err);
+        setStatus(`${t('statusFirebaseError')}: ${err.message}`, true);
+      }
     }
 
     function renderChannels() {
@@ -1931,33 +1922,58 @@ https://cdn-edge.iiptvcdn.com/live_event/smil:d36f-93c1-9c58-fdcc-427f.smil/play
           ? `<img class="channel-logo" src="${escapeHtml(safeLogo)}" alt="" onerror="this.style.display='none'" />`
           : '';
 
+        const adminButtonsHtml = isAdmin
+          ? `
+            <button type="button" class="icon-action-btn edit-btn" title="${escapeHtml(t('editBtnTitle'))}">✏️</button>
+            <button type="button" class="icon-action-btn delete-btn" title="${escapeHtml(t('deleteBtnTitle'))}">🗑️</button>
+          `
+          : '';
+
         item.innerHTML = `
           ${logoHtml}
           <div class="channel-info">
             <div class="channel-name">${escapeHtml(ch.name)}</div>
             <div class="channel-cat">${escapeHtml(ch.category || 'General')}</div>
           </div>
-          <button class="fav-btn ${isFav ? 'active' : ''}" title="${escapeHtml(t('favTitle'))}">★</button>
+          <div class="channel-actions">
+            ${adminButtonsHtml}
+            <button type="button" class="fav-btn ${isFav ? 'active' : ''}" title="${escapeHtml(t('favTitle'))}">★</button>
+          </div>
         `;
 
         item.querySelector('.fav-btn').onclick = (e) => toggleFavorite(e, ch.id);
+        const editBtn = item.querySelector('.edit-btn');
+        if (editBtn) editBtn.onclick = (e) => openEditChannelModal(e, ch);
+        const delBtn = item.querySelector('.delete-btn');
+        if (delBtn) delBtn.onclick = (e) => handleDeleteChannel(e, ch);
+
         channelListEl.appendChild(item);
       });
     }
 
-    function importChannelsList(newList, replaceExisting = false) {
+    async function importChannelsList(newList, replaceExisting = false) {
       if (!Array.isArray(newList) || newList.length === 0) {
         alert(t('noChannelFound'));
         return;
       }
 
-      channels = replaceExisting ? newList : [...newList, ...channels];
-      saveData();
-      rebuildCategoryOptions();
-      renderChannels();
-      setStatus(t('statusApiLoaded'));
-      if (!currentChannel && channels.length > 0) {
-        playChannel(channels[0]);
+      const prepared = newList.map((ch, idx) => ({
+        ...ch,
+        id: ch.id || makeChannelId(ch.url, idx),
+        order: replaceExisting ? idx : -1 * (newList.length - idx)
+      }));
+
+      try {
+        setStatus(t('statusLoadingFirebase'));
+        await batchSaveChannelsToFirestore(prepared, replaceExisting);
+        setStatus(t('statusFirebaseSynced'));
+      } catch (err) {
+        console.error('Import to Firestore error:', err);
+        channels = replaceExisting ? prepared : [...prepared, ...channels];
+        saveLocalCache();
+        rebuildCategoryOptions();
+        renderChannels();
+        setStatus(`${t('statusFirebaseError')}: ${err.message}`, true);
       }
     }
 
@@ -1998,18 +2014,12 @@ https://cdn-edge.iiptvcdn.com/live_event/smil:d36f-93c1-9c58-fdcc-427f.smil/play
     };
 
     resetDefaultBtn.onclick = async () => {
-      setStatus(t('statusLoadingApi'));
-      const ok = await loadWorkerItems({ autoPlayFirst: true });
-      if (ok && workerItems.length > 0) {
-        setStatus(t('statusApiLoaded'));
-      } else {
-        channels = [...defaultChannels];
-        saveData();
-        rebuildCategoryOptions();
-        renderChannels();
-        if (channels.length > 0) playChannel(channels[0]);
-        setStatus(t('statusResetDone'));
-      }
+      channels = [...defaultChannels];
+      saveLocalCache();
+      rebuildCategoryOptions();
+      renderChannels();
+      if (channels.length > 0) playChannel(channels[0]);
+      setStatus(t('statusResetDone'));
     };
 
     m3uFileInput.onchange = (e) => {
@@ -2038,7 +2048,7 @@ https://cdn-edge.iiptvcdn.com/live_event/smil:d36f-93c1-9c58-fdcc-427f.smil/play
         if (!res.ok) throw new Error('HTTP ' + res.status);
         const text = await res.text();
         const parsed = parseM3U(text);
-        importChannelsList(parsed, false);
+        await importChannelsList(parsed, false);
         document.getElementById('m3uUrlInput').value = '';
         m3uUrlModal.classList.remove('open');
       } catch (err) {
@@ -2048,35 +2058,76 @@ https://cdn-edge.iiptvcdn.com/live_event/smil:d36f-93c1-9c58-fdcc-427f.smil/play
 
     openAddModalBtn.onclick = () => {
       if (!isAdmin) return;
+      editingChannelId = null;
+      channelModalTitleEl.textContent = t('addModalTitle');
+      newChannelNameEl.value = '';
+      newChannelUrlEl.value = '';
+      newChannelCategoryEl.value = 'General';
+      newChannelLogoEl.value = '';
+      channelModalErrorEl.textContent = '';
       addModal.classList.add('open');
     };
-    closeAddModalBtn.onclick = () => addModal.classList.remove('open');
 
-    saveChannelBtn.onclick = () => {
-      if (!isAdmin) return;
-      const name = document.getElementById('newChannelName').value.trim();
-      const url = document.getElementById('newChannelUrl').value.trim();
-      const category = document.getElementById('newChannelCategory').value.trim() || 'General';
-
-      if (!name || !url) return;
-
-      const newCh = {
-        id: makeChannelId(url, Date.now()),
-        name,
-        url,
-        category,
-        logo: ''
-      };
-
-      channels.unshift(newCh);
-      saveData();
-      rebuildCategoryOptions();
-      renderChannels();
-      playChannel(newCh);
-
-      document.getElementById('newChannelName').value = '';
-      document.getElementById('newChannelUrl').value = '';
+    closeAddModalBtn.onclick = () => {
+      editingChannelId = null;
       addModal.classList.remove('open');
+    };
+
+    saveChannelBtn.onclick = async () => {
+      if (!isAdmin) return;
+      const name = newChannelNameEl.value.trim();
+      const url = newChannelUrlEl.value.trim();
+      const category = newChannelCategoryEl.value.trim() || 'General';
+      const logo = newChannelLogoEl.value.trim();
+
+      if (!name || !url || !isSafeHttpUrl(url)) {
+        channelModalErrorEl.textContent = t('statusStreamError');
+        return;
+      }
+
+      saveChannelBtn.disabled = true;
+      channelModalErrorEl.textContent = '';
+
+      try {
+        if (editingChannelId) {
+          const existing = channels.find(c => c.id === editingChannelId);
+          const updatedCh = {
+            id: editingChannelId,
+            name,
+            url,
+            category,
+            logo: isSafeHttpUrl(logo) ? logo : '',
+            order: existing && typeof existing.order === 'number' ? existing.order : 0
+          };
+          await upsertChannelToFirestore(updatedCh, true);
+          if (currentChannel && currentChannel.id === editingChannelId) {
+            currentChannel = updatedCh;
+            currentTitleEl.textContent = updatedCh.name;
+            currentCategoryEl.textContent = `${t('categoryPrefix')}${updatedCh.category}`;
+          }
+          setStatus(t('statusChannelUpdated'));
+        } else {
+          const minOrder = channels.reduce((min, c) => Math.min(min, typeof c.order === 'number' ? c.order : 0), 0);
+          const newCh = {
+            id: `${makeChannelId(url, Date.now())}-${Math.random().toString(36).slice(2, 6)}`,
+            name,
+            url,
+            category,
+            logo: isSafeHttpUrl(logo) ? logo : '',
+            order: minOrder - 1
+          };
+          await upsertChannelToFirestore(newCh, false);
+          setStatus(t('statusChannelSaved'));
+        }
+
+        editingChannelId = null;
+        addModal.classList.remove('open');
+      } catch (err) {
+        console.error('Save channel error:', err);
+        channelModalErrorEl.textContent = `${t('statusFirebaseError')}: ${err.message}`;
+      } finally {
+        saveChannelBtn.disabled = false;
+      }
     };
 
     reloadStreamBtn.onclick = () => {
@@ -2085,22 +2136,6 @@ https://cdn-edge.iiptvcdn.com/live_event/smil:d36f-93c1-9c58-fdcc-427f.smil/play
 
     searchInputEl.oninput = renderChannels;
     categoryFilterEl.onchange = renderChannels;
-
-    resetQualityOptions([]);
-    updateAdminUI();
-    rebuildCategoryOptions();
-    renderChannels();
-    loadWorkerItems({ autoPlayFirst: true });
-
-    const SHOW_WORKER_BOX = false;
-
-    function toggleWorkerPanel(show) {
-      const panel = document.getElementById('workerPanel');
-      if (!panel) return;
-      panel.style.display = show ? '' : 'none';
-    }
-
-    toggleWorkerPanel(SHOW_WORKER_BOX);
 
     function applyLanguage(lang) {
       currentLang = I18N[lang] ? lang : 'lo';
@@ -2132,26 +2167,21 @@ https://cdn-edge.iiptvcdn.com/live_event/smil:d36f-93c1-9c58-fdcc-427f.smil/play
       resetQualityOptions(hlsInstance && hlsInstance.levels ? hlsInstance.levels : []);
       reloadStreamBtn.textContent = t('reloadBtn');
 
-      document.querySelector('.worker-title span:first-child').textContent = t('workerTitleLabel');
-      refreshWorkerBtn.textContent = t('workerRefreshBtn');
-      addWorkerItemBtn.textContent = t('workerSaveBtn');
-
       document.querySelector('#adminModal h3').textContent = t('adminModalTitle');
       adminCodeInput.placeholder = t('adminCodePlaceholder');
       closeAdminModalBtn.textContent = t('cancelBtn');
       confirmAdminBtn.textContent = t('confirmBtn');
 
-      document.querySelector('#addModal h3').textContent = t('addModalTitle');
-      document.getElementById('newChannelName').placeholder = t('newChNamePlaceholder');
-      document.getElementById('newChannelUrl').placeholder = t('newChUrlPlaceholder');
-      document.getElementById('newChannelCategory').placeholder = t('newChCatPlaceholder');
+      channelModalTitleEl.textContent = editingChannelId ? t('editChannelTitle') : t('addModalTitle');
+      newChannelNameEl.placeholder = t('newChNamePlaceholder');
+      newChannelUrlEl.placeholder = t('newChUrlPlaceholder');
+      newChannelCategoryEl.placeholder = t('newChCatPlaceholder');
       closeAddModalBtn.textContent = t('cancelBtn');
       saveChannelBtn.textContent = t('saveBtn');
 
       updateAdminUI();
       rebuildCategoryOptions();
       renderChannels();
-      renderWorkerItems();
     }
 
     document.getElementById('themeSelect').addEventListener('change', (e) => {
@@ -2162,7 +2192,11 @@ https://cdn-edge.iiptvcdn.com/live_event/smil:d36f-93c1-9c58-fdcc-427f.smil/play
       applyLanguage(e.target.value);
     });
 
+    resetQualityOptions([]);
     applyLanguage(currentLang);
+    rebuildCategoryOptions();
+    renderChannels();
+    subscribeToFirestoreChannels({ autoPlayFirstOnFirstLoad: true });
   </script>
 </body>
 </html>
