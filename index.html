@@ -7,7 +7,7 @@
   <title>ເບິ່ງໂທລະພາບອອນລາຍ — Live TV Player</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
   <style>
     :root,
@@ -19,7 +19,7 @@
       --accent: #3b82f6;
       --accent-hover: #2563eb;
       --accent-soft: rgba(59, 130, 246, 0.16);
-      --accent-glow: rgba(59, 130, 246, 0.42);
+      --accent-glow: rgba(59, 130, 246, 0.35);
       --danger: #ef4444;
       --star: #facc15;
       --text-main: #f1f5f9;
@@ -35,7 +35,7 @@
       --accent: #10b981;
       --accent-hover: #059669;
       --accent-soft: rgba(16, 185, 129, 0.16);
-      --accent-glow: rgba(16, 185, 129, 0.42);
+      --accent-glow: rgba(16, 185, 129, 0.35);
       --danger: #f43f5e;
       --star: #fbbf24;
       --text-main: #ecfdf5;
@@ -51,7 +51,7 @@
       --accent: #f43f5e;
       --accent-hover: #e11d48;
       --accent-soft: rgba(244, 63, 94, 0.16);
-      --accent-glow: rgba(244, 63, 94, 0.42);
+      --accent-glow: rgba(244, 63, 94, 0.35);
       --danger: #ef4444;
       --star: #facc15;
       --text-main: #fff1f2;
@@ -67,7 +67,7 @@
       --accent: #8b5cf6;
       --accent-hover: #7c3aed;
       --accent-soft: rgba(139, 92, 246, 0.16);
-      --accent-glow: rgba(139, 92, 246, 0.42);
+      --accent-glow: rgba(139, 92, 246, 0.35);
       --danger: #ef4444;
       --star: #fde047;
       --text-main: #f5f3ff;
@@ -83,7 +83,7 @@
       --accent: #f59e0b;
       --accent-hover: #d97706;
       --accent-soft: rgba(245, 158, 11, 0.16);
-      --accent-glow: rgba(245, 158, 11, 0.42);
+      --accent-glow: rgba(245, 158, 11, 0.35);
       --danger: #ef4444;
       --star: #fef08a;
       --text-main: #fffbeb;
@@ -95,7 +95,7 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: 'Noto Sans Lao', sans-serif;
+      font-family: 'Noto Sans Lao', 'Noto Sans Thai', system-ui, -apple-system, sans-serif;
     }
 
     html {
@@ -123,7 +123,7 @@
       background: var(--bg-header);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
-      padding: calc(10px + env(safe-area-inset-top)) clamp(10px, 2.5vw, 24px) 10px;
+      padding: calc(10px + env(safe-area-inset-top)) clamp(12px, 2.5vw, 24px) 10px;
       display: flex;
       flex-wrap: wrap;
       gap: 8px 12px;
@@ -139,38 +139,34 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      font-size: clamp(0.95rem, 1.5vw, 1.2rem);
+      font-size: clamp(0.95rem, 1.5vw, 1.15rem);
       font-weight: 700;
-      flex-shrink: 0;
+      flex: 0 1 auto;
       min-width: 0;
     }
 
-    .brand > span:first-of-type {
+    #brandTitleText {
+      white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      white-space: nowrap;
+      line-height: 1.25;
     }
 
     .app-logo {
       position: relative;
-      width: clamp(34px, 3vw, 40px);
-      height: clamp(34px, 3vw, 40px);
-      border-radius: 11px;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
       background: linear-gradient(135deg, var(--accent), var(--accent-hover));
-      box-shadow: 0 6px 18px var(--accent-glow), inset 0 1px 1px rgba(255, 255, 255, 0.35);
+      box-shadow: 0 4px 14px var(--accent-glow);
       display: grid;
       place-items: center;
       flex-shrink: 0;
-      transition: transform 0.2s ease, box-shadow 0.25s ease, background 0.25s ease;
-    }
-
-    .brand:hover .app-logo {
-      transform: scale(1.04);
     }
 
     .app-logo svg {
-      width: clamp(19px, 2vw, 24px);
-      height: clamp(19px, 2vw, 24px);
+      width: 20px;
+      height: 20px;
       display: block;
     }
 
@@ -178,22 +174,21 @@
       position: absolute;
       top: -3px;
       right: -3px;
-      width: 10px;
-      height: 10px;
+      width: 9px;
+      height: 9px;
       background: var(--danger);
       border: 2px solid var(--bg-card);
       border-radius: 50%;
-      box-shadow: 0 0 8px var(--danger);
       animation: pulse 1.5s infinite;
     }
 
     .admin-badge {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 600;
       color: #4ade80;
       background: rgba(74, 222, 128, 0.14);
       border: 1px solid rgba(74, 222, 128, 0.35);
-      padding: 2px 8px;
+      padding: 2px 7px;
       border-radius: 999px;
       flex-shrink: 0;
     }
@@ -222,7 +217,7 @@
       color: var(--text-main);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 7px 11px;
+      padding: 7px 10px;
       font-size: clamp(0.8rem, 1vw, 0.88rem);
       outline: none;
       line-height: 1.3;
@@ -235,8 +230,8 @@
     }
 
     #searchInput {
-      min-width: 140px;
-      flex: 0 1 210px;
+      min-width: 120px;
+      flex: 0 1 190px;
     }
 
     input:focus, select:focus {
@@ -286,9 +281,9 @@
 
     .container {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) clamp(300px, 27vw, 420px);
-      gap: clamp(12px, 2vw, 24px);
-      padding: clamp(12px, 2vw, 24px);
+      grid-template-columns: minmax(0, 1fr) clamp(300px, 27vw, 410px);
+      gap: clamp(12px, 2vw, 22px);
+      padding: clamp(12px, 2vw, 22px);
       max-width: 1920px;
       width: 100%;
       margin: 0 auto;
@@ -299,7 +294,7 @@
     .player-section {
       display: flex;
       flex-direction: column;
-      gap: clamp(10px, 1.5vw, 16px);
+      gap: 10px;
       min-width: 0;
       width: 100%;
     }
@@ -307,13 +302,13 @@
     .video-box {
       position: relative;
       background: #000;
-      border-radius: clamp(10px, 1.4vw, 14px);
+      border-radius: 12px;
       overflow: hidden;
       border: 1px solid var(--border);
       aspect-ratio: 16 / 9;
       width: 100%;
-      max-height: min(76dvh, 920px);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      max-height: min(62dvh, 780px);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
     }
 
     video {
@@ -328,18 +323,18 @@
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: clamp(12px, 1.6vw, 16px);
+      padding: 12px 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
       min-width: 0;
     }
 
     .now-playing-info {
       min-width: 0;
-      flex: 1 1 240px;
+      flex: 1 1 200px;
     }
 
     .player-controls {
@@ -358,35 +353,38 @@
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 4px 8px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--text-muted);
     }
 
     .quality-control select {
       border: none;
       background: transparent;
-      padding: 4px 2px;
-      font-size: 0.84rem;
+      padding: 3px 2px;
+      font-size: 0.82rem;
       color: var(--text-main);
       cursor: pointer;
     }
 
     .channel-title {
-      font-size: clamp(1rem, 1.5vw, 1.25rem);
+      font-size: clamp(0.98rem, 1.4vw, 1.18rem);
       font-weight: 700;
+      line-height: 1.3;
       word-break: break-word;
     }
 
     .channel-meta {
       color: var(--text-muted);
-      font-size: clamp(0.8rem, 1vw, 0.88rem);
-      margin-top: 4px;
+      font-size: 0.8rem;
+      margin-top: 2px;
+      line-height: 1.35;
     }
 
     .status-msg {
-      font-size: clamp(0.78rem, 0.95vw, 0.85rem);
+      font-size: 0.78rem;
       color: var(--accent);
-      margin-top: 4px;
+      margin-top: 2px;
+      line-height: 1.35;
       word-break: break-word;
     }
 
@@ -394,7 +392,7 @@
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: clamp(12px, 1.5vw, 16px);
+      padding: 12px 14px;
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -410,7 +408,7 @@
     }
 
     .worker-title {
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 600;
       display: flex;
       flex-wrap: wrap;
@@ -484,15 +482,15 @@
     .sidebar {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: clamp(12px, 1.5vw, 16px);
+      border-radius: 12px;
+      padding: 12px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      max-height: calc(100dvh - 96px);
-      min-height: 320px;
+      gap: 10px;
+      max-height: calc(100dvh - 90px);
+      min-height: 280px;
       position: sticky;
-      top: 76px;
+      top: 72px;
       min-width: 0;
       width: 100%;
     }
@@ -510,7 +508,7 @@
     }
 
     .count-badge {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--text-muted);
       white-space: nowrap;
       flex-shrink: 0;
@@ -520,15 +518,15 @@
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      padding-right: 4px;
+      gap: 7px;
+      padding-right: 3px;
       flex: 1;
       min-height: 0;
       -webkit-overflow-scrolling: touch;
     }
 
     .channel-list::-webkit-scrollbar {
-      width: 6px;
+      width: 5px;
     }
 
     .channel-list::-webkit-scrollbar-thumb {
@@ -539,8 +537,8 @@
     .channel-item {
       background: var(--bg-main);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 9px 11px;
+      border-radius: 9px;
+      padding: 8px 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -561,11 +559,11 @@
     }
 
     .channel-logo {
-      width: 42px;
-      height: 28px;
+      width: 40px;
+      height: 26px;
       object-fit: contain;
       background: var(--bg-card);
-      border-radius: 6px;
+      border-radius: 5px;
       padding: 2px;
       flex-shrink: 0;
     }
@@ -577,14 +575,14 @@
 
     .channel-name {
       font-weight: 600;
-      font-size: clamp(0.86rem, 1vw, 0.94rem);
+      font-size: 0.88rem;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
     .channel-cat {
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       color: var(--text-muted);
       white-space: nowrap;
       overflow: hidden;
@@ -594,7 +592,7 @@
     .fav-btn {
       background: transparent;
       border: none;
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       color: var(--text-muted);
       padding: 4px 6px;
       flex-shrink: 0;
@@ -666,30 +664,28 @@
       margin-top: 6px;
     }
 
-    /* ໜ້າຈໍແທັບເລັດ ແລະ ມືຖືແນວນອນ */
     @media (max-width: 1024px) {
       .container {
         grid-template-columns: minmax(0, 1fr);
-        padding: 12px 14px 20px;
-        gap: 14px;
+        padding: 10px 12px 16px;
+        gap: 10px;
       }
 
       .sidebar {
         position: static;
-        max-height: min(56dvh, 460px);
-        min-height: 260px;
+        max-height: 42dvh;
+        min-height: 210px;
       }
 
       .video-box {
-        max-height: min(58dvh, 480px);
+        max-height: 46dvh;
       }
     }
 
-    /* ໜ້າຈໍມືຖື */
     @media (max-width: 640px) {
       header {
         padding: calc(8px + env(safe-area-inset-top)) 10px 8px;
-        gap: 8px;
+        gap: 7px;
       }
 
       .header-actions {
@@ -697,7 +693,7 @@
         justify-content: flex-start;
         flex-wrap: nowrap;
         overflow-x: auto;
-        padding-bottom: 4px;
+        padding-bottom: 3px;
         gap: 6px;
         scrollbar-width: none;
         -webkit-overflow-scrolling: touch;
@@ -712,20 +708,15 @@
       }
 
       #searchInput {
-        min-width: 135px;
-        flex: 0 0 150px;
-      }
-
-      .container {
-        padding: 10px 10px 18px;
-        gap: 12px;
+        min-width: 115px;
+        flex: 0 0 130px;
       }
 
       .now-playing-card {
         flex-direction: column;
         align-items: stretch;
-        padding: 12px;
-        gap: 10px;
+        padding: 10px 12px;
+        gap: 8px;
       }
 
       .player-controls {
@@ -742,48 +733,9 @@
       }
 
       .sidebar {
-        max-height: 52dvh;
-        min-height: 240px;
+        max-height: 38dvh;
+        min-height: 190px;
         padding: 10px;
-        border-radius: 12px;
-      }
-
-      .channel-logo {
-        width: 36px;
-        height: 24px;
-      }
-    }
-
-    /* ໜ້າຈໍມືຖືນ້ອຍພິເສດ */
-    @media (max-width: 380px) {
-      .brand {
-        font-size: 0.9rem;
-        gap: 7px;
-      }
-
-      .app-logo {
-        width: 32px;
-        height: 32px;
-        border-radius: 9px;
-      }
-
-      .app-logo svg {
-        width: 18px;
-        height: 18px;
-      }
-
-      input, select, button, .file-btn {
-        padding: 6px 8px;
-        font-size: 0.78rem;
-      }
-
-      #searchInput {
-        min-width: 115px;
-        flex: 0 0 125px;
-      }
-
-      .video-box {
-        max-height: 46dvh;
       }
     }
   </style>
@@ -800,7 +752,7 @@
         </svg>
         <span class="live-badge-dot"></span>
       </div>
-      <span>ໂທລະພາບອອນລາຍ</span>
+      <span id="brandTitleText">ໂທລະພາບອອນລາຍ</span>
       <span class="admin-badge is-hidden" id="adminBadge">ADMIN</span>
     </div>
     <div class="header-actions">
@@ -848,7 +800,7 @@
           <div class="status-msg" id="streamStatus">ພ້ອມໃຊ້ງານ</div>
         </div>
         <div class="player-controls">
-          <label class="quality-control" title="ປັບຄຸນນະພາບວິດີໂອ">
+          <label class="quality-control" id="qualityLabelWrap" title="ປັບຄຸນນະພາບວິດີໂອ">
             <span>ຄຸນນະພາບ:</span>
             <select id="qualitySelect">
               <option value="-1">ອັດຕະໂນມັດ</option>
@@ -1530,13 +1482,13 @@ https://cdn-edge.iiptvcdn.com/live_event/smil:d36f-93c1-9c58-fdcc-427f.smil/play
     });
 
     function resetQualityOptions(levels = []) {
-      const options = [`<option value="-1">ອັດຕະໂນມັດ</option>`];
+      const options = [`<option value="-1">${escapeHtml(t('qualityAuto'))}</option>`];
       if (Array.isArray(levels) && levels.length > 1) {
         const seen = new Set();
         levels.forEach((lvl, idx) => {
           const label = lvl.height
             ? `${lvl.height}p${lvl.bitrate ? ` (${Math.round(lvl.bitrate / 1000)}k)` : ''}`
-            : `ລະດັບ ${idx + 1}`;
+            : `Lv.${idx + 1}`;
           if (!seen.has(`${lvl.height}-${idx}`)) {
             seen.add(`${lvl.height}-${idx}`);
             options.push(`<option value="${idx}">${escapeHtml(label)}</option>`);
@@ -1558,9 +1510,9 @@ https://cdn-edge.iiptvcdn.com/live_event/smil:d36f-93c1-9c58-fdcc-427f.smil/play
       if (isAdmin) {
         openAddModalBtn.classList.remove('is-hidden');
         adminToggleBtn.classList.remove('is-hidden');
-        adminToggleBtn.textContent = 'ອອກຈາກແອັດມິນ';
+        adminToggleBtn.textContent = t('logoutAdminBtn');
       } else {
-        adminToggleBtn.textContent = 'ແອັດມິນ';
+        adminToggleBtn.textContent = t('adminBtn');
       }
       renderWorkerItems();
     }
@@ -1677,7 +1629,7 @@ https://cdn-edge.iiptvcdn.com/live_event/smil:d36f-93c1-9c58-fdcc-427f.smil/play
         return `
           <div class="worker-item-card">
             <div>
-              <div class="worker-item-title">${escapeHtml(item.title || 'ລາຍການ')}</div>
+              <div class="worker-item-title">${escapeHtml(item.title || 'Item')}</div>
               <div class="worker-item-detail">${
                 safeUrl
                   ? `<a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">${escapeHtml(safeUrl)}</a>`
@@ -1709,7 +1661,7 @@ https://cdn-edge.iiptvcdn.com/live_event/smil:d36f-93c1-9c58-fdcc-427f.smil/play
       } catch (err) {
         console.error('Worker GET error:', err);
         workerCountBadge.textContent = t('workerErrorBadge');
-        workerItemsBox.innerHTML = `<div class="modal-error">ໂຫຼດ Worker API ບໍ່ສຳເລັດ: ${escapeHtml(err.message)}</div>`;
+        workerItemsBox.innerHTML = `<div class="modal-error">Worker API: ${escapeHtml(err.message)}</div>`;
         if (!channels.length) {
           channels = [...defaultChannels];
         }
@@ -1738,11 +1690,11 @@ https://cdn-edge.iiptvcdn.com/live_event/smil:d36f-93c1-9c58-fdcc-427f.smil/play
       if (!isAdmin) return;
       const token = workerTokenInput.value.trim();
       if (!token) {
-        alert('ກະລຸນາປ້ອນ ADMIN_TOKEN');
+        alert('ADMIN_TOKEN');
         return;
       }
       const id = decodeURIComponent(encodedId);
-      if (!confirm('ຕ້ອງການລົບລາຍການນີ້ອອກຈາກ Worker API ແທ້ບໍ່?')) return;
+      if (!confirm('Delete?')) return;
 
       try {
         const res = await fetch(`${WORKER_API_URL}/${encodeURIComponent(id)}?app=${encodeURIComponent(WORKER_APP_NAME)}`, {
@@ -1757,7 +1709,7 @@ https://cdn-edge.iiptvcdn.com/live_event/smil:d36f-93c1-9c58-fdcc-427f.smil/play
         await loadWorkerItems();
       } catch (err) {
         console.error('Worker DELETE error:', err);
-        alert(`ລົບບໍ່ສຳເລັດ: ${err.message}`);
+        alert(err.message);
       }
     };
 
@@ -1766,12 +1718,8 @@ https://cdn-edge.iiptvcdn.com/live_event/smil:d36f-93c1-9c58-fdcc-427f.smil/play
       const token = workerTokenInput.value.trim();
       const title = workerTitleInput.value.trim();
       const detail = workerDetailInput.value.trim();
-      if (!token) {
-        alert('ກະລຸນາປ້ອນ ADMIN_TOKEN');
-        return;
-      }
-      if (!title) {
-        alert('ກະລຸນາປ້ອນຊື່ຊ່ອງ / ຫົວຂໍ້');
+      if (!token || !title) {
+        alert('ADMIN_TOKEN & Title');
         return;
       }
 
@@ -1792,7 +1740,7 @@ https://cdn-edge.iiptvcdn.com/live_event/smil:d36f-93c1-9c58-fdcc-427f.smil/play
         await loadWorkerItems();
       } catch (err) {
         console.error('Worker POST error:', err);
-        alert(`ບັນທຶກບໍ່ສຳເລັດ: ${err.message}`);
+        alert(err.message);
       }
     };
 
@@ -1803,8 +1751,8 @@ https://cdn-edge.iiptvcdn.com/live_event/smil:d36f-93c1-9c58-fdcc-427f.smil/play
       const categories = [...new Set(channels.map(c => c.category || 'General'))];
 
       categoryFilterEl.innerHTML = `
-        <option value="ALL">ທຸກໝວດໝູ່</option>
-        <option value="FAV">⭐ ຊ່ອງທີ່ມັກ</option>
+        <option value="ALL">${escapeHtml(t('allCategories'))}</option>
+        <option value="FAV">${escapeHtml(t('favoritesCategory'))}</option>
         ${categories.map(cat => `<option value="${escapeHtml(cat)}">${escapeHtml(cat)}</option>`).join('')}
       `;
 
@@ -1819,8 +1767,8 @@ https://cdn-edge.iiptvcdn.com/live_event/smil:d36f-93c1-9c58-fdcc-427f.smil/play
       if (!channel) return;
       currentChannel = channel;
       currentTitleEl.textContent = channel.name;
-      currentCategoryEl.textContent = `ໝວດໝູ່: ${channel.category || 'General'}`;
-      setStatus('ກຳລັງເຊື່ອມຕໍ່ສາຍສົດ...');
+      currentCategoryEl.textContent = `${t('categoryPrefix')}${channel.category || 'General'}`;
+      setStatus(t('statusConnecting'));
       resetQualityOptions([]);
 
       if (hlsInstance) {
@@ -1833,7 +1781,7 @@ https://cdn-edge.iiptvcdn.com/live_event/smil:d36f-93c1-9c58-fdcc-427f.smil/play
       const isHls = url.toLowerCase().includes('.m3u8');
 
       if (!HLS_PROXY_URL && window.location.protocol === 'https:' && url.startsWith('http://')) {
-        setStatus('ຄຳເຕືອນ: ລິ້ງເປັນ http:// ໃນໜ້າ https:// ບາງ Browser ອາດບລັອກ', true);
+        setStatus(t('statusStreamError'), true);
       }
 
       if (isHls && window.Hls && window.Hls.isSupported()) {
@@ -1843,22 +1791,22 @@ https://cdn-edge.iiptvcdn.com/live_event/smil:d36f-93c1-9c58-fdcc-427f.smil/play
 
         hlsInstance.on(Hls.Events.MANIFEST_PARSED, (_, data) => {
           resetQualityOptions(data.levels || hlsInstance.levels || []);
-          setStatus('ກຳລັງອອກອາກາດສົດ');
+          setStatus(t('statusLive'));
           videoEl.play().catch(() => {
-            setStatus('ກົດປຸ່ມ Play ເທິງວິດີໂອເພື່ອເລີ່ມຮັບຊົມ');
+            setStatus(t('statusClickPlay'));
           });
         });
 
         hlsInstance.on(Hls.Events.ERROR, (_, data) => {
           if (data.fatal) {
-            setStatus('ບໍ່ສາມາດໂຫຼດສາຍສົດໄດ້ (ກວດສອບລິ້ງ, CORS ຫຼື ສະຖານະສາຍສົດ)', true);
+            setStatus(t('statusStreamError'), true);
           }
         });
       } else {
         videoEl.src = playableUrl;
         videoEl.play()
-          .then(() => setStatus('ກຳລັງຫຼິ້ນສາຍສົດ'))
-          .catch(() => setStatus('ກົດ Play ເພື່ອເລີ່ມຫຼິ້ນ ຫຼື ກວດສອບລິ້ງ', true));
+          .then(() => setStatus(t('statusPlaying')))
+          .catch(() => setStatus(t('statusStreamError'), true));
       }
 
       renderChannels();
@@ -1869,11 +1817,7 @@ https://cdn-edge.iiptvcdn.com/live_event/smil:d36f-93c1-9c58-fdcc-427f.smil/play
       if (hlsInstance) {
         hlsInstance.currentLevel = levelIdx;
         hlsInstance.nextLevel = levelIdx;
-        setStatus(
-          levelIdx === -1
-            ? 'ປ່ຽນຄຸນນະພາບເປັນ: ອັດຕະໂນມັດ'
-            : `ປ່ຽນຄຸນນະພາບເປັນ: ${qualitySelectEl.options[qualitySelectEl.selectedIndex].text}`
-        );
+        setStatus(t('statusPlaying'));
       }
     };
 
@@ -1903,11 +1847,11 @@ https://cdn-edge.iiptvcdn.com/live_event/smil:d36f-93c1-9c58-fdcc-427f.smil/play
         return matchName && matchCat;
       });
 
-      channelCountEl.textContent = `${filtered.length} ຊ່ອງ`;
+      channelCountEl.textContent = `${filtered.length} ${t('channelUnit')}`;
       channelListEl.innerHTML = '';
 
       if (filtered.length === 0) {
-        channelListEl.innerHTML = `<div style="color: var(--text-muted); text-align:center; padding: 20px;">ບໍ່ພົບຊ່ອງທີ່ຄົ້ນຫາ</div>`;
+        channelListEl.innerHTML = `<div style="color: var(--text-muted); text-align:center; padding: 16px; font-size: 0.85rem;">${escapeHtml(t('noChannelFound'))}</div>`;
         return;
       }
 
@@ -1928,7 +1872,7 @@ https://cdn-edge.iiptvcdn.com/live_event/smil:d36f-93c1-9c58-fdcc-427f.smil/play
             <div class="channel-name">${escapeHtml(ch.name)}</div>
             <div class="channel-cat">${escapeHtml(ch.category || 'General')}</div>
           </div>
-          <button class="fav-btn ${isFav ? 'active' : ''}" title="ຊ່ອງທີ່ມັກ">★</button>
+          <button class="fav-btn ${isFav ? 'active' : ''}" title="${escapeHtml(t('favTitle'))}">★</button>
         `;
 
         item.querySelector('.fav-btn').onclick = (e) => toggleFavorite(e, ch.id);
@@ -1938,7 +1882,7 @@ https://cdn-edge.iiptvcdn.com/live_event/smil:d36f-93c1-9c58-fdcc-427f.smil/play
 
     function importChannelsList(newList, replaceExisting = false) {
       if (!Array.isArray(newList) || newList.length === 0) {
-        alert('ບໍ່ພົບລິ້ງຊ່ອງທີ່ໃຊ້ງານໄດ້ໃນໄຟລ໌ .m3u');
+        alert(t('noChannelFound'));
         return;
       }
 
@@ -1946,7 +1890,7 @@ https://cdn-edge.iiptvcdn.com/live_event/smil:d36f-93c1-9c58-fdcc-427f.smil/play
       saveData();
       rebuildCategoryOptions();
       renderChannels();
-      setStatus(`ນຳເຂົ້າສຳເລັດ ${newList.length} ຊ່ອງ`);
+      setStatus(t('statusApiLoaded'));
       if (!currentChannel && channels.length > 0) {
         playChannel(channels[0]);
       }
@@ -1955,7 +1899,7 @@ https://cdn-edge.iiptvcdn.com/live_event/smil:d36f-93c1-9c58-fdcc-427f.smil/play
     adminToggleBtn.onclick = () => {
       if (isAdmin) {
         setAdminLoggedIn(false);
-        setStatus('ອອກຈາກໂໝດແອັດມິນແລ້ວ');
+        setStatus(t('adminLoggedOutMsg'));
         return;
       }
       adminErrorMsg.textContent = '';
@@ -1977,9 +1921,9 @@ https://cdn-edge.iiptvcdn.com/live_event/smil:d36f-93c1-9c58-fdcc-427f.smil/play
         adminModal.classList.remove('open');
         adminCodeInput.value = '';
         adminErrorMsg.textContent = '';
-        setStatus('ເຂົ້າສູ່ໂໝດແອັດມິນສຳເລັດ');
+        setStatus(t('adminLoggedInMsg'));
       } else {
-        adminErrorMsg.textContent = 'ລະຫັດແອັດມິນບໍ່ຖືກຕ້ອງ';
+        adminErrorMsg.textContent = t('adminWrongCode');
       }
     }
 
@@ -2010,8 +1954,7 @@ https://cdn-edge.iiptvcdn.com/live_event/smil:d36f-93c1-9c58-fdcc-427f.smil/play
       const reader = new FileReader();
       reader.onload = (event) => {
         const parsed = parseM3U(String(event.target.result || ''));
-        const replace = confirm('ຕ້ອງການປ່ຽນລາຍການຊ່ອງທັງໝົດເປັນໄຟລ໌ .m3u ນີ້ບໍ່?\n(ກົດ OK ເພື່ອປ່ຽນທັງໝົດ, ຫຼື Cancel ເພື່ອເພີ່ມຕໍ່ຈາກລາຍການເດີມ)');
-        importChannelsList(parsed, replace);
+        importChannelsList(parsed, true);
       };
       reader.readAsText(file);
       e.target.value = '';
@@ -2022,13 +1965,10 @@ https://cdn-edge.iiptvcdn.com/live_event/smil:d36f-93c1-9c58-fdcc-427f.smil/play
 
     fetchM3uUrlBtn.onclick = async () => {
       const url = document.getElementById('m3uUrlInput').value.trim();
-      if (!url) {
-        alert('ກະລຸນາປ້ອນ URL ຂອງໄຟລ໌ .m3u');
-        return;
-      }
+      if (!url) return;
 
       try {
-        setStatus('ກຳລັງດຶງ Playlist .m3u...');
+        setStatus(t('statusConnecting'));
         const res = await fetch(url);
         if (!res.ok) throw new Error('HTTP ' + res.status);
         const text = await res.text();
@@ -2037,8 +1977,7 @@ https://cdn-edge.iiptvcdn.com/live_event/smil:d36f-93c1-9c58-fdcc-427f.smil/play
         document.getElementById('m3uUrlInput').value = '';
         m3uUrlModal.classList.remove('open');
       } catch (err) {
-        setStatus('ດຶງໄຟລ໌ .m3u ຈາກ URL ບໍ່ສຳເລັດ (ອາດຕິດ CORS)', true);
-        alert('ບໍ່ສາມາດດຶງໄຟລ໌ .m3u ຈາກ URL ໄດ້ໂດຍກົງ (ອາດຕິດ CORS). ແນະນຳໃຫ້ດາວໂຫຼດໄຟລ໌ .m3u ແລ້ວກົດ "ເປີດໄຟລ໌ .M3U" ແທນ.');
+        setStatus(t('statusStreamError'), true);
       }
     };
 
@@ -2054,10 +1993,7 @@ https://cdn-edge.iiptvcdn.com/live_event/smil:d36f-93c1-9c58-fdcc-427f.smil/play
       const url = document.getElementById('newChannelUrl').value.trim();
       const category = document.getElementById('newChannelCategory').value.trim() || 'General';
 
-      if (!name || !url) {
-        alert('ກະລຸນາປ້ອນຊື່ຊ່ອງ ແລະ ລິ້ງສາຍສົດ');
-        return;
-      }
+      if (!name || !url) return;
 
       const newCh = {
         id: makeChannelId(url, Date.now()),
@@ -2110,7 +2046,7 @@ https://cdn-edge.iiptvcdn.com/live_event/smil:d36f-93c1-9c58-fdcc-427f.smil/play
       const langSelectEl = document.getElementById('langSelect');
       if (langSelectEl) langSelectEl.value = currentLang;
 
-      document.querySelector('.brand span:nth-of-type(1)').textContent = t('brandTitle');
+      document.getElementById('brandTitleText').textContent = t('brandTitle');
       searchInputEl.placeholder = t('searchPlaceholder');
       reloadApiBtn.textContent = t('reloadApiBtn');
       reloadApiBtn.title = t('reloadApiTitle');
@@ -2123,13 +2059,12 @@ https://cdn-edge.iiptvcdn.com/live_event/smil:d36f-93c1-9c58-fdcc-427f.smil/play
         currentTitleEl.textContent = t('selectChannel');
         currentCategoryEl.textContent = `${t('categoryPrefix')}-`;
       } else {
+        currentTitleEl.textContent = currentChannel.name;
         currentCategoryEl.textContent = `${t('categoryPrefix')}${currentChannel.category || 'General'}`;
       }
 
-      document.querySelector('.quality-control span').textContent = t('qualityLabel');
-      if (qualitySelectEl.options[0]) {
-        qualitySelectEl.options[0].textContent = t('qualityAuto');
-      }
+      document.querySelector('#qualityLabelWrap span').textContent = t('qualityLabel');
+      resetQualityOptions(hlsInstance && hlsInstance.levels ? hlsInstance.levels : []);
       reloadStreamBtn.textContent = t('reloadBtn');
 
       document.querySelector('.worker-title span:first-child').textContent = t('workerTitleLabel');
