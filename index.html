@@ -690,21 +690,55 @@ const t = (key) => translator.t(key);
       await setDoc(docRef, payload, { merge: true });
     }
 
-    async function deleteChannelFromFirestore(channelId) {
-      await deleteDoc(doc(db, CHANNELS_COLLECTION, channelId));
-    }
+  async function deleteChannelFromFirestore(channelOrId) {
+  const chId = typeof channelOrId === 'string' ? channelOrId : channelOrId?.id;
+  const chUrl = typeof channelOrId === 'object' ? String(channelOrId?.url || '').trim() : '';
 
-    async function batchSaveChannelsToFirestore(list, replaceAll = false) {
-      if (replaceAll) {
-        const existingSnap = await getDocs(collection(db, CHANNELS_COLLECTION));
-        const deleteBatch = writeBatch(db);
-        let delCount = 0;
-        existingSnap.forEach((d) => {
-          deleteBatch.delete(d.ref);
-          delCount++;
-        });
-        if (delCount > 0) await deleteBatch.commit();
-      }
+  const batch = writeBatch(db);
+  let hasDelete = false;
+
+  if (chId) {
+    batch.delete(doc(db, CHANNELS_COLLECTION, chId));
+    hasDelete = true;
+  }
+
+  const snap = await getDocs(collection(db, CHANNELS_COLLECTION));
+  snap.forEach((docSnap) => {
+    const data = docSnap.data() || {};
+    const docUrl = String(data.url || '').trim();
+    if (
+      (chId && (docSnap.id === chId || data.id === chId)) ||
+      (chUrl && docUrl === chUrl)
+    ) {
+      batch.delete(docSnap.ref);
+      hasDelete = true;
+    }
+  });
+
+  if (hasDelete) {
+    await batch.commit();
+  }
+}
+
+async function handleDeleteChannel(e, channel) {
+  e.stopPropagation();
+  if (!isAdmin || !channel) return;
+
+  try {
+    setStatus(t('statusLoadingFirebase'));
+    await deleteChannelFromFirestore(channel);
+
+    channels = channels.filter(c => c.id !== channel.id && c.url !== channel.url);
+    favorites = favorites.filter(id => id !== channel.id);
+    saveLocalCache();
+    rebuildCategoryOptions();
+    renderChannels();
+    setStatus(t('statusChannelDeleted'));
+  } catch (err) {
+    console.error('Delete channel error:', err);
+    setStatus(`${t('statusFirebaseError')}: ${err.message}`, true);
+  }
+}
 
       const chunkSize = 400;
       const nowBase = Date.now();
