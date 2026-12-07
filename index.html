@@ -266,15 +266,15 @@
       amber: '#f59e0b'
     };
 
-    function updateFaviconColor(hexColor) {
-      const faviconEl = document.getElementById('dynamicFavicon');
-      if (!faviconEl) return;
-      const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='${hexColor}'/><rect x='13' y='17' width='38' height='26' rx='6' fill='none' stroke='%23ffffff' stroke-width='4'/><polygon points='28,24 28,36 38,30' fill='%23ffffff'/><path d='M24 49h16' stroke='%23ffffff' stroke-width='4' stroke-linecap='round'/><circle cx='49' cy='15' r='5' fill='%23ef4444'/></svg>`;
-      faviconEl.href = `data:image/svg+xml,${encodeURIComponent(svg)}`;
-    }
+   function updateFaviconColor(hexColor) {
+  const faviconEl = document.getElementById('dynamicFavicon');
+  if (!faviconEl) return;
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='${hexColor}'/><rect x='13' y='17' width='38' height='26' rx='6' fill='none' stroke='%23ffffff' stroke-width='4'/><polygon points='28,24 28,36 38,30' fill='%23ffffff'/><path d='M24 49h16' stroke='%23ffffff' stroke-width='4' stroke-linecap='round'/><circle cx='49' cy='15' r='5' fill='%23ef4444'/></svg>`;
+  faviconEl.href = `data:image/svg+xml,${encodeURIComponent(svg)}`;
+}
 
-    const translator = createTranslator('lo');
-    const t = (key) => translator.t(key);
+const translator = createTranslator('lo');
+const t = (key) => translator.t(key);
 
     let currentTheme = 'midnight';
     try { currentTheme = localStorage.getItem(STORAGE_THEME_KEY) || 'midnight'; } catch (_) {}
