@@ -222,9 +222,6 @@ https://amg17931-zee-amg17931c4-samsung-th-5592.playouts.now.amagi.tv/playlist/a
 
    #EXTINF:-1 tvg-id="NBT World" tvg-logo="https://i.imgur.com/GUQhLeg.png" group-title="Undefined",NBT World
 https://cdn-edge.iiptvcdn.com/live_event/smil:d36f-93c1-9c58-fdcc-427f.smil/playlist.m3u8`;
-export const rawM3uData = `#EXTM3U
-...
-`;
 
 export function makeChannelId(url, fallbackIndex) {
   const clean = String(url).replace(/[^a-zA-Z0-9]/g, '').slice(-18);
