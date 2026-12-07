@@ -212,7 +212,7 @@
       display: none !important;
     }
 
-    input, select, button, .file-btn {
+    input, select, textarea, button, .file-btn {
       background: var(--bg-card);
       color: var(--text-main);
       border: 1px solid var(--border);
@@ -252,7 +252,12 @@
       text-overflow: ellipsis;
     }
 
-    input:focus, select:focus {
+    .info-nav-btn {
+      padding: 4px 8px;
+      font-size: 0.72rem;
+    }
+
+    input:focus, select:focus, textarea:focus {
       border-color: var(--accent);
     }
 
@@ -571,6 +576,41 @@
       color: var(--star);
     }
 
+    footer.site-footer {
+      background: var(--bg-card);
+      border-top: 1px solid var(--border);
+      padding: 12px clamp(12px, 2.5vw, 24px);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 16px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .footer-link-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 2px 4px;
+      font-size: 0.8rem;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .footer-link-btn:hover {
+      background: transparent;
+      color: var(--accent);
+    }
+
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -600,6 +640,10 @@
       gap: 12px;
     }
 
+    .modal.modal-wide {
+      max-width: 600px;
+    }
+
     .modal h3 {
       font-size: 1.05rem;
     }
@@ -612,14 +656,62 @@
       color: var(--text-muted);
     }
 
-    .modal input {
+    .modal input, .modal textarea {
       width: 100%;
+    }
+
+    .modal textarea {
+      min-height: 92px;
+      resize: vertical;
     }
 
     .modal-note {
       font-size: 0.8rem;
       color: var(--text-muted);
       line-height: 1.5;
+    }
+
+    .page-content-body {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.86rem;
+      line-height: 1.65;
+      color: var(--text-main);
+    }
+
+    .page-content-body p {
+      color: var(--text-muted);
+    }
+
+    .page-content-body ul {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      color: var(--text-muted);
+    }
+
+    .contact-card-box {
+      background: var(--bg-main);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .form-feedback {
+      font-size: 0.82rem;
+      min-height: 18px;
+      color: #4ade80;
+    }
+
+    .form-feedback.error {
+      color: #f87171;
     }
 
     .modal-error {
@@ -780,6 +872,10 @@
 
       <input type="text" id="searchInput" data-i18n-placeholder="searchPlaceholder" placeholder="ຄົ້ນຫາຊ່ອງ..." />
 
+      <button type="button" class="info-nav-btn" id="openAboutBtn">ກ່ຽວກັບເຮົາ</button>
+      <button type="button" class="info-nav-btn" id="openContactBtn">ຕິດຕໍ່</button>
+      <button type="button" class="info-nav-btn" id="openPrivacyBtn">ຄວາມເປັນສ່ວນຕົວ</button>
+
       <button type="button" id="reloadApiBtn" data-i18n="reloadApiBtn" data-i18n-title="reloadApiTitle" title="ໂຫຼດຂໍ້ມູນຊ່ອງຈາກ Firebase ໃໝ່">🔄 ໂຫຼດຈາກ Firebase</button>
 
       <label class="btn-primary file-btn is-hidden" id="openM3uFileBtn">
@@ -831,6 +927,62 @@
       <div class="channel-list" id="channelList"></div>
     </aside>
   </main>
+
+  <footer class="site-footer">
+    <span id="footerCopyright">TV Pulse — Live TV Player</span>
+    <div class="footer-links">
+      <button type="button" class="footer-link-btn" id="footerAboutBtn">ກ່ຽວກັບເຮົາ (About Us)</button>
+      <button type="button" class="footer-link-btn" id="footerContactBtn">ຕິດຕໍ່ເຮົາ (Contact Us)</button>
+      <button type="button" class="footer-link-btn" id="footerPrivacyBtn">ນະໂຍບາຍຄວາມເປັນສ່ວນຕົວ (Privacy Policy)</button>
+    </div>
+  </footer>
+
+  <!-- About Us Modal -->
+  <div class="modal-backdrop" id="aboutModal">
+    <div class="modal modal-wide">
+      <h3 id="aboutModalTitle">ກ່ຽວກັບເຮົາ (About Us)</h3>
+      <div class="page-content-body" id="aboutModalContent"></div>
+      <div class="modal-actions">
+        <button class="btn-primary" id="closeAboutModal">ປິດ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contact Us Modal -->
+  <div class="modal-backdrop" id="contactModal">
+    <div class="modal modal-wide">
+      <h3 id="contactModalTitle">ຕິດຕໍ່ເຮົາ (Contact Us)</h3>
+      <div class="contact-card-box" id="contactInfoBox"></div>
+      <label>
+        <span id="contactNameLabel">ຊື່ຂອງທ່ານ</span>
+        <input type="text" id="contactNameInput" placeholder="ປ້ອນຊື່ຂອງທ່ານ" />
+      </label>
+      <label>
+        <span id="contactEmailLabel">ອີເມວ / ຊ່ອງທາງຕິດຕໍ່ກັບ</span>
+        <input type="text" id="contactEmailInput" placeholder="example@email.com" />
+      </label>
+      <label>
+        <span id="contactMsgLabel">ຂໍ້ຄວາມ / ແຈ້ງບັນຫາສາຍສົດ</span>
+        <textarea id="contactMsgInput" placeholder="ພິມຂໍ້ຄວາມຂອງທ່ານ..."></textarea>
+      </label>
+      <div class="form-feedback" id="contactFeedback"></div>
+      <div class="modal-actions">
+        <button id="closeContactModal">ຍົກເລີກ</button>
+        <button class="btn-primary" id="submitContactBtn">ສົ່ງຂໍ້ຄວາມ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Privacy Policy Modal -->
+  <div class="modal-backdrop" id="privacyModal">
+    <div class="modal modal-wide">
+      <h3 id="privacyModalTitle">ນະໂຍບາຍຄວາມເປັນສ່ວນຕົວ (Privacy Policy)</h3>
+      <div class="page-content-body" id="privacyModalContent"></div>
+      <div class="modal-actions">
+        <button class="btn-primary" id="closePrivacyModal">ປິດ</button>
+      </div>
+    </div>
+  </div>
 
   <div class="modal-backdrop" id="adminModal">
     <div class="modal">
@@ -898,6 +1050,7 @@
       deleteDoc,
       onSnapshot,
       writeBatch,
+      addDoc,
       serverTimestamp
     } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
@@ -919,6 +1072,7 @@
     } catch (_) {}
 
     const CHANNELS_COLLECTION = 'tv_channels';
+    const MESSAGES_COLLECTION = 'tv_contact_messages';
 
     const STORAGE_LANG_KEY = 'tv_language_v1';
     const STORAGE_THEME_KEY = 'tv_theme_v1';
@@ -943,6 +1097,9 @@
         pageTitle: 'ເບິ່ງໂທລະພາບອອນລາຍ — Live TV Player',
         brandTitle: 'ໂທລະພາບອອນລາຍ',
         searchPlaceholder: 'ຄົ້ນຫາຊ່ອງ...',
+        aboutBtn: 'ກ່ຽວກັບເຮົາ',
+        contactBtn: 'ຕິດຕໍ່',
+        privacyBtn: 'ຄວາມເປັນສ່ວນຕົວ',
         reloadApiBtn: '🔄 ໂຫຼດຈາກ Firebase',
         reloadApiTitle: 'ໂຫຼດຂໍ້ມູນຊ່ອງຈາກ Firebase ໃໝ່',
         openM3uFile: 'ເປີດໄຟລ໌ .M3U',
@@ -985,17 +1142,53 @@
         adminLoggedInMsg: 'ເຂົ້າສູ່ໂໝດແອັດມິນສຳເລັດ',
         adminLoggedOutMsg: 'ອອກຈາກໂໝດແອັດມິນແລ້ວ',
         cancelBtn: 'ຍົກເລີກ',
+        closeBtn: 'ປິດ',
         confirmBtn: 'ຢືນຢັນ',
         addModalTitle: 'ເພີ່ມຊ່ອງໂທລະພາບໃໝ່',
         newChNamePlaceholder: 'ຊື່ຊ່ອງ (ເຊັ່ນ: Lao News TV)',
         newChUrlPlaceholder: 'ລິ້ງສາຍສົດ (.m3u8 ຫຼື .mp4)',
         newChCatPlaceholder: 'ໝວດໝູ່ (ເຊັ່ນ: General, News)',
-        saveBtn: 'ບັນທຶກ'
+        saveBtn: 'ບັນທຶກ',
+        aboutTitle: 'ກ່ຽວກັບເຮົາ (About Us)',
+        aboutBody: `
+          <p><strong>TV Pulse — Live TV Player</strong> ແມ່ນເວັບແອັບສຳລັບຮັບຊົມຊ່ອງໂທລະພາບສົດຜ່ານລະບົບ HLS (.m3u8) ແລະ ວິດີໂອສະຕຣີມມິງ ພ້ອມລະບົບຈັດການລາຍການຊ່ອງແບບ Real-time ຜ່ານ Firebase Cloud Firestore.</p>
+          <ul>
+            <li>ຮອງຮັບ 4 ພາສາ: ພາສາລາວ, ພາສາໄທ, ພາສາອັງກິດ ແລະ ພາສາຫວຽດນາມ.</li>
+            <li>ປັບໂທນສີໜ້າຈໍໄດ້ 5 ໂທນ, ຄົ້ນຫາຊ່ອງ, ແຍກໝວດໝູ່ ແລະ ບັນທຶກຊ່ອງທີ່ມັກ.</li>
+            <li>ອັບເດດລາຍການຊ່ອງ (ເພີ່ມ / ແກ້ໄຂ / ລົບ) ຜ່ານ Firebase ໄດ້ທັນທີ.</li>
+          </ul>
+        `,
+        contactTitle: 'ຕິດຕໍ່ເຮົາ (Contact Us)',
+        contactInfo: `
+          <div><strong>ຜູ້ພັດທະນາ / ທີມງານ:</strong> Vongvilay SSTH</div>
+          <div><strong>ຊ່ອງທາງຕິດຕໍ່:</strong> ແຈ້ງບັນຫາສາຍສົດ ຫຼື ສົ່ງຂໍ້ຄວາມຜ່ານແບບຟອມດ້ານລຸ່ມໄດ້ເລີຍ.</div>
+        `,
+        contactNameLabel: 'ຊື່ຂອງທ່ານ',
+        contactNamePlaceholder: 'ປ້ອນຊື່ຂອງທ່ານ',
+        contactEmailLabel: 'ອີເມວ / ຊ່ອງທາງຕິດຕໍ່ກັບ',
+        contactEmailPlaceholder: 'example@email.com ຫຼື ລິ້ງໂຊຊຽລ',
+        contactMsgLabel: 'ຂໍ້ຄວາມ / ແຈ້ງບັນຫາສາຍສົດ',
+        contactMsgPlaceholder: 'ພິມຂໍ້ຄວາມ ຫຼື ຊື່ຊ່ອງທີ່ຕ້ອງການແຈ້ງ...',
+        contactSendBtn: 'ສົ່ງຂໍ້ຄວາມ',
+        contactRequiredErr: 'ກະລຸນາປ້ອນຊື່ ແລະ ຂໍ້ຄວາມກ່ອນສົ່ງ',
+        contactSentOk: 'ສົ່ງຂໍ້ຄວາມສຳເລັດແລ້ວ! ຂອບໃຈທີ່ຕິດຕໍ່ເຮົາ.',
+        privacyTitle: 'ນະໂຍບາຍຄວາມເປັນສ່ວນຕົວ (Privacy Policy)',
+        privacyBody: `
+          <p>ພວກເຮົາໃຫ້ຄວາມສຳຄັນກັບຄວາມເປັນສ່ວນຕົວຂອງຜູ້ໃຊ້ງານ ໂດຍມີລາຍລະອຽດການໃຊ້ງານຂໍ້ມູນດັ່ງນີ້:</p>
+          <ul>
+            <li><strong>Local Storage & Session Storage:</strong> ເກັບຄ່າພາສາ, ໂທນສີ, ຊ່ອງທີ່ມັກ ແລະ ສະຖານະການໃຊ້ງານໃນ Browser ຂອງທ່ານເອງ.</li>
+            <li><strong>Firebase Services:</strong> ໃຊ້ Cloud Firestore ສຳລັບຊິ້ງລາຍການຊ່ອງ ແລະ ຂໍ້ຄວາມຕິດຕໍ່ (ຖ້າມີການສົ່ງ) ພ້ອມ Firebase Analytics ເພື່ອວັດແທກການເຂົ້າເບິ່ງຊ່ອງໂດຍລວມ.</li>
+            <li><strong>ສາຍສົດພາຍນອກ:</strong> ວິດີໂອສາຍສົດຖືກໂຫຼດໂດຍກົງຈາກແຫຼ່ງຕົ້ນທາງຂອງແຕ່ລະຊ່ອງ ເຊິ່ງອາດຂຶ້ນກັບ CORS ຫຼື ຂໍ້ຈຳກັດພື້ນທີ່ (Geo-blocking) ຂອງຜູ້ໃຫ້ບໍລິການນັ້ນໆ.</li>
+          </ul>
+        `
       },
       th: {
         pageTitle: 'ดูทีวีออนไลน์ — Live TV Player',
         brandTitle: 'ทีวีออนไลน์',
         searchPlaceholder: 'ค้นหาช่อง...',
+        aboutBtn: 'เกี่ยวกับเรา',
+        contactBtn: 'ติดต่อ',
+        privacyBtn: 'ความเป็นส่วนตัว',
         reloadApiBtn: '🔄 โหลดจาก Firebase',
         reloadApiTitle: 'โหลดข้อมูลช่องจาก Firebase ใหม่',
         openM3uFile: 'เปิดไฟล์ .M3U',
@@ -1038,17 +1231,53 @@
         adminLoggedInMsg: 'เข้าสู่โหมดแอดมินสำเร็จ',
         adminLoggedOutMsg: 'ออกจากโหมดแอดมินแล้ว',
         cancelBtn: 'ยกเลิก',
+        closeBtn: 'ปิด',
         confirmBtn: 'ยืนยัน',
         addModalTitle: 'เพิ่มช่องโทรทัศน์ใหม่',
         newChNamePlaceholder: 'ชื่อช่อง (เช่น: Thai News TV)',
         newChUrlPlaceholder: 'ลิงก์สตรีมสด (.m3u8 หรือ .mp4)',
         newChCatPlaceholder: 'หมวดหมู่ (เช่น: General, News)',
-        saveBtn: 'บันทึก'
+        saveBtn: 'บันทึก',
+        aboutTitle: 'เกี่ยวกับเรา (About Us)',
+        aboutBody: `
+          <p><strong>TV Pulse — Live TV Player</strong> คือเว็บแอปสำหรับรับชมช่องโทรทัศน์สดผ่านสตรีม HLS (.m3u8) และวิดีโอออนไลน์ พร้อมระบบจัดการช่องแบบ Real-time ผ่าน Firebase Cloud Firestore</p>
+          <ul>
+            <li>รองรับ 4 ภาษา: ลาว, ไทย, อังกฤษ และเวียดนาม</li>
+            <li>ปรับธีมสีได้ 5 แบบ ค้นหาช่อง กรองหมวดหมู่ และบันทึกช่องโปรด</li>
+            <li>อัปเดตข้อมูลช่อง (เพิ่ม / แก้ไข / ลบ) ผ่าน Firebase ได้ทันที</li>
+          </ul>
+        `,
+        contactTitle: 'ติดต่อเรา (Contact Us)',
+        contactInfo: `
+          <div><strong>ผู้พัฒนา / ทีมงาน:</strong> Vongvilay SSTH</div>
+          <div><strong>ช่องทางติดต่อ:</strong> แจ้งปัญหาลิงก์สตรีมหรือส่งข้อความผ่านแบบฟอร์มด้านล่างได้ทันที</div>
+        `,
+        contactNameLabel: 'ชื่อของคุณ',
+        contactNamePlaceholder: 'กรอกชื่อของคุณ',
+        contactEmailLabel: 'อีเมล / ช่องทางติดต่อกลับ',
+        contactEmailPlaceholder: 'example@email.com หรือลิงก์โซเชียล',
+        contactMsgLabel: 'ข้อความ / แจ้งปัญหาสตรีมสด',
+        contactMsgPlaceholder: 'พิมพ์ข้อความหรือชื่อช่องที่ต้องการแจ้ง...',
+        contactSendBtn: 'ส่งข้อความ',
+        contactRequiredErr: 'กรุณากรอกชื่อและข้อความก่อนส่ง',
+        contactSentOk: 'ส่งข้อความเรียบร้อยแล้ว ขอบคุณที่ติดต่อเรา',
+        privacyTitle: 'นโยบายความเป็นส่วนตัว (Privacy Policy)',
+        privacyBody: `
+          <p>เราให้ความสำคัญกับความเป็นส่วนตัวของผู้ใช้งาน โดยมีรายละเอียดการจัดการข้อมูลดังนี้:</p>
+          <ul>
+            <li><strong>Local Storage & Session Storage:</strong> จัดเก็บการตั้งค่าภาษา ธีมสี ช่องโปรด และสถานะการใช้งานในเบราว์เซอร์ของผู้ใช้</li>
+            <li><strong>Firebase Services:</strong> ใช้ Cloud Firestore สำหรับซิงค์รายการช่องและข้อความติดต่อ (เมื่อมีการส่ง) ร่วมกับ Firebase Analytics เพื่อวิเคราะห์การใช้งานโดยรวม</li>
+            <li><strong>สตรีมภายนอก:</strong> สัญญาณสดถูกโหลดจากแหล่งต้นทางของแต่ละช่อง ซึ่งอาจขึ้นอยู่กับ CORS หรือข้อจำกัดภูมิภาค (Geo-blocking) ของผู้ให้บริการ</li>
+          </ul>
+        `
       },
       en: {
         pageTitle: 'Online TV — Live TV Player',
         brandTitle: 'Live TV',
         searchPlaceholder: 'Search channels...',
+        aboutBtn: 'About Us',
+        contactBtn: 'Contact',
+        privacyBtn: 'Privacy',
         reloadApiBtn: '🔄 Reload Firebase',
         reloadApiTitle: 'Reload channels from Firebase',
         openM3uFile: 'Open .M3U File',
@@ -1091,17 +1320,53 @@
         adminLoggedInMsg: 'Entered Admin mode',
         adminLoggedOutMsg: 'Exited Admin mode',
         cancelBtn: 'Cancel',
+        closeBtn: 'Close',
         confirmBtn: 'Confirm',
         addModalTitle: 'Add New TV Channel',
         newChNamePlaceholder: 'Channel name (e.g., Global News TV)',
         newChUrlPlaceholder: 'Stream URL (.m3u8 or .mp4)',
         newChCatPlaceholder: 'Category (e.g., General, News)',
-        saveBtn: 'Save'
+        saveBtn: 'Save',
+        aboutTitle: 'About Us',
+        aboutBody: `
+          <p><strong>TV Pulse — Live TV Player</strong> is a web application for watching live television streams over HLS (.m3u8) and streaming media with real-time channel management powered by Firebase Cloud Firestore.</p>
+          <ul>
+            <li>Supports 4 languages: Lao, Thai, English, and Vietnamese.</li>
+            <li>Includes 5 color themes, instant search, category filtering, and favorites.</li>
+            <li>Supports real-time channel updates (add, edit, delete) via Firebase.</li>
+          </ul>
+        `,
+        contactTitle: 'Contact Us',
+        contactInfo: `
+          <div><strong>Creator / Team:</strong> Vongvilay SSTH</div>
+          <div><strong>Support:</strong> Report broken streams or send feedback using the form below.</div>
+        `,
+        contactNameLabel: 'Your Name',
+        contactNamePlaceholder: 'Enter your name',
+        contactEmailLabel: 'Email / Reply Contact',
+        contactEmailPlaceholder: 'example@email.com or social handle',
+        contactMsgLabel: 'Message / Stream Issue',
+        contactMsgPlaceholder: 'Write your message or channel name...',
+        contactSendBtn: 'Send Message',
+        contactRequiredErr: 'Please enter your name and message before sending.',
+        contactSentOk: 'Message sent successfully. Thank you for reaching out!',
+        privacyTitle: 'Privacy Policy',
+        privacyBody: `
+          <p>We respect your privacy and handle application data as described below:</p>
+          <ul>
+            <li><strong>Local & Session Storage:</strong> Stores your selected language, color theme, favorite channels, and session preferences locally in your browser.</li>
+            <li><strong>Firebase Services:</strong> Uses Cloud Firestore to sync channel data and contact messages (when submitted), plus Firebase Analytics for aggregate usage insights.</li>
+            <li><strong>Third-Party Streams:</strong> Live streams are loaded directly from external channel sources and may be subject to CORS policies or regional geo-blocking.</li>
+          </ul>
+        `
       },
       vi: {
         pageTitle: 'Xem TV Trực Tuyến — Live TV Player',
         brandTitle: 'TV Trực Tuyến',
         searchPlaceholder: 'Tìm kênh...',
+        aboutBtn: 'Giới thiệu',
+        contactBtn: 'Liên hệ',
+        privacyBtn: 'Quyền riêng tư',
         reloadApiBtn: '🔄 Tải lại Firebase',
         reloadApiTitle: 'Tải lại dữ liệu kênh từ Firebase',
         openM3uFile: 'Mở file .M3U',
@@ -1144,12 +1409,45 @@
         adminLoggedInMsg: 'Đã vào chế độ Admin',
         adminLoggedOutMsg: 'Đã thoát chế độ Admin',
         cancelBtn: 'Hủy',
+        closeBtn: 'Đóng',
         confirmBtn: 'Xác nhận',
         addModalTitle: 'Thêm kênh truyền hình mới',
         newChNamePlaceholder: 'Tên kênh (VD: VTV News)',
         newChUrlPlaceholder: 'Link luồng trực tiếp (.m3u8 hoặc .mp4)',
         newChCatPlaceholder: 'Danh mục (VD: General, News)',
-        saveBtn: 'Lưu'
+        saveBtn: 'Lưu',
+        aboutTitle: 'Giới thiệu (About Us)',
+        aboutBody: `
+          <p><strong>TV Pulse — Live TV Player</strong> là ứng dụng web xem truyền hình trực tuyến qua luồng HLS (.m3u8) và đa phương tiện với khả năng quản lý kênh theo thời gian thực qua Firebase Cloud Firestore.</p>
+          <ul>
+            <li>Hỗ trợ 4 ngôn ngữ: Tiếng Lào, Tiếng Thái, Tiếng Anh và Tiếng Việt.</li>
+            <li>5 giao diện màu, tìm kiếm nhanh, lọc danh mục và lưu kênh yêu thích.</li>
+            <li>Cập nhật danh sách kênh (thêm / sửa / xóa) trực tiếp trên Firebase.</li>
+          </ul>
+        `,
+        contactTitle: 'Liên hệ (Contact Us)',
+        contactInfo: `
+          <div><strong>Nhà phát triển / Nhóm:</strong> Vongvilay SSTH</div>
+          <div><strong>Hỗ trợ:</strong> Báo lỗi luồng phát hoặc gửi tin nhắn qua biểu mẫu bên dưới.</div>
+        `,
+        contactNameLabel: 'Tên của bạn',
+        contactNamePlaceholder: 'Nhập tên của bạn',
+        contactEmailLabel: 'Email / Kênh liên hệ lại',
+        contactEmailPlaceholder: 'example@email.com hoặc mạng xã hội',
+        contactMsgLabel: 'Nội dung / Báo lỗi kênh',
+        contactMsgPlaceholder: 'Nhập nội dung tin nhắn hoặc tên kênh...',
+        contactSendBtn: 'Gửi tin nhắn',
+        contactRequiredErr: 'Vui lòng nhập tên và nội dung trước khi gửi.',
+        contactSentOk: 'Đã gửi tin nhắn thành công. Cảm ơn bạn đã liên hệ!',
+        privacyTitle: 'Chính sách quyền riêng tư (Privacy Policy)',
+        privacyBody: `
+          <p>Chúng tôi tôn trọng quyền riêng tư của người dùng với cách xử lý dữ liệu như sau:</p>
+          <ul>
+            <li><strong>Local Storage & Session Storage:</strong> Lưu ngôn ngữ, giao diện màu, kênh yêu thích và trạng thái phiên ngay trên trình duyệt của bạn.</li>
+            <li><strong>Dịch vụ Firebase:</strong> Sử dụng Cloud Firestore để đồng bộ danh sách kênh và tin nhắn liên hệ (nếu gửi), cùng Firebase Analytics để thống kê sử dụng chung.</li>
+            <li><strong>Luồng bên thứ ba:</strong> Luồng phát được tải trực tiếp từ nguồn kênh bên ngoài và có thể phụ thuộc vào CORS hoặc chặn theo khu vực (Geo-blocking).</li>
+          </ul>
+        `
       }
     };
 
@@ -1482,6 +1780,27 @@ https://cdn-edge.iiptvcdn.com/live_event/smil:d36f-93c1-9c58-fdcc-427f.smil/play
     const m3uFileInput = document.getElementById('m3uFileInput');
     const openM3uFileBtn = document.getElementById('openM3uFileBtn');
 
+    const openAboutBtn = document.getElementById('openAboutBtn');
+    const openContactBtn = document.getElementById('openContactBtn');
+    const openPrivacyBtn = document.getElementById('openPrivacyBtn');
+    const footerAboutBtn = document.getElementById('footerAboutBtn');
+    const footerContactBtn = document.getElementById('footerContactBtn');
+    const footerPrivacyBtn = document.getElementById('footerPrivacyBtn');
+
+    const aboutModal = document.getElementById('aboutModal');
+    const closeAboutModalBtn = document.getElementById('closeAboutModal');
+
+    const contactModal = document.getElementById('contactModal');
+    const closeContactModalBtn = document.getElementById('closeContactModal');
+    const contactNameInput = document.getElementById('contactNameInput');
+    const contactEmailInput = document.getElementById('contactEmailInput');
+    const contactMsgInput = document.getElementById('contactMsgInput');
+    const contactFeedbackEl = document.getElementById('contactFeedback');
+    const submitContactBtn = document.getElementById('submitContactBtn');
+
+    const privacyModal = document.getElementById('privacyModal');
+    const closePrivacyModalBtn = document.getElementById('closePrivacyModal');
+
     const adminBadge = document.getElementById('adminBadge');
     const adminToggleBtn = document.getElementById('adminToggleBtn');
     const adminModal = document.getElementById('adminModal');
@@ -1505,6 +1824,72 @@ https://cdn-edge.iiptvcdn.com/live_event/smil:d36f-93c1-9c58-fdcc-427f.smil/play
     const openM3uUrlModalBtn = document.getElementById('openM3uUrlModal');
     const closeM3uUrlModalBtn = document.getElementById('closeM3uUrlModal');
     const fetchM3uUrlBtn = document.getElementById('fetchM3uUrlBtn');
+
+    function openPageModal(modalEl) {
+      if (!modalEl) return;
+      modalEl.classList.add('open');
+      if (analytics) {
+        try {
+          logEvent(analytics, 'open_info_page', { page: modalEl.id });
+        } catch (_) {}
+      }
+    }
+
+    openAboutBtn.onclick = () => openPageModal(aboutModal);
+    footerAboutBtn.onclick = () => openPageModal(aboutModal);
+    closeAboutModalBtn.onclick = () => aboutModal.classList.remove('open');
+
+    openContactBtn.onclick = () => {
+      contactFeedbackEl.textContent = '';
+      contactFeedbackEl.classList.remove('error');
+      openPageModal(contactModal);
+    };
+    footerContactBtn.onclick = () => {
+      contactFeedbackEl.textContent = '';
+      contactFeedbackEl.classList.remove('error');
+      openPageModal(contactModal);
+    };
+    closeContactModalBtn.onclick = () => contactModal.classList.remove('open');
+
+    openPrivacyBtn.onclick = () => openPageModal(privacyModal);
+    footerPrivacyBtn.onclick = () => openPageModal(privacyModal);
+    closePrivacyModalBtn.onclick = () => privacyModal.classList.remove('open');
+
+    submitContactBtn.onclick = async () => {
+      const name = contactNameInput.value.trim();
+      const contact = contactEmailInput.value.trim();
+      const message = contactMsgInput.value.trim();
+
+      if (!name || !message) {
+        contactFeedbackEl.textContent = t('contactRequiredErr');
+        contactFeedbackEl.classList.add('error');
+        return;
+      }
+
+      submitContactBtn.disabled = true;
+      contactFeedbackEl.textContent = '';
+      contactFeedbackEl.classList.remove('error');
+
+      try {
+        await addDoc(collection(db, MESSAGES_COLLECTION), {
+          name,
+          contact,
+          message,
+          lang: currentLang,
+          createdAt: serverTimestamp()
+        });
+        contactNameInput.value = '';
+        contactEmailInput.value = '';
+        contactMsgInput.value = '';
+        contactFeedbackEl.textContent = t('contactSentOk');
+      } catch (err) {
+        console.error('Contact submit error:', err);
+        contactFeedbackEl.textContent = `${t('statusFirebaseError')}: ${err.message}`;
+        contactFeedbackEl.classList.add('error');
+      } finally {
+        submitContactBtn.disabled = false;
+      }
+    };
 
     function resetQualityOptions(levels = []) {
       const options = [`<option value="-1">${escapeHtml(t('qualityAuto'))}</option>`];
@@ -2148,6 +2533,13 @@ https://cdn-edge.iiptvcdn.com/live_event/smil:d36f-93c1-9c58-fdcc-427f.smil/play
 
       document.getElementById('brandTitleText').textContent = t('brandTitle');
       searchInputEl.placeholder = t('searchPlaceholder');
+      openAboutBtn.textContent = t('aboutBtn');
+      openContactBtn.textContent = t('contactBtn');
+      openPrivacyBtn.textContent = t('privacyBtn');
+      footerAboutBtn.textContent = t('aboutTitle');
+      footerContactBtn.textContent = t('contactTitle');
+      footerPrivacyBtn.textContent = t('privacyTitle');
+
       reloadApiBtn.textContent = t('reloadApiBtn');
       reloadApiBtn.title = t('reloadApiTitle');
       openM3uFileBtn.childNodes[0].textContent = t('openM3uFile') + ' ';
@@ -2166,6 +2558,25 @@ https://cdn-edge.iiptvcdn.com/live_event/smil:d36f-93c1-9c58-fdcc-427f.smil/play
       document.querySelector('#qualityLabelWrap span').textContent = t('qualityLabel');
       resetQualityOptions(hlsInstance && hlsInstance.levels ? hlsInstance.levels : []);
       reloadStreamBtn.textContent = t('reloadBtn');
+
+      document.getElementById('aboutModalTitle').textContent = t('aboutTitle');
+      document.getElementById('aboutModalContent').innerHTML = t('aboutBody');
+      closeAboutModalBtn.textContent = t('closeBtn');
+
+      document.getElementById('contactModalTitle').textContent = t('contactTitle');
+      document.getElementById('contactInfoBox').innerHTML = t('contactInfo');
+      document.getElementById('contactNameLabel').textContent = t('contactNameLabel');
+      contactNameInput.placeholder = t('contactNamePlaceholder');
+      document.getElementById('contactEmailLabel').textContent = t('contactEmailLabel');
+      contactEmailInput.placeholder = t('contactEmailPlaceholder');
+      document.getElementById('contactMsgLabel').textContent = t('contactMsgLabel');
+      contactMsgInput.placeholder = t('contactMsgPlaceholder');
+      closeContactModalBtn.textContent = t('cancelBtn');
+      submitContactBtn.textContent = t('contactSendBtn');
+
+      document.getElementById('privacyModalTitle').textContent = t('privacyTitle');
+      document.getElementById('privacyModalContent').innerHTML = t('privacyBody');
+      closePrivacyModalBtn.textContent = t('closeBtn');
 
       document.querySelector('#adminModal h3').textContent = t('adminModalTitle');
       adminCodeInput.placeholder = t('adminCodePlaceholder');
