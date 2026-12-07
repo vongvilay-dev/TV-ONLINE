@@ -216,7 +216,7 @@
     </div>
   </div>
 
-<script type="module">
+  <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
     import { getAnalytics, logEvent } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-analytics.js";
     import {
@@ -266,15 +266,15 @@
       amber: '#f59e0b'
     };
 
-   function updateFaviconColor(hexColor) {
-  const faviconEl = document.getElementById('dynamicFavicon');
-  if (!faviconEl) return;
-  const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='${hexColor}'/><rect x='13' y='17' width='38' height='26' rx='6' fill='none' stroke='%23ffffff' stroke-width='4'/><polygon points='28,24 28,36 38,30' fill='%23ffffff'/><path d='M24 49h16' stroke='%23ffffff' stroke-width='4' stroke-linecap='round'/><circle cx='49' cy='15' r='5' fill='%23ef4444'/></svg>`;
-  faviconEl.href = `data:image/svg+xml,${encodeURIComponent(svg)}`;
-}
+    function updateFaviconColor(hexColor) {
+      const faviconEl = document.getElementById('dynamicFavicon');
+      if (!faviconEl) return;
+      const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='${hexColor}'/><rect x='13' y='17' width='38' height='26' rx='6' fill='none' stroke='%23ffffff' stroke-width='4'/><polygon points='28,24 28,36 38,30' fill='%23ffffff'/><path d='M24 49h16' stroke='%23ffffff' stroke-width='4' stroke-linecap='round'/><circle cx='49' cy='15' r='5' fill='%23ef4444'/></svg>`;
+      faviconEl.href = `data:image/svg+xml,${encodeURIComponent(svg)}`;
+    }
 
-const translator = createTranslator('lo');
-const t = (key) => translator.t(key);
+    const translator = createTranslator('lo');
+    const t = (key) => translator.t(key);
 
     let currentTheme = 'midnight';
     try { currentTheme = localStorage.getItem(STORAGE_THEME_KEY) || 'midnight'; } catch (_) {}
@@ -575,7 +575,7 @@ const t = (key) => translator.t(key);
       if (sorted.length > 0) {
         channels = sorted;
       } else if (hasReceivedFirestoreSnapshot) {
-        channels = [];
+        channels = [...defaultChannels];
       }
 
       favorites = favorites.filter(id => channels.some(ch => ch.id === id));
@@ -690,55 +690,67 @@ const t = (key) => translator.t(key);
       await setDoc(docRef, payload, { merge: true });
     }
 
-  async function deleteChannelFromFirestore(channelOrId) {
-  const chId = typeof channelOrId === 'string' ? channelOrId : channelOrId?.id;
-  const chUrl = typeof channelOrId === 'object' ? String(channelOrId?.url || '').trim() : '';
+    async function deleteChannelFromFirestore(channelOrId) {
+      const chId = typeof channelOrId === 'string' ? channelOrId : channelOrId?.id;
+      const chUrl = typeof channelOrId === 'object' ? String(channelOrId?.url || '').trim() : '';
 
-  const batch = writeBatch(db);
-  let hasDelete = false;
+      const batch = writeBatch(db);
+      let hasDelete = false;
 
-  if (chId) {
-    batch.delete(doc(db, CHANNELS_COLLECTION, chId));
-    hasDelete = true;
-  }
+      if (chId) {
+        batch.delete(doc(db, CHANNELS_COLLECTION, chId));
+        hasDelete = true;
+      }
 
-  const snap = await getDocs(collection(db, CHANNELS_COLLECTION));
-  snap.forEach((docSnap) => {
-    const data = docSnap.data() || {};
-    const docUrl = String(data.url || '').trim();
-    if (
-      (chId && (docSnap.id === chId || data.id === chId)) ||
-      (chUrl && docUrl === chUrl)
-    ) {
-      batch.delete(docSnap.ref);
-      hasDelete = true;
+      const snap = await getDocs(collection(db, CHANNELS_COLLECTION));
+      snap.forEach((docSnap) => {
+        const data = docSnap.data() || {};
+        const docUrl = String(data.url || '').trim();
+        if (
+          (chId && (docSnap.id === chId || data.id === chId)) ||
+          (chUrl && docUrl === chUrl)
+        ) {
+          batch.delete(docSnap.ref);
+          hasDelete = true;
+        }
+      });
+
+      if (hasDelete) {
+        await batch.commit();
+      }
     }
-  });
 
-  if (hasDelete) {
-    await batch.commit();
-  }
-}
+    async function handleDeleteChannel(e, channel) {
+      e.stopPropagation();
+      if (!isAdmin || !channel) return;
 
-async function handleDeleteChannel(e, channel) {
-  e.stopPropagation();
-  if (!isAdmin || !channel) return;
+      try {
+        setStatus(t('statusLoadingFirebase'));
+        await deleteChannelFromFirestore(channel);
 
-  try {
-    setStatus(t('statusLoadingFirebase'));
-    await deleteChannelFromFirestore(channel);
+        channels = channels.filter(c => c.id !== channel.id && c.url !== channel.url);
+        favorites = favorites.filter(id => id !== channel.id);
+        saveLocalCache();
+        rebuildCategoryOptions();
+        renderChannels();
+        setStatus(t('statusChannelDeleted'));
+      } catch (err) {
+        console.error('Delete channel error:', err);
+        setStatus(`${t('statusFirebaseError')}: ${err.message}`, true);
+      }
+    }
 
-    channels = channels.filter(c => c.id !== channel.id && c.url !== channel.url);
-    favorites = favorites.filter(id => id !== channel.id);
-    saveLocalCache();
-    rebuildCategoryOptions();
-    renderChannels();
-    setStatus(t('statusChannelDeleted'));
-  } catch (err) {
-    console.error('Delete channel error:', err);
-    setStatus(`${t('statusFirebaseError')}: ${err.message}`, true);
-  }
-}
+    async function batchSaveChannelsToFirestore(list, replaceAll = false) {
+      if (replaceAll) {
+        const existingSnap = await getDocs(collection(db, CHANNELS_COLLECTION));
+        const deleteBatch = writeBatch(db);
+        let delCount = 0;
+        existingSnap.forEach((d) => {
+          deleteBatch.delete(d.ref);
+          delCount++;
+        });
+        if (delCount > 0) await deleteBatch.commit();
+      }
 
       const chunkSize = 400;
       const nowBase = Date.now();
@@ -846,7 +858,10 @@ async function handleDeleteChannel(e, channel) {
         });
 
         hlsInstance.on(Hls.Events.ERROR, (_, data) => {
-          if (data.fatal) {
+          if (!data.fatal) return;
+          if (data.type === Hls.ErrorTypes.MEDIA_ERROR) {
+            hlsInstance.recoverMediaError();
+          } else {
             setStatus(t('statusStreamError'), true);
           }
         });
@@ -893,34 +908,6 @@ async function handleDeleteChannel(e, channel) {
       addModal.classList.add('open');
       setTimeout(() => newChannelNameEl.focus(), 50);
     }
-
-   async function handleDeleteChannel(e, channel) {
-  e.stopPropagation();
-  if (!isAdmin || !channel) return;
-
-  let confirmed = true;
-  try {
-    confirmed = window.confirm(t('confirmDeleteChannel'));
-  } catch (_) {
-    confirmed = true;
-  }
-  if (!confirmed) return;
-
-  try {
-    setStatus(t('statusLoadingFirebase'));
-    await deleteChannelFromFirestore(channel.id);
-
-    channels = channels.filter(c => c.id !== channel.id);
-    favorites = favorites.filter(id => id !== channel.id);
-    saveLocalCache();
-    rebuildCategoryOptions();
-    renderChannels();
-    setStatus(t('statusChannelDeleted'));
-  } catch (err) {
-    console.error('Delete channel error:', err);
-    setStatus(`${t('statusFirebaseError')}: ${err.message}`, true);
-  }
-}
 
     function renderChannels() {
       const keyword = searchInputEl.value.trim().toLowerCase();
@@ -1285,7 +1272,5 @@ async function handleDeleteChannel(e, channel) {
     renderChannels();
     subscribeToFirestoreChannels({ autoPlayFirstOnFirstLoad: true });
   </script>
-  <script type="module" src="channels.js"></script>
-  <script type="module" src="i18n.js"></script>
 </body>
 </html>
