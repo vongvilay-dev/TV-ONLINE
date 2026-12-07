@@ -231,17 +231,17 @@
 
     #themeSelect,
     #langSelect {
-      max-width: 78px;
-      padding: 4px 5px;
-      font-size: 0.72rem;
+      max-width: 98px;
+      padding: 4px 6px;
+      font-size: 0.74rem;
     }
 
     #searchInput {
-      min-width: 65px;
-      max-width: 110px;
-      flex: 0 1 95px;
-      padding: 4px 6px;
-      font-size: 0.72rem;
+      min-width: 80px;
+      max-width: 138px;
+      flex: 0 1 119px;
+      padding: 4px 7px;
+      font-size: 0.74rem;
     }
 
     #resetDefaultBtn {
@@ -367,22 +367,26 @@
     .quality-control {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 4px;
       background: var(--bg-main);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 4px 8px;
-      font-size: 0.8rem;
+      border-radius: 7px;
+      padding: 3px 6px;
+      font-size: 0.72rem;
       color: var(--text-muted);
+      max-width: 50%;
+      flex: 0 1 48%;
     }
 
     .quality-control select {
       border: none;
       background: transparent;
-      padding: 3px 2px;
-      font-size: 0.82rem;
+      padding: 2px 1px;
+      font-size: 0.72rem;
       color: var(--text-main);
       cursor: pointer;
+      min-width: 0;
+      max-width: 100%;
     }
 
     .channel-title {
@@ -735,17 +739,17 @@
 
       #themeSelect,
       #langSelect {
-        max-width: 54px;
-        padding: 3px 4px;
-        font-size: 0.68rem;
+        max-width: 68px;
+        padding: 3px 5px;
+        font-size: 0.7rem;
       }
 
       #searchInput {
-        min-width: 60px;
-        max-width: 80px;
-        flex: 0 0 70px;
-        padding: 3px 5px;
-        font-size: 0.68rem;
+        min-width: 75px;
+        max-width: 100px;
+        flex: 0 0 88px;
+        padding: 3px 6px;
+        font-size: 0.7rem;
       }
 
       #resetDefaultBtn {
@@ -773,11 +777,20 @@
 
       .player-controls {
         width: 100%;
+        justify-content: space-between;
+        gap: 6px;
       }
 
       .quality-control {
-        flex: 1;
+        flex: 0 1 48%;
+        max-width: 50%;
         justify-content: space-between;
+        padding: 3px 5px;
+        font-size: 0.68rem;
+      }
+
+      .quality-control select {
+        font-size: 0.68rem;
       }
 
       #reloadStreamBtn {
@@ -951,7 +964,7 @@
     function updateFaviconColor(hexColor) {
       const faviconEl = document.getElementById('dynamicFavicon');
       if (!faviconEl) return;
-      const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='${hexColor}'/><rect x='13' y='17' width='38' height='26' rx='6' fill='none' stroke='#ffffff' stroke-width='4'/><polygon points='28,24 28,36 38,30' fill='#ffffff'/><path d='M24 49h16' stroke='#ffffff' stroke-width='4' stroke-linecap='round'/><circle cx='49' cy='15' r='5' fill='#ef4444'/></svg>`;
+      const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='${hexColor}'/><rect x='13' y='17' width='38' height='26' rx='6' fill='none' stroke='#ffffff' stroke-width='4'/><polygon points='28,24 28,36 38,30' fill='#ffffff'/><path d='M24 49h16' stroke='#ffffff' stroke-width='4' stroke-linecap='round'/><circle cx='49' cy='15' r='5' fill='%23ef4444'/></svg>`;
       faviconEl.href = `data:image/svg+xml,${encodeURIComponent(svg)}`;
     }
 
