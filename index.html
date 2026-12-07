@@ -886,7 +886,7 @@
       <button id="openM3uUrlModal" class="is-hidden" data-i18n="openM3uUrl">ໂຫຼດ .M3U ຈາກ URL</button>
       <button type="button" id="seedFirebaseBtn" class="is-hidden">⬆️ ອັບໂຫຼດຊ່ອງເລີ່ມຕົ້ນ</button>
       <button class="btn-primary is-hidden" id="openAddModal" data-i18n="addChannelBtn">+ ເພີ່ມຊ່ອງ</button>
-      <button class="btn-admin" id="adminToggleBtn" data-i18n="adminBtn">ແອັດມິນ</button>
+      <button class="btn-admin is-hidden" id="adminToggleBtn" data-i18n="adminBtn">ແອັດມິນ</button>
       <button id="resetDefaultBtn" data-i18n="resetBtn" data-i18n-title="resetTitle" title="ໂຫຼດລາຍການຊ່ອງເລີ່ມຕົ້ນຄືນ">ຣີເຊັດລາຍການ</button>
     </div>
   </header>
@@ -1755,9 +1755,10 @@ https://cdn-edge.iiptvcdn.com/live_event/smil:d36f-93c1-9c58-fdcc-427f.smil/play
 
     const defaultChannels = parseM3U(rawM3uData);
 
+    try { sessionStorage.removeItem('tv_admin_logged_in'); } catch (_) {}
     let channels = JSON.parse(localStorage.getItem(STORAGE_CHANNELS_KEY)) || [...defaultChannels];
     let favorites = JSON.parse(localStorage.getItem(STORAGE_FAVS_KEY)) || [];
-    let isAdmin = sessionStorage.getItem(ADMIN_SESSION_KEY) === '1';
+    let isAdmin = false;
     let editingChannelId = null;
     let currentChannel = null;
     let hlsInstance = null;
@@ -1911,24 +1912,23 @@ https://cdn-edge.iiptvcdn.com/live_event/smil:d36f-93c1-9c58-fdcc-427f.smil/play
     }
 
     function updateAdminUI() {
-      openAddModalBtn.classList.toggle('is-hidden', !isAdmin);
-      openM3uFileBtn.classList.toggle('is-hidden', !isAdmin);
-      openM3uUrlModalBtn.classList.toggle('is-hidden', !isAdmin);
-      seedFirebaseBtn.classList.toggle('is-hidden', !isAdmin);
-      adminBadge.classList.toggle('is-hidden', !isAdmin);
-      adminToggleBtn.textContent = isAdmin ? t('logoutAdminBtn') : t('adminBtn');
+      isAdmin = false;
+      openAddModalBtn.classList.add('is-hidden');
+      openM3uFileBtn.classList.add('is-hidden');
+      openM3uUrlModalBtn.classList.add('is-hidden');
+      seedFirebaseBtn.classList.add('is-hidden');
+      adminBadge.classList.add('is-hidden');
+      adminToggleBtn.classList.add('is-hidden');
+      adminToggleBtn.textContent = t('adminBtn');
       renderChannels();
     }
 
-    function setAdminLoggedIn(state) {
-      isAdmin = Boolean(state);
-      if (isAdmin) {
-        sessionStorage.setItem(ADMIN_SESSION_KEY, '1');
-      } else {
-        sessionStorage.removeItem(ADMIN_SESSION_KEY);
-        editingChannelId = null;
-        addModal.classList.remove('open');
-      }
+    function setAdminLoggedIn(_state) {
+      isAdmin = false;
+      editingChannelId = null;
+      try { sessionStorage.removeItem(ADMIN_SESSION_KEY); } catch (_) {}
+      adminModal.classList.remove('open');
+      addModal.classList.remove('open');
       updateAdminUI();
     }
 
@@ -2363,15 +2363,7 @@ https://cdn-edge.iiptvcdn.com/live_event/smil:d36f-93c1-9c58-fdcc-427f.smil/play
     }
 
     adminToggleBtn.onclick = () => {
-      if (isAdmin) {
-        setAdminLoggedIn(false);
-        setStatus(t('adminLoggedOutMsg'));
-        return;
-      }
-      adminErrorMsg.textContent = '';
-      adminCodeInput.value = '';
-      adminModal.classList.add('open');
-      setTimeout(() => adminCodeInput.focus(), 50);
+      setAdminLoggedIn(false);
     };
 
     closeAdminModalBtn.onclick = () => {
