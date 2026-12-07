@@ -769,4 +769,7 @@
         min-height: 190px;
         padding: 10px;
       }
+        #adminToggleBtn {
+  display: none !important;
+}
     }
