@@ -860,21 +860,33 @@ const t = (key) => translator.t(key);
       setTimeout(() => newChannelNameEl.focus(), 50);
     }
 
-    async function handleDeleteChannel(e, channel) {
-      e.stopPropagation();
-      if (!isAdmin || !channel) return;
-      if (!confirm(t('confirmDeleteChannel'))) return;
+   async function handleDeleteChannel(e, channel) {
+  e.stopPropagation();
+  if (!isAdmin || !channel) return;
 
-      try {
-        await deleteChannelFromFirestore(channel.id);
-        favorites = favorites.filter(id => id !== channel.id);
-        saveLocalCache();
-        setStatus(t('statusChannelDeleted'));
-      } catch (err) {
-        console.error('Delete channel error:', err);
-        setStatus(`${t('statusFirebaseError')}: ${err.message}`, true);
-      }
-    }
+  let confirmed = true;
+  try {
+    confirmed = window.confirm(t('confirmDeleteChannel'));
+  } catch (_) {
+    confirmed = true;
+  }
+  if (!confirmed) return;
+
+  try {
+    setStatus(t('statusLoadingFirebase'));
+    await deleteChannelFromFirestore(channel.id);
+
+    channels = channels.filter(c => c.id !== channel.id);
+    favorites = favorites.filter(id => id !== channel.id);
+    saveLocalCache();
+    rebuildCategoryOptions();
+    renderChannels();
+    setStatus(t('statusChannelDeleted'));
+  } catch (err) {
+    console.error('Delete channel error:', err);
+    setStatus(`${t('statusFirebaseError')}: ${err.message}`, true);
+  }
+}
 
     function renderChannels() {
       const keyword = searchInputEl.value.trim().toLowerCase();
