@@ -1149,7 +1149,7 @@
         saveBtn: 'ບັນທຶກ',
         aboutTitle: 'ກ່ຽວກັບເຮົາ (About Us)',
         aboutBody: `
-          <p><strong>TV Pulse — Live TV Player</strong> ແມ່ນເວັບແອັບສຳລັບຮັບຊົມຊ່ອງໂທລະພາບສົດຜ່ານລະບົບ HLS (.m3u8) ແລະ ວິດີໂອສະຕຣີມມິງ ພ້ອມລະບົບຈັດການລາຍການຊ່ອງແບບ Real-time ຜ່ານ Firebase Cloud Firestore.</p>
+          <p><strong>TV Pulse — Live TV Player</strong> ແມ່ນເວັບແອັບສຳລັບຮັບຊົມຊ່ອງໂທລະພາບສົດຜ່ານລະບົບ HLS (.m3u8) ແລະ ວິດີໂອສະຕຣີມມິງ ພ້ອມລະບົບຈັດການລາຍການຊ່ອງແບບ Real-time ຜ່ານ  Cloud .</p>
           <ul>
             <li>ຮອງຮັບ 4 ພາສາ: ພາສາລາວ, ພາສາໄທ, ພາສາອັງກິດ ແລະ ພາສາຫວຽດນາມ.</li>
             <li>ປັບໂທນສີໜ້າຈໍໄດ້ 5 ໂທນ, ຄົ້ນຫາຊ່ອງ, ແຍກໝວດໝູ່ ແລະ ບັນທຶກຊ່ອງທີ່ມັກ.</li>
@@ -1175,7 +1175,7 @@
           <p>ພວກເຮົາໃຫ້ຄວາມສຳຄັນກັບຄວາມເປັນສ່ວນຕົວຂອງຜູ້ໃຊ້ງານ ໂດຍມີລາຍລະອຽດການໃຊ້ງານຂໍ້ມູນດັ່ງນີ້:</p>
           <ul>
             <li><strong>Local Storage & Session Storage:</strong> ເກັບຄ່າພາສາ, ໂທນສີ, ຊ່ອງທີ່ມັກ ແລະ ສະຖານະການໃຊ້ງານໃນ Browser ຂອງທ່ານເອງ.</li>
-            <li><strong>Firebase Services:</strong> ໃຊ້ Cloud Firestore ສຳລັບຊິ້ງລາຍການຊ່ອງ ແລະ ຂໍ້ຄວາມຕິດຕໍ່ (ຖ້າມີການສົ່ງ) ພ້ອມ Firebase Analytics ເພື່ອວັດແທກການເຂົ້າເບິ່ງຊ່ອງໂດຍລວມ.</li>
+            <li><strong>Firebase Services:</strong> ໃຊ້ Cloud  ສຳລັບຊິ້ງລາຍການຊ່ອງ ແລະ ຂໍ້ຄວາມຕິດຕໍ່ (ຖ້າມີການສົ່ງ) ພ້ອມ Firebase Analytics ເພື່ອວັດແທກການເຂົ້າເບິ່ງຊ່ອງໂດຍລວມ.</li>
             <li><strong>ສາຍສົດພາຍນອກ:</strong> ວິດີໂອສາຍສົດຖືກໂຫຼດໂດຍກົງຈາກແຫຼ່ງຕົ້ນທາງຂອງແຕ່ລະຊ່ອງ ເຊິ່ງອາດຂຶ້ນກັບ CORS ຫຼື ຂໍ້ຈຳກັດພື້ນທີ່ (Geo-blocking) ຂອງຜູ້ໃຫ້ບໍລິການນັ້ນໆ.</li>
           </ul>
         `
@@ -1238,7 +1238,7 @@
         saveBtn: 'บันทึก',
         aboutTitle: 'เกี่ยวกับเรา (About Us)',
         aboutBody: `
-          <p><strong>TV Pulse — Live TV Player</strong> คือเว็บแอปสำหรับรับชมช่องโทรทัศน์สดผ่านสตรีม HLS (.m3u8) และวิดีโอออนไลน์ พร้อมระบบจัดการช่องแบบ Real-time ผ่าน Firebase Cloud Firestore</p>
+          <p><strong>TV Pulse — Live TV Player</strong> คือเว็บแอปสำหรับรับชมช่องโทรทัศน์สดผ่านสตรีม HLS (.m3u8) และวิดีโอออนไลน์ พร้อมระบบจัดการช่องแบบ Real-time ผ่าน  Cloud </p>
           <ul>
             <li>รองรับ 4 ภาษา: ลาว, ไทย, อังกฤษ และเวียดนาม</li>
             <li>ปรับธีมสีได้ 5 แบบ ค้นหาช่อง กรองหมวดหมู่ และบันทึกช่องโปรด</li>
@@ -2036,8 +2036,8 @@ https://cdn-edge.iiptvcdn.com/live_event/smil:d36f-93c1-9c58-fdcc-427f.smil/play
           setStatus(t('statusFirebaseSynced'));
         },
         (error) => {
-          console.error('Firestore onSnapshot error:', error);
-          setStatus(`${t('statusFirebaseError')}: ${error.message}`, true);
+          console.error(' onSnapshot error:', error);
+          setStatus(`${t('status Error')}: ${error.message}`, true);
           if (!currentChannel && channels.length > 0 && autoPlayFirstOnFirstLoad) {
             playChannel(channels[0]);
           } else {
@@ -2062,7 +2062,7 @@ https://cdn-edge.iiptvcdn.com/live_event/smil:d36f-93c1-9c58-fdcc-427f.smil/play
         return true;
       } catch (error) {
         console.error('Firestore getDocs error:', error);
-        setStatus(`${t('statusFirebaseError')}: ${error.message}`, true);
+        setStatus(`${t('status Error')}: ${error.message}`, true);
         return false;
       }
     }
@@ -2140,7 +2140,7 @@ https://cdn-edge.iiptvcdn.com/live_event/smil:d36f-93c1-9c58-fdcc-427f.smil/play
         setStatus(t('statusSeeded'));
       } catch (err) {
         console.error('Seed error:', err);
-        setStatus(`${t('statusFirebaseError')}: ${err.message}`, true);
+        setStatus(`${t('status Error')}: ${err.message}`, true);
       } finally {
         seedFirebaseBtn.disabled = false;
       }
