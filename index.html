@@ -996,8 +996,7 @@
         return false;
       }
     }
-
-    async function upsertChannelToFirestore(channelObj, isUpdate = false) {
+async function upsertChannelToFirestore(channelObj, isUpdate = false) {
       const updatedAt = Number(channelObj.updatedAt) || Date.now();
       const docRef = doc(db, CHANNELS_COLLECTION, channelObj.id);
       const payload = {
@@ -1007,21 +1006,15 @@
         logo: channelObj.logo || '',
         category: channelObj.category || 'General',
         updatedAt,
-        order: typeof channelObj.order === 'number' ? channelObj.order : 0
+        order: typeof channelObj.order === 'number' ? channelObj.order : 0,
+        serverUpdatedAt: serverTimestamp()
       };
 
-      if (isUpdate) {
-        await updateDoc(docRef, {
-          ...payload,
-          serverUpdatedAt: serverTimestamp()
-        });
-      } else {
-        await setDoc(docRef, {
-          ...payload,
-          createdAt: serverTimestamp(),
-          serverUpdatedAt: serverTimestamp()
-        });
+      if (!isUpdate) {
+        payload.createdAt = serverTimestamp();
       }
+
+      await setDoc(docRef, payload, { merge: true });
     }
 
     async function deleteChannelFromFirestore(channelId) {
