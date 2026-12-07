@@ -222,3 +222,49 @@ https://amg17931-zee-amg17931c4-samsung-th-5592.playouts.now.amagi.tv/playlist/a
 
    #EXTINF:-1 tvg-id="NBT World" tvg-logo="https://i.imgur.com/GUQhLeg.png" group-title="Undefined",NBT World
 https://cdn-edge.iiptvcdn.com/live_event/smil:d36f-93c1-9c58-fdcc-427f.smil/playlist.m3u8`;
+export const rawM3uData = `#EXTM3U
+...
+`;
+
+export function makeChannelId(url, fallbackIndex) {
+  const clean = String(url).replace(/[^a-zA-Z0-9]/g, '').slice(-18);
+  return clean ? `ch-${clean}` : `ch-idx-${fallbackIndex}`;
+}
+
+export function parseM3U(content) {
+  const lines = content.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
+  const parsed = [];
+  let pendingMeta = null;
+
+  lines.forEach((line, index) => {
+    if (line.startsWith('#EXTINF')) {
+      const groupMatch = line.match(/group-title="([^"]*)"/i);
+      const tvgNameMatch = line.match(/tvg-name="([^"]*)"/i);
+      const logoMatch = line.match(/tvg-logo="([^"]*)"/i);
+      const commaIdx = line.indexOf(',');
+      const titleFromExtinf = commaIdx !== -1 ? line.slice(commaIdx + 1).trim() : '';
+      const name = titleFromExtinf || (tvgNameMatch ? tvgNameMatch[1].trim() : '') || `ຊ່ອງທີ ${parsed.length + 1}`;
+      const category = (groupMatch && groupMatch[1].trim()) ? groupMatch[1].trim() : 'General';
+      const logo = (logoMatch && logoMatch[1].trim()) ? logoMatch[1].trim() : '';
+
+      pendingMeta = { name, category, logo };
+    } else if (!line.startsWith('#')) {
+      if (/^https?:\/\//i.test(line)) {
+        parsed.push({
+          id: makeChannelId(line, index),
+          name: pendingMeta ? pendingMeta.name : `Live Stream ${parsed.length + 1}`,
+          category: pendingMeta ? pendingMeta.category : 'General',
+          logo: pendingMeta ? pendingMeta.logo : '',
+          url: line,
+          updatedAt: Date.now(),
+          order: index
+        });
+      }
+      pendingMeta = null;
+    }
+  });
+
+  return parsed;
+}
+
+export const defaultChannels = parseM3U(rawM3uData);
